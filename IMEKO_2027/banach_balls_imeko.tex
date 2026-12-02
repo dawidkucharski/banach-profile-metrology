@@ -81,9 +81,9 @@ present study applies this pipeline to a metrologically meaningful object class
 method's usefulness: what is the resolution of the measurement after mounting
 is repeated, and can two balls of the same certified lot be distinguished?
 
-The contribution of this paper is threefold: (i)~a processing chain with a
-\qty{400}{\degree}-overlap closure correction and an objective, jump-density
-sweep-selection rule; (ii)~a GUM-compliant uncertainty budget that separates
+The contribution of this paper is threefold: (i)~a processing chain with fully
+synchronised camera--stage geometry, a \qty{400}{\degree}-overlap closure
+correction, and an objective, jump-density sweep-selection rule; (ii)~a GUM-compliant uncertainty budget that separates
 within-session (revolution) scatter from between-session (re-mount) scatter;
 and (iii)~a nested experimental design --- two balls measured in alternating,
 independently re-mounted sessions --- that yields an honest discrimination
@@ -110,6 +110,11 @@ Each session comprises seven continuous \qty{400}{\degree} revolutions (about
 revolution re-measures the same surface sector and is used for closure
 control. The stage position is logged for every frame and interpolated to the
 camera hardware timestamp, giving the continuous rotation angle of each image.
+Unlike the unsynchronised setups of the earlier work, no frame assumes a
+uniform angular step: the logged frame-to-frame increments show a scatter of
+\SI{4.4e-4}{\degree} (standard deviation), while the accumulated deviation
+from the nominal uniform step reaches \SI{0.07}{\degree} within one session
+--- an error that a fixed-step assumption would propagate into the profile.
 The optical layout and component details of the interferometer are described
 in~\cite{kucharski2026gradient,kucharski2025radial}; only the ball-bearing
 stage shown in Fig.~\ref{fig:setup} is specific to this study.
@@ -177,7 +182,9 @@ revolution-averaged profile). Type~B contributions are propagated through the
 descriptor computation by Monte Carlo simulation (GUM Supplement~1
 \cite{jcgm101}): height-scale calibration \SI{5}{\percent} (bounded by an
 independent raw-image cross-check), laser wavelength \SI{1}{nm} at
-\SI{532}{nm}, stage angle \SI{0.0003}{\degree}, and residual closure drift
+\SI{532}{nm}, stage angle \SI{0.0003}{\degree} (consistent with the
+\SI{4.4e-4}{\degree} scatter of the logged frame increments), and residual
+closure drift
 \SI{100}{nm} per revolution. The combined and expanded uncertainties follow
 the GUM combination
 \begin{equation}
