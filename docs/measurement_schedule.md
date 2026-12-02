@@ -32,6 +32,8 @@ Analysis set: A2–A4 vs B1–B3 (3×3, balanced) → after B4/A5: A2–A5 vs B1
 2. **Full article (Measurement)** — later, as a substantially extended version
    citing the IMEKO paper. Adds: balanced 4×4 design; WLI Optiva comparison on
    an equator sample (distributional comparison, no marked equator — the ball is
-   not marked and each mount samples a random great circle); deliberate defect
-   control ball (WLI 3D map + TG/Banach 1D detection); height-scale validation
-   and Type B refinement from the WLI; optionally a wider within-lot sample.
+   not marked and each mount samples a random great circle); height-scale
+   validation and Type B refinement from the WLI; optionally a wider within-lot
+   sample. No deliberate-defect experiment: Banach-descriptor defect sensitivity
+   is already established in kucharski2026gradient and is cited, not
+   re-demonstrated.
