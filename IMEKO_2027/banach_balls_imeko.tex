@@ -177,7 +177,15 @@ descriptor computation by Monte Carlo simulation (GUM Supplement~1
 \cite{jcgm101}): height-scale calibration \SI{5}{\percent} (bounded by an
 independent raw-image cross-check), laser wavelength \SI{1}{nm} at
 \SI{532}{nm}, stage angle \SI{0.0003}{\degree}, and residual closure drift
-\SI{100}{nm} per revolution. Combined expanded uncertainties are reported with
+\SI{100}{nm} per revolution. The combined and expanded uncertainties follow
+the GUM combination
+\begin{equation}
+u_c = \sqrt{u_A^2 + u_B^2}, \qquad U_{95} = k\,u_c \quad (k=2),
+\end{equation}
+where $u_A$ is the Student-t revolution repeatability of the descriptor and
+$u_B$ is the Monte Carlo contribution of the Type~B quantities (standard
+deviation of the propagated output distribution, $M=400$ trials). Combined
+expanded uncertainties are reported with
 $k=2$. For the cleanest session (A4) they are \SI{47}{nm} for the
 revolution-averaged \desc{RONt}, \SI{12}{nm} for \desc{RONq} and \SI{11}{nm}
 for \desc{Ra}; across the clean sessions the combined \desc{Ra} uncertainty
@@ -185,9 +193,12 @@ stays within \SIrange{10}{60}{nm}.
 
 The between-session component, which no single-session budget can capture, is
 estimated from the nested design (sessions within balls) by an unbalanced
-one-way analysis of variance; the discrimination limit is the smallest
-ball-to-ball difference detectable against twice the session variance at
-80\,\% power.
+one-way analysis of variance. The smallest between-ball difference detectable
+against twice the session variance (80\,\% power) is
+\begin{equation}
+D = t_{0.975}(\nu)\,\sqrt{2\,\mathrm{MSW}},
+\end{equation}
+where MSW is the within-ball mean square and $\nu$ its degrees of freedom.
 
 
 \section{Preliminary results}
