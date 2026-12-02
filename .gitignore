@@ -23,3 +23,12 @@ cert/
 
 # macOS
 .DS_Store
+bearing_balls/
+
+# Bearing-ball campaign results (1.9 GB) — keep only summary artifacts
+results/bearing_ball_profile_analysis/*
+!results/bearing_ball_profile_analysis/balls_summary.csv
+!results/bearing_ball_profile_analysis/session_variance.json
+!results/bearing_ball_profile_analysis/session_variance.pdf
+!results/bearing_ball_profile_analysis/power_analysis.json
+!results/bearing_ball_profile_analysis/power_analysis.pdf

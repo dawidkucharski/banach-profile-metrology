@@ -29,6 +29,22 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
 from scipy.stats import t as student_t
 
+# Publication figure styling: readable fonts and line weights even after the
+# figures are scaled down to a journal column width.
+matplotlib.rcParams.update({
+    "font.size": 11,
+    "figure.titlesize": 13,
+    "axes.titlesize": 11,
+    "axes.labelsize": 11,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 9.5,
+    "lines.linewidth": 1.2,
+    "axes.linewidth": 0.9,
+    "grid.linewidth": 0.6,
+    "axes.grid": False,
+})
+
 
 DEFAULT_WAVELENGTH_NM = 532.0
 MIN_SINUSOIDAL_REFINEMENT_R2 = 0.65
@@ -36,6 +52,7 @@ MAX_REFINEMENT_RING_DISTANCE = 0.20
 SUPPORTED_IMAGE_SUFFIXES = {".png", ".tif", ".tiff", ".jpg", ".jpeg"}
 MetricValue = Union[float, str]
 _RADIAL_BIN_CACHE: Dict[Tuple[Tuple[int, int], int, Tuple[float, float]], Tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+_RADIAL_BIN_CACHE_LIMIT = 256
 
 
 def numeric_sort_key(path: Path) -> Tuple[int, str]:
@@ -119,6 +136,10 @@ def radial_profile(field: np.ndarray, max_radius_px: int, centre: Optional[Tuple
         flat_bin_index = bin_index.ravel()[flat_indices]
         counts = np.bincount(bin_index[valid].ravel(), minlength=max_index + 1)
         _RADIAL_BIN_CACHE[cache_key] = (flat_indices, flat_bin_index, counts)
+        # Bound the cache: long sequences with per-frame centres would otherwise
+        # grow it without limit (one entry per unique centre).
+        while len(_RADIAL_BIN_CACHE) > _RADIAL_BIN_CACHE_LIMIT:
+            _RADIAL_BIN_CACHE.pop(next(iter(_RADIAL_BIN_CACHE)))
     else:
         flat_indices, flat_bin_index, counts = cached
         max_index = counts.size - 1
@@ -137,29 +158,127 @@ def decimate_xy(x: np.ndarray, y: np.ndarray, max_points: int = 5000) -> Tuple[n
 
 
 def plot_series(axis: plt.Axes, x: np.ndarray, y: np.ndarray, **kwargs: MetricValue) -> None:
-    x_plot, y_plot = decimate_xy(np.asarray(x), np.asarray(y))
+    scale = kwargs.pop("scale", 1.0)
+    max_points = kwargs.pop("max_points", 5000)
+    x_plot, y_plot = decimate_xy(np.asarray(x), np.asarray(y) * scale, max_points=max_points)
     axis.plot(x_plot, y_plot, **kwargs)
 
 
 def plot_sweep_angle_series(axis: plt.Axes, table: pd.DataFrame, y_column: str, **kwargs: MetricValue) -> None:
     if "angle_deg" not in table.columns or "sweep_index" not in table.columns:
         x = table["frame_order"].to_numpy(dtype=np.float64) if "frame_order" in table.columns else np.arange(len(table), dtype=np.float64)
-        plot_series(axis, x, table[y_column].to_numpy(dtype=np.float64), **kwargs)
+        scale = kwargs.pop("scale", 1.0)
+        plot_series(axis, x, table[y_column].to_numpy(dtype=np.float64), scale=scale, **kwargs)
         return
     label = kwargs.pop("label", None)
+    scale = kwargs.pop("scale", 1.0)
+    bin_deg = kwargs.pop("bin_deg", 0.0)
     for index, (_, group) in enumerate(table.groupby("sweep_index", sort=True)):
         group = group.sort_values("angle_deg")
         local_kwargs = dict(kwargs)
+        local_kwargs["scale"] = scale
         if label is not None and index == 0:
             local_kwargs["label"] = label
         elif label is not None:
             local_kwargs["label"] = "_nolegend_"
-        plot_series(
-            axis,
-            group["angle_deg"].to_numpy(dtype=np.float64),
-            group[y_column].to_numpy(dtype=np.float64),
-            **local_kwargs,
-        )
+        if bin_deg and bin_deg > 0:
+            angle, values = bin_sweep_by_angle(
+                group["angle_deg"].to_numpy(dtype=np.float64),
+                group[y_column].to_numpy(dtype=np.float64),
+                bin_deg=bin_deg,
+            )
+            max_points = local_kwargs.pop("max_points", 5000)
+            local_kwargs.pop("scale", None)
+            x_plot, y_plot = decimate_xy(angle, values * scale, max_points=max_points)
+            axis.plot(x_plot, y_plot, **local_kwargs)
+        else:
+            plot_series(
+                axis,
+                group["angle_deg"].to_numpy(dtype=np.float64),
+                group[y_column].to_numpy(dtype=np.float64),
+                **local_kwargs,
+            )
+
+
+def bin_sweep_by_angle(angle_deg: np.ndarray, values: np.ndarray, bin_deg: float = 0.1) -> Tuple[np.ndarray, np.ndarray]:
+    """Average per-sweep samples onto a regular angle grid.
+
+    Slip re-registration measures overlapping surface-angle sectors twice; the
+    two passes land in the same angle bins and would otherwise read as
+    double-valued vertical zig-zags in angle-sorted plots. Binning averages the
+    repeated measurements and leaves NaN (line breaks) in uncovered sectors.
+    """
+    angle = np.asarray(angle_deg, dtype=np.float64)
+    values = np.asarray(values, dtype=np.float64)
+    n_bins = int(round(360.0 / bin_deg))
+    edges = np.linspace(0.0, 360.0, n_bins + 1)
+    centres = 0.5 * (edges[:-1] + edges[1:])
+    valid = np.isfinite(angle) & np.isfinite(values)
+    indices = np.clip(np.floor(angle[valid] / bin_deg).astype(int), 0, n_bins - 1)
+    sums = np.bincount(indices, weights=values[valid], minlength=n_bins)
+    counts = np.bincount(indices, minlength=n_bins)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        binned = np.where(counts > 0, sums / np.maximum(counts, 1), np.nan)
+    return centres, binned
+
+
+def _column_nanmean(stack: np.ndarray) -> np.ndarray:
+    finite = np.isfinite(stack)
+    sums = np.nansum(stack, axis=0)
+    counts = finite.sum(axis=0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(counts > 0, sums / np.maximum(counts, 1), np.nan)
+
+
+def _column_nanstd(stack: np.ndarray) -> np.ndarray:
+    finite = np.isfinite(stack)
+    counts = finite.sum(axis=0)
+    mean = _column_nanmean(stack)
+    dev = np.where(finite, stack - mean[None, :], np.nan)
+    sumsq = np.nansum(dev * dev, axis=0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        var = np.where(counts > 1, sumsq / np.maximum(counts - 1, 1), np.nan)
+    return np.sqrt(var)
+
+
+def binned_sweep_mean(table: pd.DataFrame, *columns: str, bin_deg: float = 0.5) -> Tuple[np.ndarray, ...]:
+    """Sweep-mean of each column, binned on re-registered angles.
+
+    Returns ``(angle_centres, mean_column_1, mean_column_2, ...)`` with one
+    value per angular bin: repeated passes of the same surface sector are
+    averaged over the sweeps, giving a single closed profile.
+    """
+    results: list[np.ndarray] = []
+    angle_centres: np.ndarray | None = None
+    for column in columns:
+        stacks = []
+        for _, group in table.groupby("sweep_index", sort=True):
+            angle, values = bin_sweep_by_angle(
+                group["angle_deg"].to_numpy(dtype=np.float64),
+                group[column].to_numpy(dtype=np.float64),
+                bin_deg=bin_deg,
+            )
+            stacks.append(values)
+            angle_centres = angle
+        with np.errstate(invalid="ignore"):
+            results.append(_column_nanmean(np.vstack(stacks)))
+    assert angle_centres is not None
+    return (angle_centres, *results)
+
+
+def refit_harmonic_on_angle(angle_deg: np.ndarray, height_nm: np.ndarray) -> np.ndarray:
+    """First harmonic of height re-fitted on the (possibly slip-shifted) angles.
+
+    The stored ``eccentricity_fit_nm`` column is evaluated at the pre-stitch
+    angles; after slip re-registration the angles change, so the stored fit is
+    misaligned and reads as vertical spikes. Re-fitting on the plotted angles
+    restores a continuous harmonic curve.
+    """
+    theta = np.deg2rad(np.asarray(angle_deg, dtype=np.float64))
+    values = np.asarray(height_nm, dtype=np.float64)
+    design = np.column_stack([np.ones_like(theta), np.cos(theta), np.sin(theta)])
+    coefficients, *_ = np.linalg.lstsq(design, values, rcond=None)
+    return coefficients[0] + coefficients[1] * np.cos(theta) + coefficients[2] * np.sin(theta)
 
 
 def spline_smooth_radial_signal(radius: np.ndarray, signal: np.ndarray, smoothing_factor: float) -> np.ndarray:
@@ -330,11 +449,12 @@ def score_ring_candidate(
     ring_count: int,
     expected_epsilon_unwrapped: Optional[float],
     phase_tracking_weight: float,
+    ring_count_bonus: float = 0.005,
 ) -> Tuple[float, float, float]:
     r_squared = float(ring_fit["r_squared"])
     order_rmse = float(ring_fit["residual_order_rmse"])
     missed_count = float(ring_fit["missed_count"])
-    quality_score = r_squared - 0.10 * order_rmse - 0.03 * missed_count + 0.005 * ring_count
+    quality_score = r_squared - 0.10 * order_rmse - 0.03 * missed_count + ring_count_bonus * ring_count
     if expected_epsilon_unwrapped is None or not np.isfinite(expected_epsilon_unwrapped):
         return quality_score, np.nan, float(epsilon)
     unwrapped = unwrap_near(float(epsilon), float(expected_epsilon_unwrapped))
@@ -403,6 +523,7 @@ def fit_excess_fraction_from_rings(
     peak_prominence_fraction: float,
     expected_epsilon_unwrapped: Optional[float] = None,
     phase_tracking_weight: float = 3.0,
+    ring_count_bonus: float = 0.005,
 ) -> Dict[str, MetricValue]:
     radial = radial_profile(field, max_radius_px=max_radius_px)
     radius = radial["radius"]
@@ -442,6 +563,7 @@ def fit_excess_fraction_from_rings(
             ring_count=int(candidate_peaks.size),
             expected_epsilon_unwrapped=expected_epsilon_unwrapped,
             phase_tracking_weight=phase_tracking_weight,
+            ring_count_bonus=ring_count_bonus,
         )
         quality_score, _, _ = score_ring_candidate(
             epsilon=epsilon_candidate,
@@ -449,6 +571,7 @@ def fit_excess_fraction_from_rings(
             ring_count=int(candidate_peaks.size),
             expected_epsilon_unwrapped=None,
             phase_tracking_weight=0.0,
+            ring_count_bonus=ring_count_bonus,
         )
         candidate: Dict[str, MetricValue | np.ndarray] = {
             "score": float(score),
@@ -904,18 +1027,43 @@ def write_profile_pdf(output_path: Path, label: str, model: str, sequence_table:
     else:
         x = sequence_table["frame_order"].to_numpy()
         x_label = "image order"
-    plot_series(axes[0, 0], sequence_table["frame_order"].to_numpy(), sequence_table["height_nm"].to_numpy(), color="#444444", linewidth=0.65)
+    def adaptive(*columns: np.ndarray) -> tuple[float, str]:
+        finite = [float(value) for column in columns for value in np.asarray(column).ravel() if np.isfinite(value)]
+        peak = max(abs(value) for value in finite) if finite else 0.0
+        return (0.001, "\u00b5m") if peak >= 1000.0 else (1.0, "nm")
+
+    height = sequence_table["height_nm"].to_numpy(dtype=np.float64)
+    f0, u0 = adaptive(height)
+    plot_series(axes[0, 0], sequence_table["frame_order"].to_numpy(), height * f0, color="#444444", linewidth=1.0)
     axes[0, 0].set_title("Unwrapped displacement profile")
     axes[0, 0].set_xlabel("image order")
-    axes[0, 0].set_ylabel("nm")
+    axes[0, 0].set_ylabel(u0)
     axes[0, 0].grid(True, alpha=0.25)
 
     if model == "ceramic-roundness":
-        plot_sweep_angle_series(axes[0, 1], sequence_table, "height_nm", color="#999999", linewidth=0.55, label="height")
-        plot_sweep_angle_series(axes[0, 1], sequence_table, "eccentricity_fit_nm", color="#D55E00", linewidth=0.9, label="eccentricity fit")
+        ecc = sequence_table["eccentricity_fit_nm"].to_numpy(dtype=np.float64)
+        f1, u1 = adaptive(height, ecc)
+        # representative sweep only: the overlapping sweeps read as jumps.
+        # The harmonic is re-fitted on the re-registered (slip-shifted) angles
+        # and the height shown is the COMPENSATED height (harmonic + stitched
+        # residual) so slip steps do not appear as vertical spikes.
+        rep_sweep = sorted(sequence_table["sweep_index"].dropna().unique())[0]
+        rep = sequence_table[sequence_table["sweep_index"] == rep_sweep].sort_values("angle_deg")
+        rep_harmonic = refit_harmonic_on_angle(rep["angle_deg"].to_numpy(), rep["height_nm"].to_numpy())
+        rep_height_comp = rep_harmonic + rep["detrended_residual_nm"].to_numpy(dtype=np.float64)
+        plot_series(axes[0, 1], rep["angle_deg"].to_numpy(), rep_height_comp * f1,
+                    color="#999999", linewidth=1.0, label=f"compensated height (sweep {int(rep_sweep)})")
+        plot_series(axes[0, 1], rep["angle_deg"].to_numpy(), rep_harmonic * f1,
+                    color="#D55E00", linewidth=1.4, label="eccentricity fit")
         axes[0, 1].set_title("First-harmonic eccentricity reduction")
-        plot_sweep_angle_series(axes[1, 0], sequence_table, "detrended_residual_nm", color="#777777", linewidth=0.55, label="roundness residual")
-        plot_sweep_angle_series(axes[1, 0], sequence_table, "smoothed_profile_nm", color="#0072B2", linewidth=0.9, label="smoothed profile")
+        res = sequence_table["detrended_residual_nm"].to_numpy(dtype=np.float64)
+        sm = sequence_table["smoothed_profile_nm"].to_numpy(dtype=np.float64)
+        f2, u2 = adaptive(res, sm)
+        # sweep-mean binned curves: repeated passes of the same surface sector
+        # are averaged, so the panel shows one closed profile, not fragments
+        angle_bins, mean_res, mean_sm = binned_sweep_mean(sequence_table, "detrended_residual_nm", "smoothed_profile_nm", bin_deg=0.5)
+        plot_series(axes[1, 0], angle_bins, mean_res * f2, color="#777777", linewidth=0.8, alpha=0.45, label="mean residual")
+        plot_series(axes[1, 0], angle_bins, mean_sm * f2, color="#0072B2", linewidth=1.5, alpha=0.95, label="mean compensated profile")
         axes[1, 0].set_title("Residual profile for roughness and Banach descriptors")
         bars = [
             metrics["profile_smoothed_Ra_nm"],
@@ -928,11 +1076,17 @@ def write_profile_pdf(output_path: Path, label: str, model: str, sequence_table:
         ]
         labels = ["Ra", "Rq", "Rz", "RONt", "RONq", "B L2", "B Linf"]
     else:
-        plot_series(axes[0, 1], x, sequence_table["linear_levelled_height_nm"].to_numpy(), color="#999999", linewidth=0.55, label="levelled")
-        plot_series(axes[0, 1], x, sequence_table["step_reference_nm"].to_numpy(), color="#D55E00", linewidth=0.9, label="two-plateau model")
+        levelled = sequence_table["linear_levelled_height_nm"].to_numpy(dtype=np.float64)
+        ref = sequence_table["step_reference_nm"].to_numpy(dtype=np.float64)
+        f1, u1 = adaptive(levelled, ref)
+        plot_series(axes[0, 1], x, levelled * f1, color="#999999", linewidth=0.55, label="levelled")
+        plot_series(axes[0, 1], x, ref * f1, color="#D55E00", linewidth=0.9, label="two-plateau model")
         axes[0, 1].set_title("Step reference reduction")
-        plot_series(axes[1, 0], x, sequence_table["step_residual_nm"].to_numpy(), color="#777777", linewidth=0.55, label="step residual")
-        plot_series(axes[1, 0], x, sequence_table["smoothed_profile_nm"].to_numpy(), color="#0072B2", linewidth=0.9, label="smoothed profile")
+        sres = sequence_table["step_residual_nm"].to_numpy(dtype=np.float64)
+        sm = sequence_table["smoothed_profile_nm"].to_numpy(dtype=np.float64)
+        f2, u2 = adaptive(sres, sm)
+        plot_series(axes[1, 0], x, sres * f2, color="#777777", linewidth=0.55, label="step residual")
+        plot_series(axes[1, 0], x, sm * f2, color="#0072B2", linewidth=0.9, label="smoothed profile")
         axes[1, 0].set_title("Residual profile for roughness and Banach descriptors")
         bars = [
             metrics["profile_smoothed_Ra_nm"],
@@ -944,16 +1098,21 @@ def write_profile_pdf(output_path: Path, label: str, model: str, sequence_table:
         ]
         labels = ["Ra", "Rq", "Rz", "step", "B L2", "B Linf"]
     axes[0, 1].set_xlabel(x_label)
-    axes[0, 1].set_ylabel("nm")
+    axes[0, 1].set_ylabel(u1)
     axes[0, 1].grid(True, alpha=0.25)
     axes[0, 1].legend(frameon=False, fontsize=8)
     axes[1, 0].set_xlabel(x_label)
-    axes[1, 0].set_ylabel("nm")
+    axes[1, 0].set_ylabel(u2)
     axes[1, 0].grid(True, alpha=0.25)
     axes[1, 0].legend(frameon=False, fontsize=8)
+    bar_max = max(abs(float(value)) for value in bars if np.isfinite(value))
+    if bar_max >= 1000.0:
+        bars = [float(value) / 1000.0 for value in bars]
+        axes[1, 1].set_ylabel("\u00b5m")
+    else:
+        axes[1, 1].set_ylabel("nm")
     axes[1, 1].bar(labels, bars, color="#4C78A8")
     axes[1, 1].set_title("Classical and Banach descriptors")
-    axes[1, 1].set_ylabel("nm")
     axes[1, 1].grid(True, axis="y", alpha=0.25)
     figure.suptitle(f"{label}: radial image processing sequence")
     figure.savefig(output_path, format="pdf")
@@ -961,57 +1120,135 @@ def write_profile_pdf(output_path: Path, label: str, model: str, sequence_table:
 
 
 def write_roundness_polar_pdf(output_path: Path, label: str, sequence_table: pd.DataFrame, metrics: Dict[str, MetricValue]) -> None:
-    """Polar plot of the five rotation sweeps showing roundness deviation with RONt and RONq."""
+    """Polar plot of the rotation sweeps with the full descriptor table (with U95)."""
     if "angle_deg" not in sequence_table.columns or "sweep_index" not in sequence_table.columns:
         return
-    figure, axis = plt.subplots(1, 1, figsize=(7.2, 7.0), subplot_kw={"projection": "polar"}, constrained_layout=True)
+    figure, axis = plt.subplots(1, 1, figsize=(7.2, 9.6), subplot_kw={"projection": "polar"})
+    axis.set_position([0.115, 0.40, 0.77, 0.50])
+    axis.tick_params(axis="both", labelsize=10)
     ront = float(metrics.get("roundness_RONt_nm", 0))
     ronq = float(metrics.get("roundness_RONq_nm", 0))
     eccentricity_amp = float(metrics.get("eccentricity_amplitude_nm", 0))
     # Reference radius: place the profile far enough out that RONt is clearly visible
     ref_radius = max(ront * 2.5, 500.0)
-    colours = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#F0E442"]
 
-    # Plot the five sweeps
+    # Plot the sweep-mean compensated profile: one closed curve, no gaps
+    bin_deg = 0.5
+    # Mean compensated profile across sweeps: each sweep's smoothed profile is
+    # binned (0.5 deg) on its re-registered angles. Repeated passes of the same
+    # surface sector are averaged together, so slip transients and wrap-closure
+    # steps do not appear as spikes, and the circle stays closed and unfragmented.
+    curves = []
     for sweep_index, group in sequence_table.groupby("sweep_index", sort=True):
-        group = group.sort_values("angle_deg")
-        theta = np.deg2rad(group["angle_deg"].to_numpy(dtype=np.float64))
-        residual = group["detrended_residual_nm"].to_numpy(dtype=np.float64)
-        valid = np.isfinite(residual)
-        r_values = ref_radius + residual[valid]
-        color = colours[int(sweep_index) % len(colours)]
-        axis.plot(theta[valid], r_values, linewidth=0.5, color=color, alpha=0.85,
-                  label=f"sweep {int(sweep_index)}")
+        angle, smoothed = bin_sweep_by_angle(
+            group["angle_deg"].to_numpy(dtype=np.float64),
+            group["smoothed_profile_nm"].to_numpy(dtype=np.float64),
+            bin_deg=bin_deg,
+        )
+        curves.append(smoothed)
+    stack = np.vstack(curves)
+    mean_profile = _column_nanmean(stack)
+    std_profile = _column_nanstd(stack)
+    theta = np.deg2rad(angle)
+    axis.plot(theta, ref_radius + mean_profile, linewidth=1.8, color="#0072B2",
+              label="mean compensated profile")
+    axis.plot(theta, ref_radius + mean_profile + std_profile, linestyle=(0, (3, 3)),
+              linewidth=0.9, color="#0072B2", alpha=0.6,
+              label="\u00b11\u03c3 (sweep repeatability)")
+    axis.plot(theta, ref_radius + mean_profile - std_profile, linestyle=(0, (3, 3)),
+              linewidth=0.9, color="#0072B2", alpha=0.6)
 
-    # RONt envelope — peak-to-valley roundness band
+    # RONt envelope — peak-to-valley roundness band (dashed borders, no fill)
+    ront_text = f"{ront:.0f} nm" if ront < 1000.0 else f"{ront / 1000.0:.2f} \u00b5m"
+    ronq_text = f"{ronq:.0f} nm" if ronq < 1000.0 else f"{ronq / 1000.0:.2f} \u00b5m"
     ront_upper = ref_radius + ront / 2.0
     ront_lower = ref_radius - ront / 2.0
-    axis.fill_between(np.linspace(0, 2 * np.pi, 360), ront_lower, ront_upper,
-                       color="#333333", alpha=0.12, linewidth=0, label=f"$RONt={ront:.0f}$ nm")
-    axis.axhline(ront_upper, color="#333333", linestyle=":", linewidth=0.6, alpha=0.6)
-    axis.axhline(ront_lower, color="#333333", linestyle=":", linewidth=0.6, alpha=0.6)
+    axis.axhline(ront_upper, color="#333333", linestyle=(0, (4, 3)), linewidth=0.9, alpha=0.6, label=f"$RONt={ront_text}$")
+    axis.axhline(ront_lower, color="#333333", linestyle=(0, (4, 3)), linewidth=0.9, alpha=0.6)
 
-    # RONq band — RMS roundness about the mean
+    # RONq band — RMS roundness (long-dashed borders, no fill)
     ronq_upper = ref_radius + ronq
     ronq_lower = ref_radius - ronq
-    axis.fill_between(np.linspace(0, 2 * np.pi, 360), ronq_lower, ronq_upper,
-                       color="#D55E00", alpha=0.08, linewidth=0, label=f"$RONq={ronq:.0f}$ nm")
+    axis.axhline(ronq_upper, color="#D55E00", linestyle=(0, (8, 3)), linewidth=0.9, alpha=0.6, label=f"$RONq={ronq_text}$")
+    axis.axhline(ronq_lower, color="#D55E00", linestyle=(0, (8, 3)), linewidth=0.9, alpha=0.6)
 
-    # Reference circle (ideal)
-    axis.axhline(ref_radius, color="#D62728", linestyle="-", linewidth=0.9, alpha=0.7, label="mean circle")
+    # Reference circle (ideal): the first-harmonic removal is a least-squares
+    # circle (LSC) fit, so this is the LSC reference circle
+    axis.axhline(ref_radius, color="#D62728", linestyle="-", linewidth=1.4, alpha=0.8, label="LSC mean circle")
 
-    # Radial scale bar to indicate magnification
-    bar_angle = np.deg2rad(30)
-    bar_r = ref_radius + ront * 0.85
-    bar_length = 200.0  # 200 nm scale bar
-    axis.annotate("", xy=(bar_angle, bar_r), xytext=(bar_angle, bar_r + bar_length),
-                  arrowprops=dict(arrowstyle="<->", color="#555555", lw=1.2))
-    axis.text(bar_angle + 0.08, bar_r + bar_length / 2, f"{bar_length:.0f} nm",
-              fontsize=7, color="#555555", va="center")
+    ront_text = f"{ront:.0f} nm" if ront < 1000.0 else f"{ront / 1000.0:.2f} \u00b5m"
+    ronq_text = f"{ronq:.0f} nm" if ronq < 1000.0 else f"{ronq / 1000.0:.2f} \u00b5m"
+    axis.set_title(f"{label}: roundness deviation\n$RONt={ront_text}$, $RONq={ronq_text}$, eccentricity removed $E={eccentricity_amp/1000:.1f}$ \u00b5m",
+                   pad=10, fontsize=12)
+    # radial axis unit: the radial coordinate is the profile radius in nm
+    axis.text(np.deg2rad(0), axis.get_rmax() * 1.17, "radius, nm",
+              ha="left", va="center", fontsize=10, color="#333333")
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3, frameon=False, fontsize=9.5)
 
-    axis.set_title(f"{label}: roundness deviation\n$RONt={ront:.0f}$ nm, $RONq={ronq:.0f}$ nm, eccentricity removed $E={eccentricity_amp/1000:.1f}$ µm",
-                   pad=18, fontsize=11)
-    axis.legend(loc="upper right", bbox_to_anchor=(1.32, 1.02), frameon=False, fontsize=7.5)
+    # Full descriptor table (with U95) on the right side of the figure.
+    # Values and their uncertainties always share the SAME unit (µm at >= 1000 nm).
+    def fmt_with_u(key: str, width: int = 8) -> str:
+        value = metrics.get(key)
+        if value is None or not np.isfinite(float(value)):
+            return None
+        # prefer the combined Type A+B uncertainty when the budget was computed,
+        # otherwise fall back to the Type-A-only expanded uncertainty
+        uncertainty = metrics.get(f"{key}_combined_expanded_uncertainty_95")
+        if uncertainty is None:
+            uncertainty = metrics.get(f"{key}_expanded_uncertainty_95")
+        has_u = uncertainty is not None and np.isfinite(float(uncertainty))
+        if abs(float(value)) >= 1000.0:
+            text = f"{float(value)/1000.0:>{width}.2f}"
+            if has_u:
+                text += f" \u00b1 {float(uncertainty)/1000.0:.2f}"
+            text += " \u00b5m"
+        else:
+            text = f"{float(value):>{width}.0f}"
+            if has_u:
+                text += f" \u00b1 {float(uncertainty):.0f}"
+            text += " nm"
+        return text
+
+    def fmt_plain(key: str, width: int = 8) -> str:
+        value = metrics.get(key)
+        if value is None or not np.isfinite(float(value)):
+            return None
+        if abs(float(value)) >= 1000.0:
+            return f"{float(value)/1000.0:>{width}.2f} \u00b5m"
+        return f"{float(value):>{width}.0f} nm"
+
+    pooled_rows = [
+        ("RONt", "roundness_RONt_nm"), ("RONq", "roundness_RONq_nm"),
+        ("Ra", "profile_smoothed_Ra_nm"), ("Rq", "profile_smoothed_Rq_nm"),
+        ("Rz", "profile_smoothed_Rz_nm"),
+        ("B L\u221e", "banach_linf_nm"), ("B L2", "banach_l2_rms_nm"),
+        ("B BV", "banach_bv_total_variation_nm"), ("B W1,2", "banach_w12_norm_nm"),
+    ]
+    mean_rows = [
+        ("RONt", "mean_profile_roundness_RONt_nm"), ("RONq", "mean_profile_roundness_RONq_nm"),
+        ("Ra", "mean_profile_Ra_nm"), ("Rz", "mean_profile_Rz_nm"),
+        ("B L\u221e", "mean_profile_banach_linf_nm"),
+    ]
+    has_combined = any(fmt_with_u(key) and metrics.get(f"{key}_combined_expanded_uncertainty_95") is not None
+                       for _, key in pooled_rows)
+    n_revs = int(sequence_table["sweep_index"].nunique())
+    pooled_header = f"Pooled (n = {n_revs} revs, \u00b1 U95 A+B)" if has_combined \
+        else f"Pooled (n = {n_revs} revs, \u00b1 U95 A)"
+    mean_header = f"Mean profile (n = {n_revs} revs, \u00b1 U95)"
+    pooled_lines = [pooled_header, "-" * 30]
+    for name, key in pooled_rows:
+        text = fmt_with_u(key)
+        if text:
+            pooled_lines.append(f"{name:7s} {text}")
+    mean_lines = [mean_header, "-" * 30]
+    for name, key in mean_rows:
+        text = fmt_with_u(key)
+        if text:
+            mean_lines.append(f"{name:7s} {text}")
+    figure.text(0.05, 0.24, "\n".join(pooled_lines), transform=figure.transFigure,
+                fontsize=9, va="top", ha="left", family="monospace", linespacing=1.35)
+    figure.text(0.56, 0.24, "\n".join(mean_lines), transform=figure.transFigure,
+                fontsize=9, va="top", ha="left", family="monospace", linespacing=1.35)
     figure.savefig(output_path, format="pdf")
     plt.close(figure)
 
@@ -1025,29 +1262,42 @@ def write_phase_processing_steps_pdf(
 ) -> None:
     figure, axes = plt.subplots(2, 2, figsize=(12.4, 7.2), constrained_layout=True)
     frame_order = np.arange(len(phase_table), dtype=np.float64)
-    plot_series(axes[0, 0], frame_order, phase_table["epsilon_wrapped"].to_numpy(), color="#0072B2", linewidth=0.65)
-    axes[0, 0].set_title("Wrapped phase fraction from individual interferograms")
+    window = slice(0, 2000)  # first 2000 interferograms: the wrap sawtooth is resolvable
+    plot_series(axes[0, 0], frame_order[window], phase_table["epsilon_wrapped"].to_numpy()[window], color="#0072B2", linewidth=0.7, max_points=2000)
+    axes[0, 0].set_title("Wrapped phase fraction (first 2000 interferograms)")
     axes[0, 0].set_xlabel("image order")
     axes[0, 0].set_ylabel("wrapped epsilon, fringe order")
     axes[0, 0].set_ylim(-0.05, 1.05)
     axes[0, 0].grid(True, alpha=0.25)
 
-    plot_series(axes[0, 1], frame_order, phase_table["epsilon_unwrapped"].to_numpy(), color="#009E73", linewidth=0.65)
+    plot_series(axes[0, 1], frame_order, phase_table["epsilon_unwrapped"].to_numpy(), color="#009E73", linewidth=0.9, max_points=1500)
     axes[0, 1].set_title("Unwrapped phase sequence")
     axes[0, 1].set_xlabel("image order")
     axes[0, 1].set_ylabel("unwrapped epsilon, fringe order")
     axes[0, 1].grid(True, alpha=0.25)
 
-    plot_series(axes[1, 0], frame_order, phase_table["height_nm"].to_numpy(), color="#444444", linewidth=0.65)
+    plot_series(axes[1, 0], frame_order, phase_table["height_nm"].to_numpy(), color="#444444", linewidth=1.0)
     axes[1, 0].set_title("Topography/profile after half-wavelength conversion")
     axes[1, 0].set_xlabel("image order")
     axes[1, 0].set_ylabel("height/displacement, nm")
     axes[1, 0].grid(True, alpha=0.25)
 
     if model == "ceramic-roundness":
-        plot_sweep_angle_series(axes[1, 1], sequence_table, "height_nm", color="#999999", linewidth=0.55, label="profile")
-        plot_sweep_angle_series(axes[1, 1], sequence_table, "eccentricity_fit_nm", color="#D55E00", linewidth=0.9, label="first harmonic")
-        plot_sweep_angle_series(axes[1, 1], sequence_table, "detrended_residual_nm", color="#0072B2", linewidth=0.65, label="residual")
+        # representative sweep with COMPENSATED height: harmonic re-fitted on
+        # the re-registered angles plus the stitched residual; 0.5 deg bins
+        # remove double-valued overlaps and chords across re-registration gaps
+        rep_sweep = sorted(sequence_table["sweep_index"].dropna().unique())[0]
+        rep = sequence_table[sequence_table["sweep_index"] == rep_sweep].sort_values("angle_deg")
+        rep_harmonic = refit_harmonic_on_angle(rep["angle_deg"].to_numpy(), rep["height_nm"].to_numpy())
+        rep_height_comp = rep_harmonic + rep["detrended_residual_nm"].to_numpy(dtype=np.float64)
+        a_b, h_b = bin_sweep_by_angle(rep["angle_deg"].to_numpy(), rep_height_comp, bin_deg=0.5)
+        _, f_b = bin_sweep_by_angle(rep["angle_deg"].to_numpy(), rep_harmonic, bin_deg=0.5)
+        _, r_b = bin_sweep_by_angle(rep["angle_deg"].to_numpy(), rep["detrended_residual_nm"].to_numpy(), bin_deg=0.5)
+        _, s_b = bin_sweep_by_angle(rep["angle_deg"].to_numpy(), rep["smoothed_profile_nm"].to_numpy(), bin_deg=0.5)
+        axes[1, 1].plot(a_b, h_b, color="#999999", linewidth=1.0, label="compensated height")
+        axes[1, 1].plot(a_b, f_b, color="#D55E00", linewidth=1.4, label="first harmonic")
+        axes[1, 1].plot(a_b, r_b, color="#0072B2", linewidth=0.7, alpha=0.4, label="residual")
+        axes[1, 1].plot(a_b, s_b, color="#0072B2", linewidth=1.5, label="compensated profile")
         axes[1, 1].set_xlabel("angle, deg")
         axes[1, 1].set_title("Removal of object-motion eccentricity")
     else:

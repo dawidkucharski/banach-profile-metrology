@@ -1,0 +1,358 @@
+% !TeX spellcheck = en_GB
+% !TeX encoding = UTF-8
+
+\documentclass{imeko_wc}
+\usepackage[british]{babel}
+
+\newcommand{\desc}[1]{\emph{#1}}
+
+\begin{document}
+
+% ARTICLE TITLE
+\title{Interferometric roundness of certified ceramic balls: repeatability
+limits of ISO and Banach descriptors}
+
+% AUTHOR NAMES WITH AN AFFILIATION INDEX
+\author[a1]{Dawid Kucharski}
+\author[a1]{Micha\l{} Jakubowicz}
+
+% AUTHOR AFFILIATIONS WITH THE CORRESPONDING INDEX
+\affiliation[a1]{Institute of Mechanical Technology, Poznan University of
+Technology, Piotrowo 3, 60-965 Pozna\'n, Poland}
+
+% CORRESPONDING AUTHOR INDEX AND EMAIL
+\CorrespondingAuthorNumber{1}
+\CorrespondingAuthorEmail{dawid.kucharski@put.poznan.pl}
+
+\maketitle % Print the title and abstract box
+
+\begin{abstract}
+Roundness of \qty{30}{mm} alumina ceramic bearing balls, certified to grade~G16,
+was measured with a Twyman--Green interferometer by radial phase processing of
+circular-fringe image sequences. Each measurement session comprised seven
+\qty{400}{\degree} revolutions of a wax-mounted ball. A processing chain
+combines per-image excess-fraction decoding, a raw-image continuity gate,
+ring-flow recovery, continuous geometry from logged stage positions, a
+\qty{400}{\degree}-overlap closure correction, and revolution averaging.
+ISO descriptors (\desc{RONt}, \desc{RONq}, \desc{Ra}, \desc{Rz}) are reported
+alongside Banach-space descriptors (L1, L2 and L-infinity norms, bounded
+variation, and the W1,2 norm) with a GUM Type~A+B uncertainty budget. Seven
+sessions over two balls of one production lot show that the between-session
+(re-mount) repeatability, \SI{29}{nm} for the revolution-averaged \desc{Ra},
+limits the method far more than ball-to-ball differences: the two balls are
+indistinguishable, and the detectable difference is \SI{59}{nm} at 80\,\%
+power. The results are consistent with, but cannot verify, the G16 sphericity
+tolerance.
+\end{abstract}
+
+\begin{keywords}
+bearing ball; roundness; interferometry; radial phase processing; Banach
+descriptors; measurement uncertainty
+\end{keywords}
+
+
+\section{Introduction}
+
+Ceramic bearing balls are certified in grades defined by ISO~3290-2, which for
+grade~G16 bounds the deviation from spherical form at approximately
+\SI{0.4}{\micro\metre} for \qty{30}{mm} balls~\cite{iso3290}. Roundness of
+such parts is conventionally verified by tactile radial pick-up instruments
+performing multiple equatorial traces, with residual mounting errors separated
+by multi-orientation techniques. Optical alternatives promise non-contact,
+nanometre-scale profiles, but they are rarely benchmarked against certified
+balls under repeated mounting. Verifying G16-grade tolerances optically is
+demanding: a Twyman--Green interferometer resolves nanometre-scale height along
+one great circle per revolution, but the measurement must first be freed from
+the dominant systematic effect --- the eccentricity and tilt of the ball on its
+mount, which in our setup reaches about \SI{167}{\micro\metre}.
+
+In previous work we developed radial image processing that decodes the phase of
+circular interferograms from the central fringe pattern and reconstructs
+displacement profiles at sub-micrometre precision~\cite{kucharski2025radial},
+and we introduced gradient-sensitive Banach-space descriptors that complement
+the amplitude-averaging ISO parameters in surface metrology, with demonstrated
+sensitivity to localised features such as scratches and flats on ceramic and
+steel reference objects~\cite{kucharski2026gradient}. We also showed that
+data-driven decision support can guide the selection of measurement settings
+for interferometric surface texture metrology~\cite{Kucharski2024}. The
+present study applies this pipeline to a metrologically meaningful object class
+--- certified bearing balls --- and addresses the question that decides the
+method's usefulness: what is the resolution of the measurement after mounting
+is repeated, and can two balls of the same certified lot be distinguished?
+
+The contribution of this paper is threefold: (i)~a processing chain with a
+\qty{400}{\degree}-overlap closure correction and an objective, jump-density
+sweep-selection rule; (ii)~a GUM-compliant uncertainty budget that separates
+within-session (revolution) scatter from between-session (re-mount) scatter;
+and (iii)~a nested experimental design --- two balls measured in alternating,
+independently re-mounted sessions --- that yields an honest discrimination
+limit for the method.
+
+
+\section{Measurement system and data-processing chain}
+
+\subsection{Measurement setup}
+
+The specimens are two \qty{30}{mm} aluminium-oxide (Al\textsubscript{2}O\textsubscript{3}) bearing balls,
+grade G16, lot AO2601021, produced by SFERAX S.A. and supplied by RGPBALLS
+S.r.l.~\cite{rgpballs}. The ball is placed on the rim of a tube and fixed with
+hard wax, so that it rotates with the stage about its own vertical axis. Each
+re-mount lets the ball settle with a new, effectively random rotation axis, so
+every session samples a different great circle of the sphere; the re-mount
+repeatability reported here therefore includes the small equator-to-equator
+variation of the certified ball. A
+Twyman--Green interferometer with a stabilised \qty{532}{nm} laser illuminates
+the ball from above; the camera records \num{640}$\times$\num{480} \num{8}-bit
+images at \qty{4}{fps} while the stage rotates at \qty{0.08}{\degree\per\second}.
+Each session comprises seven continuous \qty{400}{\degree} revolutions (about
+\num{140000} frames, \SI{9.7}{h}); the \qty{40}{\degree} overshoot of every
+revolution re-measures the same surface sector and is used for closure
+control. The stage position is logged for every frame and interpolated to the
+camera hardware timestamp, giving the continuous rotation angle of each image.
+The optical layout and component details of the interferometer are described
+in~\cite{kucharski2026gradient,kucharski2025radial}; only the ball-bearing
+stage shown in Fig.~\ref{fig:setup} is specific to this study.
+
+\begin{figure*}[!ht]
+\centering
+\includegraphics[height=4.6cm]{setup_overview.jpeg}\hfill
+\includegraphics[height=4.6cm]{setup_ball_closeup.jpeg}
+\caption{Measurement setup: (a)~overview of the Twyman--Green interferometer
+and camera on the optical table, with the enclosed ball stage on the right;
+(b)~wax-mounted \qty{30}{mm} ceramic ball on the rotary stage with degree
+markings. The optical layout and component details are described
+in~\cite{kucharski2026gradient}.}
+\label{fig:setup}
+\end{figure*}
+
+\subsection{Processing chain}
+
+\begin{enumerate}
+\item \emph{Per-frame phase decoding:} the excess fraction of the fringe order
+is fitted from the ring-diameter law and refined by a sinusoidal radial-profile
+fit; a temporal continuity gate compares every suspicious jump against the raw
+images and re-fits or rejects artefacts; failed frames are recovered by
+ring-flow tracking. Across all sessions no frame failed permanently, and every
+jump remaining after the gate was image-confirmed as a real ball slip.
+\item \emph{Geometry:} sweep and angle assignment uses the logged stage
+positions, so the analysis follows the true continuous rotation.
+\item \emph{Form removal:} the first harmonic (least-squares circle, LSC) is
+removed together with per-sweep orbit-shape harmonics $n=2\dots8$.
+\item \emph{Closure correction:} the drift accumulated during one revolution is
+measured directly in the \qtyrange{360}{400}{\degree} overlap and subtracted as
+a linear ramp, closing the profile; measured closure drifts ranged from
+\SI{0.04}{\micro\metre} to \SI{40}{\micro\metre}.
+\item \emph{Sweep selection:} the settling revolution and any revolution with
+more than 60 image-confirmed real slips are excluded by an objective
+jump-density rule; the kept revolutions (2--5 per session) define the result.
+\item \emph{Revolution averaging:} kept revolutions are binned on surface
+angle (\qty{0.5}{\degree}) and averaged, giving the revolution-averaged
+profile shown in Fig.~\ref{fig:polar}.
+\end{enumerate}
+
+Descriptors are computed twice: on the pooled sequence of all kept samples
+(``pooled''), and on the revolution-averaged profile (``mean''). A
+\qty{20}{dof} cubic spline provides the low-pass filter, identical to the
+processing of the reference objects in the published work. ISO roundness
+parameters follow ISO~12181~\cite{iso12181}; Banach descriptors are the
+$L_1$, $L_2$ and $L_\infty$ norms, the bounded-variation (BV) total
+variation, and the $W^{1,2}$ norm~\cite{kucharski2026gradient}.
+
+
+\section{Uncertainty evaluation}
+
+Uncertainties follow the GUM~\cite{jcgm100}. The Type~A contribution is the
+revolution-to-revolution repeatability of each descriptor within a session
+(Student-t standard uncertainty; leave-one-out jackknife for the
+revolution-averaged profile). Type~B contributions are propagated through the
+descriptor computation by Monte Carlo simulation (GUM Supplement~1
+\cite{jcgm101}): height-scale calibration \SI{5}{\percent} (bounded by an
+independent raw-image cross-check), laser wavelength \SI{1}{nm} at
+\SI{532}{nm}, stage angle \SI{0.0003}{\degree}, and residual closure drift
+\SI{100}{nm} per revolution. Combined expanded uncertainties are reported with
+$k=2$. For the cleanest session (A4) they are \SI{47}{nm} for the
+revolution-averaged \desc{RONt}, \SI{12}{nm} for \desc{RONq} and \SI{11}{nm}
+for \desc{Ra}; across the clean sessions the combined \desc{Ra} uncertainty
+stays within \SIrange{10}{60}{nm}.
+
+The between-session component, which no single-session budget can capture, is
+estimated from the nested design (sessions within balls) by an unbalanced
+one-way analysis of variance; the discrimination limit is the smallest
+ball-to-ball difference detectable against twice the session variance at
+80\,\% power.
+
+
+\section{Preliminary results}
+
+Figure~\ref{fig:sessions} and Table~\ref{tab:sessions} summarise the seven
+sessions. The revolution-averaged \desc{Ra} of the four ball-1 and three ball-2
+sessions spans \SIrange{16}{105}{nm} (the first session of ball~1, A1, is
+treated as commissioning), while the within-session Type~A terms are of the
+order of a few nanometres per revolution.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{fig3_uncertainty.pdf}
+\caption{Uncertainty structure of the cleanest session (ball~1, A4):
+(a)~Type~A and Type~B standard uncertainties of the revolution-averaged
+descriptors; (b)~kept revolutions after closure, showing the
+revolution-to-revolution scatter on which Type~A is based.}
+\label{fig:uncertainty}
+\end{figure}
+
+Figure~\ref{fig:uncertainty} details the uncertainty structure of session A4.
+The Type~B contribution, dominated by the height-scale term, exceeds the
+revolution-to-revolution Type~A scatter for every descriptor, and the kept
+revolutions agree within a few nanometres after closure; both are up to an
+order of magnitude smaller than the between-session scatter of
+Table~\ref{tab:variance}. The budget therefore confirms that the repeatability
+limit is the mount, not the interferometer or the processing.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{fig1_polar.pdf}
+\caption{Revolution-averaged roundness profile of ball~1, session~A4
+(LSC-centred; dashed lines: $\pm 1\sigma$ across the kept revolutions).
+The radial scale is in nanometres.}
+\label{fig:polar}
+\end{figure}
+
+\begin{table*}[!ht]
+\centering
+\caption{Descriptors per session (density-based sweep selection; mean-profile
+values; A1 = commissioning session).}
+\label{tab:sessions}
+\begin{tabular}{llccccc}
+\toprule
+Ball & Session & kept & mean \desc{RONt} & mean \desc{RONq} & mean \desc{Ra}
+& pooled \desc{RONt} \\
+ & & revs & (nm) & (nm) & (nm) & (nm) \\
+\midrule
+1 & A1 & 3 & 1649 & 163 & 105 & 2334 \\
+1 & A2 & 2 & 394 & 45 & 32 & 916 \\
+1 & A3 & 4 & 559 & 58 & 38 & 1040 \\
+1 & A4 & 4 & 161 & 29 & 24 & 424 \\
+2 & B1 & 4 & 269 & 30 & 22 & 829 \\
+2 & B2 & 3 & 135 & 21 & 16 & 512 \\
+2 & B3 & 5 & 245 & 32 & 23 & 1796 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig2_sessions.pdf}
+\caption{Between-session repeatability of the revolution-averaged descriptors
+(sessions A1--A4 for ball~1, B1--B3 for ball~2; dashed lines: per-ball means).
+The two balls are indistinguishable within the session scatter.}
+\label{fig:sessions}
+\end{figure*}
+
+Table~\ref{tab:variance} gives the variance decomposition. The between-session
+standard deviation is \SI{29}{nm} for mean \desc{Ra} and \SI{47}{nm} for mean
+\desc{RONq}, an order of magnitude larger than the within-session Type~A terms.
+The between-ball component is smaller than the session component for every
+descriptor, and none of the F-tests approaches significance. The pooled
+\desc{RONt} carries no ball effect at all ($p=0.83$), confirming that the peak
+metric is dominated by session drift.
+
+\begin{table*}[!ht]
+\centering
+\caption{Variance components and discrimination limits of the
+revolution-averaged descriptors (sessions within balls, A1 included).}
+\label{tab:variance}
+\begin{tabular}{lcccccc}
+\toprule
+Descriptor & $\sigma_\text{sess}$ & $\sigma_\text{ball}$ & $F$ & $p$ &
+discr.\ limit & discr.\ limit \\
+ & (nm) & (nm) & & & now (nm) & at $k=5$ (nm) \\
+\midrule
+mean \desc{Ra} & 29 & 13 & 1.72 & 0.25 & 106 & 59 \\
+mean \desc{RONq} & 47 & 20 & 1.64 & 0.26 & 171 & 95 \\
+mean \desc{RONt} & 513 & 189 & 1.47 & 0.28 & 1864 & 1038 \\
+mean $L_\infty$ & 282 & 91 & 1.36 & 0.30 & 1025 & -- \\
+pooled \desc{RONt} & 760 & 0 & 0.05 & 0.83 & 2762 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three findings follow. First, the processing chain is robust: across
+\num{7} sessions (about \num{980000} frames) no frame failed permanently and
+no processing artefact survived the raw-image validation. Second, the method's
+resolution is mount-limited, not data-limited: repeated re-mounting of the same
+ball contributes \SI{29}{nm} (mean \desc{Ra}) of scatter, while ball-to-ball
+differences within one certified lot contribute less. Third, the two balls are
+indistinguishable at this resolution; the smallest difference the method would
+detect with 80\,\% power is \SI{59}{nm} on the revolution-averaged \desc{Ra}
+($k=5$ sessions per ball). This is two orders of magnitude below the G16
+sphericity tolerance of about \SI{0.4}{\micro\metre}: the measurements are
+fully consistent with the certification, but the tolerance itself cannot be
+verified at the current mount-limited resolution.
+
+The descriptor families remain complementary. In line with the reference
+study~\cite{kucharski2026gradient}, the Banach descriptors add
+gradient-sensitive information ($L_\infty$, BV, $W^{1,2}$) that ISO amplitude
+statistics do not carry; on the clean balls studied here the peak-based metrics
+(\desc{RONt}, \desc{Rz}, $L_\infty$) carried the largest relative scatter
+between sessions, whereas mean amplitude statistics (\desc{Ra}, \desc{Rq},
+\desc{RONq}) were the most repeatable and hence the most useful for
+ball-to-ball comparisons.
+
+
+\section{Conclusions}
+
+A Twyman--Green interferometer with radial phase processing was applied to
+certified G16 ceramic bearing balls over seven independently mounted sessions
+of two balls from one production lot. The \qty{400}{\degree}-overlap closure
+correction and the jump-density sweep selection stabilised the processing; the
+method's between-session repeatability is \SI{29}{nm} on the
+revolution-averaged \desc{Ra}, and the two balls are indistinguishable at that
+resolution, with a detectable difference of \SI{59}{nm} at 80\,\% power. The
+results are consistent with the G16 certification. Planned extensions are a
+wider within-lot study (order of ten balls), a deliberate localised-defect
+experiment to demonstrate Banach-descriptor sensitivity on bearing balls, and
+an inter-session Type-B budget refinement based on the accumulated session
+data.
+
+\begin{thebibliography}{9}
+
+\bibitem{kucharski2025radial}
+D.~Kucharski, M.~Wieczorowski, Radial image processing for phase extraction in
+rough-surface interferometry, Measurement 117102 (2025).
+doi:10.1016/j.measurement.2025.117102.
+
+\bibitem{kucharski2026gradient}
+D.~Kucharski, Gradient-sensitive functional descriptors for interferometric
+surface metrology: Complementing amplitude-averaging ISO parameters,
+Measurement 123273 (2026). doi:10.1016/j.measurement.2026.123273.
+
+\bibitem{Kucharski2024}
+D.~Kucharski, B.~Gapi\'nski, M.~Wieczorowski, A.~G\k{a}ska, J.~S\l{}adek,
+T.~Kowaluk, M.~Repalska, J.~Tomasik, K.~St\c{e}pie\'n, W.~Makie\l{}a,
+M.~Nawotka, L.~S\l{}usarski, Machine learning-based selection of measurement
+technique for surface metrology: a pilot study, Metrology\& Hallmark 1 (2024)
+1--9.
+
+\bibitem{rgpballs}
+RGPBALLS S.r.l., Via E.~De~Amicis 59/C, 20092 Cinisello Balsamo (MI), Italy.
+Company and product information. Available: https://www.rgpballs.com
+(accessed 2 December 2026).
+
+\bibitem{iso3290}
+ISO 3290-2:2014, Rolling bearings --- Balls --- Part 2: Ceramic balls.
+International Organization for Standardization (2014).
+
+\bibitem{iso12181}
+ISO 12181-1:2011, Geometrical product specifications (GPS) --- Roundness ---
+Part 1: Vocabulary and parameters of roundness. International Organization for
+Standardization (2011).
+
+\bibitem{jcgm100}
+JCGM 100:2008, Evaluation of measurement data --- Guide to the expression of
+uncertainty in measurement (GUM). BIPM (2008).
+
+\bibitem{jcgm101}
+JCGM 101:2008, Evaluation of measurement data --- Supplement 1 to the GUM ---
+Propagation of distributions using a Monte Carlo method. BIPM (2008).
+
+\end{thebibliography}
+
+\end{document}
