@@ -183,8 +183,9 @@ descriptor computation by Monte Carlo simulation (GUM Supplement~1
 \cite{jcgm101}): height-scale calibration \SI{5}{\percent} (bounded by an
 independent raw-image cross-check), laser wavelength \SI{1}{nm} at
 \SI{532}{nm}, stage angle \SI{0.0003}{\degree} (consistent with the
-\SI{4.4e-4}{\degree} scatter of the logged frame increments), and residual
-closure drift
+\SI{4.4e-4}{\degree} scatter of the logged frame increments) plus a per-frame
+angle jitter of \SI{3e-4}{\degree} derived from the second differences of the
+logged positions, and residual closure drift
 \SI{100}{nm} per revolution. The combined and expanded uncertainties follow
 the GUM combination
 \begin{equation}
