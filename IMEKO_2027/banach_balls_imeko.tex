@@ -157,7 +157,14 @@ Descriptors are computed twice: on the pooled sequence of all kept samples
 processing of the reference objects in the published work. ISO roundness
 parameters follow ISO~12181~\cite{iso12181}; Banach descriptors are the
 $L_1$, $L_2$ and $L_\infty$ norms, the bounded-variation (BV) total
-variation, and the $W^{1,2}$ norm~\cite{kucharski2026gradient}.
+variation, and the $W^{1,2}$ norm~\cite{kucharski2026gradient}. The Banach
+descriptors serve as the defect-detection family: previous work demonstrated
+their sensitivity to localised features that remain below the detection
+threshold of amplitude-averaging parameters (a certified Flick flat detected
+in a sliding-window analysis where \desc{Ra} stayed insensitive, and
+controlled defect injection)~\cite{kucharski2026gradient}. They are therefore
+retained here as descriptors for eventual defect detection on bearing balls,
+while the ISO parameters serve as the repeatability reference.
 
 
 \section{Uncertainty evaluation}
