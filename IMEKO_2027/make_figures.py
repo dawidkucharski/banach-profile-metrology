@@ -14,38 +14,41 @@ sys.path.insert(0, str(PROJECT / "scripts"))
 import reconstruct_radial_profile_sequence as P  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
-matplotlib.rcParams.update({"font.size": 9, "axes.titlesize": 9,
-                            "axes.labelsize": 9, "legend.fontsize": 8})
+matplotlib.rcParams.update({"font.size": 8, "axes.titlesize": 8.5,
+                            "axes.labelsize": 8, "legend.fontsize": 7})
 
 
-def make_polar() -> None:
-    """Column-width polar of the revolution-averaged profile, session A4."""
-    folder = PROJECT / "results/bearing_ball_profile_analysis/bearing_ball_1_waxed7_s4_auto_h8_close"
+def _mean_profile(folder: Path, col: str = "smoothed_profile_nm"):
     table = pd.read_csv(folder / "profile_analysis.csv")
-    fig, ax = plt.subplots(1, 1, figsize=(5.2, 5.2), subplot_kw={"projection": "polar"})
-    stacks = []
-    for _, group in table.groupby("sweep_index"):
-        angle, values = P.bin_sweep_by_angle(
-            group["angle_deg"].to_numpy(dtype=np.float64),
-            group["smoothed_profile_nm"].to_numpy(dtype=np.float64), bin_deg=0.5)
-        stacks.append(values)
-    stack = np.vstack(stacks)
-    mean = P._column_nanmean(stack)
-    std = P._column_nanstd(stack)
-    ref = 3000.0
-    theta = np.deg2rad(angle)
-    ax.plot(theta, ref + mean, linewidth=1.4, color="#0072B2")
-    ax.plot(theta, ref + mean + std, linestyle=(0, (3, 3)), linewidth=0.7,
-            color="#0072B2", alpha=0.6)
-    ax.plot(theta, ref + mean - std, linestyle=(0, (3, 3)), linewidth=0.7,
-            color="#0072B2", alpha=0.6)
-    ax.axhline(ref, color="#D62728", linewidth=1.0, alpha=0.8)
-    ax.set_title("Revolution-averaged profile, ball 1, session A4\n"
-                 "(LSC-centred; dashed: \u00b11\u03c3 across revolutions)", fontsize=9)
-    ax.text(np.deg2rad(0), ax.get_rmax() * 1.12, "radius, nm", fontsize=8,
-            ha="left", va="center", color="#333333")
-    fig.savefig(OUT / "fig1_polar.pdf", format="pdf")
+    angle, mean = P.binned_sweep_mean(table, col, bin_deg=0.5)
+    return angle, mean - np.nanmean(mean)
+
+
+def make_harmonics() -> None:
+    """Effect of orbit-shape harmonic removal on the A4 mean profile."""
+    base = PROJECT / "results/bearing_ball_profile_analysis"
+    a1, m1 = _mean_profile(base / "bearing_ball_1_waxed7_s4_auto_h1_close")
+    a8, m8 = _mean_profile(base / "bearing_ball_1_waxed7_s4_auto_h8_close")
+    ront = lambda m: np.nanmax(m) - np.nanmin(m)
+    ronq = lambda m: np.sqrt(np.nanmean(m**2))
+    fig, axes = plt.subplots(2, 1, figsize=(4.8, 3.7), sharex=True)
+    axes[0].plot(a1, m1, linewidth=1.0, color="#0072B2")
+    axes[0].set_ylabel("height, nm")
+    axes[0].set_title("(a) LSC-centred mean profile (first harmonic removed)")
+    axes[0].text(0.02, 0.92,
+                 f"RONt = {ront(m1):.0f} nm, RONq = {ronq(m1):.0f} nm",
+                 transform=axes[0].transAxes, fontsize=8)
+    axes[1].plot(a8, m8, linewidth=1.0, color="#D95319")
+    axes[1].set_ylabel("height, nm")
+    axes[1].set_xlabel("surface angle, deg")
+    axes[1].set_title("(b) After removal of orbit-shape harmonics n = 2..8")
+    axes[1].text(0.02, 0.92,
+                 f"RONt = {ront(m8):.0f} nm, RONq = {ronq(m8):.0f} nm",
+                 transform=axes[1].transAxes, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig3_harmonics.pdf", format="pdf")
     plt.close(fig)
+    print("wrote fig3_harmonics.pdf")
 
 
 def make_sessions() -> None:
@@ -62,20 +65,22 @@ def make_sessions() -> None:
     for ax, (key, ylabel) in zip(axes, descriptors):
         for ball, marker in ((1, "o"), (2, "s")):
             data = sub[sub.ball == ball]
+            open_ = (data.session == "s1") & (data.ball == 1)  # A1 commissioning
             ax.plot(data.session_idx, data[key], marker=marker, linestyle="none",
-                    label=f"ball {ball}")
+                    color=f"C{ball - 1}", label=f"ball {ball}")
+            ax.plot(data.session_idx[open_], data[key][open_], marker=marker,
+                    linestyle="none", mfc="white", mec=f"C{ball - 1}", ms=8, zorder=5)
             ax.axhline(data[key].mean(), color=f"C{ball - 1}", linestyle="--", linewidth=0.8)
         ax.set_xlabel("session number")
         ax.set_ylabel(ylabel)
         ax.legend()
-    fig.suptitle("Between-session repeatability of the revolution-averaged descriptors "
-                 "(density-based sweep selection; sessions A1, A2, A3, A4 / B1, B2, B3)")
     fig.tight_layout()
-    fig.savefig(OUT / "fig2_sessions.pdf", format="pdf")
+    fig.savefig(OUT / "fig4_sessions.pdf", format="pdf")
     plt.close(fig)
+    print("wrote fig4_sessions.pdf")
 
 
 if __name__ == "__main__":
-    make_polar()
+    make_harmonics()
     make_sessions()
     print("figures written to", OUT)

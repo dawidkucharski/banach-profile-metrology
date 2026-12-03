@@ -31,7 +31,7 @@ def make_uncertainty() -> None:
         b = budget[key]
         rows.append([label, b["u_A_nm"], b["u_B_mc_nm"], b["u_c_nm"]])
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
-    fig, axes = plt.subplots(2, 1, figsize=(5.0, 5.4))
+    fig, axes = plt.subplots(2, 1, figsize=(4.6, 4.2))
     ax = axes[0]
     y = np.arange(len(df))
     h = 0.35
