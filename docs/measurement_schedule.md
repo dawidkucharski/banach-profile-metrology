@@ -19,7 +19,7 @@ component. The paper states this explicitly.
 | 6 | #2 | B3 | done (29–30 Nov) |
 | 7 | #1 | A4 | done (30 Nov – 2 Dec) |
 | 8 | #2 | B4 | done (3–4 Dec) — auto-drop sweeps [0, 6], 5 kept |
-| 9 | #1 | A5 | recommended — balances the excl-A1 set to 4×4 and re-tests the p=0.04 verdict |
+| 9 | #1 | A5 | recommended — balances the set to 4×4 and re-tests the p = 0.036 verdict |
 
 Analysis set: A2–A4 vs B1–B4 (3×4, A1 excluded everywhere) → A5 balances to 4×4.
 
