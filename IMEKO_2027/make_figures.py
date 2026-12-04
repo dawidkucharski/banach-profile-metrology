@@ -65,11 +65,8 @@ def make_sessions() -> None:
     for ax, (key, ylabel) in zip(axes, descriptors):
         for ball, marker in ((1, "o"), (2, "s")):
             data = sub[sub.ball == ball]
-            open_ = (data.session == "s1") & (data.ball == 1)  # A1 commissioning
             ax.plot(data.session_idx, data[key], marker=marker, linestyle="none",
                     color=f"C{ball - 1}", label=f"ball {ball}")
-            ax.plot(data.session_idx[open_], data[key][open_], marker=marker,
-                    linestyle="none", mfc="white", mec=f"C{ball - 1}", ms=8, zorder=5)
             ax.axhline(data[key].mean(), color=f"C{ball - 1}", linestyle="--", linewidth=0.8)
         ax.set_xlabel("session number")
         ax.set_ylabel(ylabel)
