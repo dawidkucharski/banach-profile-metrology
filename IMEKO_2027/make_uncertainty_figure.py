@@ -31,7 +31,7 @@ def make_uncertainty() -> None:
         b = budget[key]
         rows.append([label, b["u_A_nm"], b["u_B_mc_nm"], b["u_c_nm"]])
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
-    fig, axes = plt.subplots(2, 1, figsize=(4.6, 4.2))
+    fig, axes = plt.subplots(2, 1, figsize=(4.6, 4.9))
     ax = axes[0]
     y = np.arange(len(df))
     h = 0.35
@@ -41,7 +41,8 @@ def make_uncertainty() -> None:
     ax.set_yticklabels(df.descriptor)
     ax.invert_yaxis()
     ax.set_xlabel("standard uncertainty, nm")
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
+              frameon=False, fontsize=6.5)
     ax.set_title("(a) Uncertainty contributions, ball 1, session A4\n"
                  "(revolution-averaged descriptors)")
 
@@ -54,10 +55,11 @@ def make_uncertainty() -> None:
                 label=f"rev {int(s)}")
     ax.set_xlabel("surface angle, deg")
     ax.set_ylabel("profile height, nm")
-    ax.legend(ncol=2, loc="upper right")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=5,
+              frameon=False, fontsize=6.5)
     ax.set_title("(b) Kept revolutions of session A4 (after closure)")
     fig.tight_layout()
-    fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf")
+    fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf", bbox_inches="tight")
     plt.close(fig)
     print("wrote fig3_uncertainty.pdf")
 
