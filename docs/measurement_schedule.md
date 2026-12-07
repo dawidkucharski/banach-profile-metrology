@@ -19,16 +19,15 @@ component. The paper states this explicitly.
 | 6 | #2 | B3 | done (29–30 Nov) |
 | 7 | #1 | A4 | done (30 Nov – 2 Dec) |
 | 8 | #2 | B4 | done (3–4 Dec) — auto-drop sweeps [0, 6], 5 kept |
-| 9 | #1 | A5 | recommended — balances the set to 4×4 and re-tests the p = 0.036 verdict |
+| 9 | #1 | A5 | done (6–7 Dec) — auto-drop sweeps [0, 1, 6], 4 kept |
 
-Analysis set: A2–A4 vs B1–B4 (3×4, A1 excluded everywhere) → A5 balances to 4×4.
+Analysis set: A2–A5 vs B1–B4 (4×4 balanced, A1 excluded everywhere) — design complete.
 
 ## Publication plan (decided 2 Dec 2026)
 
 1. **IMEKO World Congress 2027** — extended abstract submitted from the current
-   draft (`IMEKO_2027/banach_balls_imeko.tex`), seven analysed sessions
-   (A2–A4 vs B1–B4; A1 excluded everywhere). B4 included; A5 optional if
-   measured before the submission deadline (balances the set to 4×4).
+   draft (`IMEKO_2027/banach_balls_imeko.tex`), eight analysed sessions
+   (A2–A5 vs B1–B4; A1 excluded everywhere). Design complete (4×4).
 2. **Full article (Measurement)** — later, as a substantially extended version
    citing the IMEKO paper. Adds: balanced 4×4 design; WLI Optiva comparison on
    an equator sample (distributional comparison, no marked equator — the ball is
