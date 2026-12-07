@@ -42,21 +42,33 @@ def make_uncertainty() -> None:
     ax.invert_yaxis()
     ax.set_xlim(0, 1.12 * max(df.u_A.max(), df.u_B.max()))
     ax.set_xlabel("standard uncertainty, nm")
-    ax.legend(loc="upper right", frameon=False, fontsize=6.5)
     ax.set_title("(a) Uncertainty contributions, ball 1, session A4\n"
                  "(revolution-averaged descriptors)")
 
     table = pd.read_csv(FOLDER / "profile_analysis.csv")
     ax = axes[1]
     sweeps = sorted(table["sweep_index"].unique())
-    for s in sweeps:
+    colors = ["#0072B2", "#D95319", "#009E73", "#CC79A7"]
+    line_handles = []
+    for s, color in zip(sweeps, colors):
         g = table[table.sweep_index == s]
-        ax.plot(g["angle_deg"], g["smoothed_profile_nm"], linewidth=0.7, alpha=0.75,
-                label=f"rev {int(s)}")
+        (handle,) = ax.plot(g["angle_deg"], g["smoothed_profile_nm"],
+                            linewidth=0.7, alpha=0.8, color=color,
+                            label=f"rev {int(s)}")
+        line_handles.append(handle)
+    ax.set_xlim(0, 362)
     ax.set_xlabel("surface angle, deg")
     ax.set_ylabel("profile height, nm")
-    ax.legend(loc="upper right", frameon=False, fontsize=6, ncol=2)
     ax.set_title("(b) Kept revolutions of session A4 (after closure)")
+    bar_handles = axes[0].containers[0], axes[0].containers[1]
+    fig.legend(handles=list(bar_handles),
+               loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2,
+               frameon=False, fontsize=6.5, columnspacing=1.2,
+               handlelength=1.4)
+    fig.legend(handles=line_handles,
+               loc="lower center", bbox_to_anchor=(0.5, -0.14), ncol=4,
+               frameon=False, fontsize=6.5, columnspacing=1.2,
+               handlelength=1.4)
     fig.tight_layout()
     fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf", bbox_inches="tight")
     plt.close(fig)

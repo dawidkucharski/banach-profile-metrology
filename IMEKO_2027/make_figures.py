@@ -35,21 +35,13 @@ def make_harmonics() -> None:
     fig, axes = plt.subplots(2, 1, figsize=(4.8, 2.8), sharex=True)
     axes[0].plot(a1, m1, linewidth=1.0, color="#0072B2")
     axes[0].set_ylabel("height, nm")
-    axes[0].set_title("(a) LSC-centred mean profile (first harmonic removed)")
-    axes[0].text(0.97, 0.90,
-                 f"RONt = {ront(m1):.0f} nm, RONq = {ronq(m1):.0f} nm",
-                 transform=axes[0].transAxes, fontsize=8,
-                 horizontalalignment="right", verticalalignment="top",
-                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    axes[0].set_title(f"(a) LSC-centred mean profile — RONt = {ront(m1):.0f} nm, "
+                      f"RONq = {ronq(m1):.0f} nm")
     axes[1].plot(a8, m8, linewidth=1.0, color="#D95319")
     axes[1].set_ylabel("height, nm")
     axes[1].set_xlabel("surface angle, deg")
-    axes[1].set_title("(b) After removal of harmonics n = 2..8")
-    axes[1].text(0.97, 0.90,
-                 f"RONt = {ront(m8):.0f} nm, RONq = {ronq(m8):.0f} nm",
-                 transform=axes[1].transAxes, fontsize=8,
-                 horizontalalignment="right", verticalalignment="top",
-                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    axes[1].set_title(f"(b) After removal of harmonics n = 2..8 — "
+                      f"RONt = {ront(m8):.0f} nm, RONq = {ronq(m8):.0f} nm")
     fig.tight_layout()
     fig.savefig(OUT / "fig3_harmonics.pdf", format="pdf")
     plt.close(fig)
