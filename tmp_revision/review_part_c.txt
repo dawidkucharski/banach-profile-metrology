@@ -1,0 +1,168 @@
+== A2 (kept revs 2, production drops) ==
+  h= 1: mean_RONt=  865.8 mean_RONq= 272.9 mean_Ra= 237.7 | pooled_RONt= 1332.1
+  h= 2: mean_RONt=  511.4 mean_RONq=  92.6 mean_Ra=  74.7 | pooled_RONt= 1101.9
+  h= 4: mean_RONt=  408.0 mean_RONq=  60.9 mean_Ra=  46.4 | pooled_RONt=  974.1
+  h= 6: mean_RONt=  418.7 mean_RONq=  49.5 mean_Ra=  35.6 | pooled_RONt=  879.6
+  h= 8: mean_RONt=  394.0 mean_RONq=  44.5 mean_Ra=  32.1 | pooled_RONt=  916.2
+  h=10: mean_RONt=  372.2 mean_RONq=  41.4 mean_Ra=  30.0 | pooled_RONt=  871.1
+  REAL counts/sweep: {0: 203, 1: 258, 2: 96, 3: 26, 4: 64, 5: 4, 6: 80}
+  thr=30 drops=[0, 1, 2, 4, 6]: mean_RONt=  394.0 mean_RONq=  44.5 mean_Ra=  32.1
+  thr=45 drops=[0, 1, 2, 4, 6]: mean_RONt=  394.0 mean_RONq=  44.5 mean_Ra=  32.1
+  thr=60 drops=[0, 1, 2, 4, 6]: mean_RONt=  394.0 mean_RONq=  44.5 mean_Ra=  32.1
+  thr=75 drops=[0, 1, 2, 6]: mean_RONt=  296.8 mean_RONq=  35.2 mean_Ra=  24.5
+  thr=90 drops=[0, 1, 2]: mean_RONt=  246.8 mean_RONq=  31.1 mean_Ra=  21.8
+  closure on : mean_RONt=  394.0 mean_Ra=  32.1 pooled_RONt=  916.2
+  closure off: mean_RONt=  574.9 mean_Ra=  37.7 pooled_RONt= 1245.8
+  sm_factor=0.001: mean_RONt=  394.4 mean_RONq=  45.5 mean_Ra=  33.0
+  sm_factor=0.010: mean_RONt=  394.5 mean_RONq=  45.5 mean_Ra=  33.0
+  sm_factor=0.100: mean_RONt=  394.4 mean_RONq=  45.5 mean_Ra=  33.0
+  sm_factor=1.000: mean_RONt=  394.0 mean_RONq=  44.5 mean_Ra=  32.1
+  revolution pairwise RMS diffs (nm): [335.7]; pointwise SD (0.5-deg bins): 167.9 nm
+
+== A3 (kept revs 4, production drops) ==
+  h= 1: mean_RONt=  858.8 mean_RONq= 182.3 mean_Ra= 153.7 | pooled_RONt= 1375.0
+  h= 2: mean_RONt=  604.9 mean_RONq= 100.8 mean_Ra=  78.2 | pooled_RONt= 1217.1
+  h= 4: mean_RONt=  590.4 mean_RONq=  78.7 mean_Ra=  54.5 | pooled_RONt= 1101.0
+  h= 6: mean_RONt=  575.8 mean_RONq=  66.9 mean_Ra=  42.2 | pooled_RONt= 1099.8
+  h= 8: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8 | pooled_RONt= 1040.3
+  h=10: mean_RONt=  550.1 mean_RONq=  54.5 mean_Ra=  35.6 | pooled_RONt= 1062.9
+  REAL counts/sweep: {0: 118, 1: 248, 2: 8, 3: 16, 4: 5, 5: 6, 6: 120}
+  thr=30 drops=[0, 1, 6]: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8
+  thr=45 drops=[0, 1, 6]: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8
+  thr=60 drops=[0, 1, 6]: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8
+  thr=75 drops=[0, 1, 6]: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8
+  thr=90 drops=[0, 1, 6]: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8
+  closure on : mean_RONt=  558.5 mean_Ra=  37.8 pooled_RONt= 1040.3
+  closure off: mean_RONt=  551.8 mean_Ra=  42.8 pooled_RONt= 1181.3
+  sm_factor=0.001: mean_RONt=  559.0 mean_RONq=  58.0 mean_Ra=  37.9
+  sm_factor=0.010: mean_RONt=  559.0 mean_RONq=  58.0 mean_Ra=  37.9
+  sm_factor=0.100: mean_RONt=  558.8 mean_RONq=  58.0 mean_Ra=  37.9
+  sm_factor=1.000: mean_RONt=  558.5 mean_RONq=  57.8 mean_Ra=  37.8
+  revolution pairwise RMS diffs (nm): [95.6, 133.5, 186.9, 214.1, 216.3, 228.3]; pointwise SD (0.5-deg bins): 113.6 nm
+
+== A4 (kept revs 4, production drops) ==
+  h= 1: mean_RONt=  834.8 mean_RONq= 221.5 mean_Ra= 195.7 | pooled_RONt= 1121.6
+  h= 2: mean_RONt=  306.9 mean_RONq=  68.0 mean_Ra=  55.3 | pooled_RONt=  540.5
+  h= 4: mean_RONt=  220.6 mean_RONq=  35.3 mean_Ra=  28.2 | pooled_RONt=  440.5
+  h= 6: mean_RONt=  220.7 mean_RONq=  34.7 mean_Ra=  27.6 | pooled_RONt=  450.7
+  h= 8: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+  h=10: mean_RONt=  147.6 mean_RONq=  24.9 mean_Ra=  20.3 | pooled_RONt=  409.8
+  REAL counts/sweep: {0: 59, 1: 2, 2: 9, 3: 8, 4: 3, 5: 133, 6: 187}
+  thr=30 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+  thr=45 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+  thr=60 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+  thr=75 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+  thr=90 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+  closure on : mean_RONt=  161.4 mean_Ra=  23.9 pooled_RONt=  423.8
+  closure off: mean_RONt=  207.4 mean_Ra=  24.3 pooled_RONt=  538.2
+  sm_factor=0.001: mean_RONt=  161.6 mean_RONq=  29.2 mean_Ra=  23.9
+  sm_factor=0.010: mean_RONt=  161.6 mean_RONq=  29.2 mean_Ra=  23.9
+  sm_factor=0.100: mean_RONt=  161.6 mean_RONq=  29.2 mean_Ra=  23.9
+  sm_factor=1.000: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+  revolution pairwise RMS diffs (nm): [46.8, 72.7, 93.3, 96.0, 99.7, 117.0]; pointwise SD (0.5-deg bins): 55.4 nm
+
+== A5 (kept revs 4, production drops) ==
+  h= 1: mean_RONt=  744.7 mean_RONq= 199.2 mean_Ra= 173.5 | pooled_RONt= 1203.5
+  h= 2: mean_RONt=  325.7 mean_RONq=  62.1 mean_Ra=  49.6 | pooled_RONt=  944.5
+  h= 4: mean_RONt=  263.3 mean_RONq=  44.7 mean_Ra=  35.5 | pooled_RONt=  869.8
+  h= 6: mean_RONt=  233.2 mean_RONq=  35.0 mean_Ra=  27.0 | pooled_RONt=  836.9
+  h= 8: mean_RONt=  232.6 mean_RONq=  30.9 mean_Ra=  23.0 | pooled_RONt=  814.1
+  h=10: mean_RONt=  226.0 mean_RONq=  30.5 mean_Ra=  22.9 | pooled_RONt=  776.7
+  REAL counts/sweep: {0: 112, 1: 190, 2: 49, 3: 7, 4: 34, 5: 37, 6: 351}
+  thr=30 drops=[0, 1, 2, 4, 5, 6]: mean_RONt=  392.0 mean_RONq=  63.9 mean_Ra=  53.5
+  thr=45 drops=[0, 1, 2, 6]: mean_RONt=  279.7 mean_RONq=  30.8 mean_Ra=  22.5
+  thr=60 drops=[0, 1, 6]: mean_RONt=  232.6 mean_RONq=  30.9 mean_Ra=  23.0
+  thr=75 drops=[0, 1, 6]: mean_RONt=  232.6 mean_RONq=  30.9 mean_Ra=  23.0
+  thr=90 drops=[0, 1, 6]: mean_RONt=  232.6 mean_RONq=  30.9 mean_Ra=  23.0
+  closure on : mean_RONt=  232.6 mean_Ra=  23.0 pooled_RONt=  814.1
+  closure off: mean_RONt=  247.5 mean_Ra=  29.2 pooled_RONt= 1227.2
+  sm_factor=0.001: mean_RONt=  232.4 mean_RONq=  30.9 mean_Ra=  23.0
+  sm_factor=0.010: mean_RONt=  232.4 mean_RONq=  30.9 mean_Ra=  23.0
+  sm_factor=0.100: mean_RONt=  232.3 mean_RONq=  30.9 mean_Ra=  23.0
+  sm_factor=1.000: mean_RONt=  232.6 mean_RONq=  30.9 mean_Ra=  23.0
+  revolution pairwise RMS diffs (nm): [118.0, 123.7, 123.9, 159.3, 167.8, 178.0]; pointwise SD (0.5-deg bins): 90.1 nm
+
+== B1 (kept revs 4, production drops) ==
+  h= 1: mean_RONt=  848.2 mean_RONq= 251.9 mean_Ra= 218.7 | pooled_RONt= 1495.4
+  h= 2: mean_RONt=  377.7 mean_RONq=  67.1 mean_Ra=  54.4 | pooled_RONt=  895.1
+  h= 4: mean_RONt=  274.7 mean_RONq=  37.9 mean_Ra=  29.8 | pooled_RONt=  896.8
+  h= 6: mean_RONt=  268.8 mean_RONq=  30.9 mean_Ra=  23.4 | pooled_RONt=  856.3
+  h= 8: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5 | pooled_RONt=  829.5
+  h=10: mean_RONt=  264.5 mean_RONq=  28.8 mean_Ra=  21.1 | pooled_RONt=  841.8
+  REAL counts/sweep: {0: 252, 1: 324, 2: 12, 3: 4, 4: 12, 5: 7, 6: 105}
+  thr=30 drops=[0, 1, 6]: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5
+  thr=45 drops=[0, 1, 6]: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5
+  thr=60 drops=[0, 1, 6]: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5
+  thr=75 drops=[0, 1, 6]: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5
+  thr=90 drops=[0, 1, 6]: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5
+  closure on : mean_RONt=  269.3 mean_Ra=  22.5 pooled_RONt=  829.5
+  closure off: mean_RONt=  511.3 mean_Ra=  36.7 pooled_RONt= 1964.6
+  sm_factor=0.001: mean_RONt=  269.0 mean_RONq=  30.7 mean_Ra=  23.0
+  sm_factor=0.010: mean_RONt=  269.0 mean_RONq=  30.6 mean_Ra=  23.0
+  sm_factor=0.100: mean_RONt=  269.0 mean_RONq=  30.6 mean_Ra=  23.0
+  sm_factor=1.000: mean_RONt=  269.3 mean_RONq=  30.1 mean_Ra=  22.5
+  revolution pairwise RMS diffs (nm): [76.2, 126.8, 176.9, 274.8, 275.5, 336.8]; pointwise SD (0.5-deg bins): 141.0 nm
+
+== B2 (kept revs 3, production drops) ==
+  h= 1: mean_RONt=  625.8 mean_RONq= 207.2 mean_Ra= 187.6 | pooled_RONt=  938.9
+  h= 2: mean_RONt=  241.5 mean_RONq=  43.3 mean_Ra=  35.4 | pooled_RONt=  468.9
+  h= 4: mean_RONt=  175.6 mean_RONq=  30.7 mean_Ra=  24.9 | pooled_RONt=  522.4
+  h= 6: mean_RONt=  151.8 mean_RONq=  21.5 mean_Ra=  16.7 | pooled_RONt=  520.8
+  h= 8: mean_RONt=  135.1 mean_RONq=  20.5 mean_Ra=  16.2 | pooled_RONt=  512.4
+  h=10: mean_RONt=  129.4 mean_RONq=  20.2 mean_Ra=  15.9 | pooled_RONt=  503.1
+  REAL counts/sweep: {0: 139, 1: 82, 2: 115, 3: 3, 6: 96}
+  thr=30 drops=[0, 1, 2, 6]: mean_RONt=  135.1 mean_RONq=  20.5 mean_Ra=  16.2
+  thr=45 drops=[0, 1, 2, 6]: mean_RONt=  135.1 mean_RONq=  20.5 mean_Ra=  16.2
+  thr=60 drops=[0, 1, 2, 6]: mean_RONt=  135.1 mean_RONq=  20.5 mean_Ra=  16.2
+  thr=75 drops=[0, 1, 2, 6]: mean_RONt=  135.1 mean_RONq=  20.5 mean_Ra=  16.2
+  thr=90 drops=[0, 2, 6]: mean_RONt=  148.9 mean_RONq=  18.5 mean_Ra=  14.0
+  closure on : mean_RONt=  135.1 mean_Ra=  16.2 pooled_RONt=  512.4
+  closure off: mean_RONt=  135.7 mean_Ra=  17.4 pooled_RONt=  509.6
+  sm_factor=0.001: mean_RONt=  135.3 mean_RONq=  20.5 mean_Ra=  16.2
+  sm_factor=0.010: mean_RONt=  135.3 mean_RONq=  20.5 mean_Ra=  16.2
+  sm_factor=0.100: mean_RONt=  135.3 mean_RONq=  20.5 mean_Ra=  16.2
+  sm_factor=1.000: mean_RONt=  135.1 mean_RONq=  20.5 mean_Ra=  16.2
+  revolution pairwise RMS diffs (nm): [58.5, 102.3, 138.7]; pointwise SD (0.5-deg bins): 60.7 nm
+
+== B3 (kept revs 5, production drops) ==
+  h= 1: mean_RONt=  701.6 mean_RONq= 221.3 mean_Ra= 194.5 | pooled_RONt= 2686.0
+  h= 2: mean_RONt=  287.7 mean_RONq=  67.4 mean_Ra=  55.9 | pooled_RONt= 1861.5
+  h= 4: mean_RONt=  280.7 mean_RONq=  43.9 mean_Ra=  33.1 | pooled_RONt= 1733.1
+  h= 6: mean_RONt=  251.1 mean_RONq=  37.3 mean_Ra=  29.1 | pooled_RONt= 1852.9
+  h= 8: mean_RONt=  245.2 mean_RONq=  32.0 mean_Ra=  23.1 | pooled_RONt= 1795.6
+  h=10: mean_RONt=  207.5 mean_RONq=  22.7 mean_Ra=  14.9 | pooled_RONt= 1655.0
+  REAL counts/sweep: {0: 145, 1: 343, 2: 3, 3: 5, 4: 4, 5: 47, 6: 22}
+  thr=30 drops=[0, 1, 5]: mean_RONt=  213.3 mean_RONq=  24.9 mean_Ra=  19.1
+  thr=45 drops=[0, 1, 5]: mean_RONt=  213.3 mean_RONq=  24.9 mean_Ra=  19.1
+  thr=60 drops=[0, 1]: mean_RONt=  245.2 mean_RONq=  32.0 mean_Ra=  23.1
+  thr=75 drops=[0, 1]: mean_RONt=  245.2 mean_RONq=  32.0 mean_Ra=  23.1
+  thr=90 drops=[0, 1]: mean_RONt=  245.2 mean_RONq=  32.0 mean_Ra=  23.1
+  closure on : mean_RONt=  245.2 mean_Ra=  23.1 pooled_RONt= 1795.6
+  closure off: mean_RONt=  462.6 mean_Ra=  28.7 pooled_RONt= 3006.0
+  sm_factor=0.001: mean_RONt=  274.4 mean_RONq=  35.4 mean_Ra=  26.5
+  sm_factor=0.010: mean_RONt=  274.4 mean_RONq=  35.4 mean_Ra=  26.5
+  sm_factor=0.100: mean_RONt=  274.5 mean_RONq=  35.4 mean_Ra=  26.5
+  sm_factor=1.000: mean_RONt=  245.2 mean_RONq=  32.0 mean_Ra=  23.1
+  revolution pairwise RMS diffs (nm): [50.1, 123.2, 131.7, 144.4, 177.7, 241.9, 517.7, 625.7, 627.3, 645.2]; pointwise SD (0.5-deg bins): 254.2 nm
+
+== B4 (kept revs 5, production drops) ==
+  h= 1: mean_RONt=  843.5 mean_RONq= 267.6 mean_Ra= 240.4 | pooled_RONt= 1323.1
+  h= 2: mean_RONt=  294.6 mean_RONq=  65.5 mean_Ra=  54.6 | pooled_RONt=  807.1
+  h= 4: mean_RONt=  189.0 mean_RONq=  34.3 mean_Ra=  27.9 | pooled_RONt=  598.8
+  h= 6: mean_RONt=  191.0 mean_RONq=  31.2 mean_Ra=  25.0 | pooled_RONt=  601.2
+  h= 8: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8 | pooled_RONt=  566.8
+  h=10: mean_RONt=  160.4 mean_RONq=  23.6 mean_Ra=  19.1 | pooled_RONt=  549.3
+  REAL counts/sweep: {0: 105, 1: 2, 2: 2, 3: 13, 4: 8, 5: 9, 6: 95}
+  thr=30 drops=[0, 6]: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8
+  thr=45 drops=[0, 6]: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8
+  thr=60 drops=[0, 6]: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8
+  thr=75 drops=[0, 6]: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8
+  thr=90 drops=[0, 6]: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8
+  closure on : mean_RONt=  166.6 mean_Ra=  19.8 pooled_RONt=  566.8
+  closure off: mean_RONt=  194.1 mean_Ra=  23.2 pooled_RONt= 1047.9
+  sm_factor=0.001: mean_RONt=  168.7 mean_RONq=  24.6 mean_Ra=  19.8
+  sm_factor=0.010: mean_RONt=  168.7 mean_RONq=  24.6 mean_Ra=  19.8
+  sm_factor=0.100: mean_RONt=  168.7 mean_RONq=  24.6 mean_Ra=  19.8
+  sm_factor=1.000: mean_RONt=  166.6 mean_RONq=  24.6 mean_Ra=  19.8
+  revolution pairwise RMS diffs (nm): [51.1, 62.4, 90.0, 124.7, 133.1, 141.3, 141.8, 156.9, 163.5, 179.3]; pointwise SD (0.5-deg bins): 82.8 nm
+

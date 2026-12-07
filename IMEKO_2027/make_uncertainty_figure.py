@@ -27,11 +27,11 @@ def make_uncertainty() -> None:
     for key, label in [("mean_profile_roundness_RONt_nm", "mean RONt"),
                        ("mean_profile_roundness_RONq_nm", "mean RONq"),
                        ("mean_profile_Ra_nm", "mean Ra"),
-                       ("mean_profile_Rz_nm", "mean Rz")]:
+                       ("mean_profile_banach_linf_nm", "mean $L_\\infty$")]:
         b = budget[key]
         rows.append([label, b["u_A_nm"], b["u_B_mc_nm"], b["u_c_nm"]])
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
-    fig, axes = plt.subplots(2, 1, figsize=(4.6, 4.2))
+    fig, axes = plt.subplots(2, 1, figsize=(4.4, 3.8))
     ax = axes[0]
     y = np.arange(len(df))
     h = 0.35

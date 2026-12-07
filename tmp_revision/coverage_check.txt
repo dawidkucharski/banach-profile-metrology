@@ -1,0 +1,66 @@
+== A2 ==
+  RONt : u_A= 129.0 u_B=  20.2 u_c= 130.6 cov_combined=0.960 cov_TypeB_only=1.000
+  RONq : u_A=  15.0 u_B=   6.4 u_c=  16.3 cov_combined=0.943 cov_TypeB_only=0.996
+  Ra   : u_A=  11.1 u_B=   6.5 u_c=  12.9 cov_combined=0.942 cov_TypeB_only=0.987
+  Linf : u_A= 101.1 u_B=  21.3 u_c= 103.4 cov_combined=0.953 cov_TypeB_only=1.000
+
+== A3 ==
+  RONt : u_A= 142.2 u_B=  28.2 u_c= 144.9 cov_combined=0.955 cov_TypeB_only=1.000
+  RONq : u_A=   9.2 u_B=   3.8 u_c=  10.0 cov_combined=0.953 cov_TypeB_only=1.000
+  Ra   : u_A=   9.1 u_B=   3.4 u_c=   9.7 cov_combined=0.948 cov_TypeB_only=0.998
+  Linf : u_A=  87.7 u_B=  18.5 u_c=  89.6 cov_combined=0.953 cov_TypeB_only=1.000
+
+== A4 ==
+  RONt : u_A=  14.0 u_B=  18.5 u_c=  23.2 cov_combined=0.929 cov_TypeB_only=0.946
+  RONq : u_A=   3.8 u_B=   4.2 u_c=   5.7 cov_combined=0.920 cov_TypeB_only=0.947
+  Ra   : u_A=   3.9 u_B=   3.6 u_c=   5.3 cov_combined=0.930 cov_TypeB_only=0.960
+  Linf : u_A=  12.1 u_B=  12.1 u_c=  17.1 cov_combined=0.923 cov_TypeB_only=0.962
+
+== A5 ==
+  RONt : u_A=  47.8 u_B=  15.7 u_c=  50.3 cov_combined=0.953 cov_TypeB_only=1.000
+  RONq : u_A=  10.0 u_B=   4.1 u_c=  10.8 cov_combined=0.948 cov_TypeB_only=0.997
+  Ra   : u_A=   9.5 u_B=   3.7 u_c=  10.2 cov_combined=0.949 cov_TypeB_only=0.998
+  Linf : u_A=  23.7 u_B=  13.3 u_c=  27.2 cov_combined=0.944 cov_TypeB_only=0.998
+
+== B1 ==
+  RONt : u_A=  90.7 u_B=  13.6 u_c=  91.7 cov_combined=0.953 cov_TypeB_only=1.000
+  RONq : u_A=  29.6 u_B=   4.1 u_c=  29.8 cov_combined=0.951 cov_TypeB_only=1.000
+  Ra   : u_A=  26.1 u_B=   3.8 u_c=  26.4 cov_combined=0.951 cov_TypeB_only=1.000
+  Linf : u_A=  66.2 u_B=  10.7 u_c=  67.0 cov_combined=0.952 cov_TypeB_only=1.000
+
+== B2 ==
+  RONt : u_A=  20.9 u_B=  26.1 u_c=  33.4 cov_combined=0.897 cov_TypeB_only=0.925
+  RONq : u_A=   9.4 u_B=   6.3 u_c=  11.3 cov_combined=0.929 cov_TypeB_only=0.977
+  Ra   : u_A=   8.4 u_B=   5.4 u_c=  10.0 cov_combined=0.941 cov_TypeB_only=0.979
+  Linf : u_A=   9.1 u_B=  13.6 u_c=  16.4 cov_combined=0.923 cov_TypeB_only=0.947
+
+== B3 ==
+  RONt : u_A= 120.6 u_B=  16.1 u_c= 121.7 cov_combined=0.954 cov_TypeB_only=1.000
+  RONq : u_A=  54.1 u_B=   3.6 u_c=  54.2 cov_combined=0.955 cov_TypeB_only=1.000
+  Ra   : u_A=  52.8 u_B=   3.2 u_c=  52.9 cov_combined=0.953 cov_TypeB_only=1.000
+  Linf : u_A=  84.8 u_B=  12.8 u_c=  85.7 cov_combined=0.953 cov_TypeB_only=1.000
+
+== B4 ==
+  RONt : u_A=  59.1 u_B=  16.3 u_c=  61.3 cov_combined=0.949 cov_TypeB_only=1.000
+  RONq : u_A=   5.3 u_B=   3.9 u_c=   6.6 cov_combined=0.929 cov_TypeB_only=0.972
+  Ra   : u_A=   4.4 u_B=   3.3 u_c=   5.5 cov_combined=0.931 cov_TypeB_only=0.971
+  Linf : u_A=  40.1 u_B=  12.1 u_c=  41.9 cov_combined=0.959 cov_TypeB_only=1.000
+
+RONt: combined coverage range over 8 sessions: 0.897-0.960, mean 0.944
+RONq: combined coverage range over 8 sessions: 0.920-0.955, mean 0.941
+Ra: combined coverage range over 8 sessions: 0.930-0.953, mean 0.943
+Linf: combined coverage range over 8 sessions: 0.923-0.959, mean 0.945
+
+== closure-drift scatter (sweep_closure.csv across sessions) ==
+  A2: 7 sweeps, abs max 40040 nm
+  A3: 7 sweeps, abs max 8893 nm
+  A4: 7 sweeps, abs max 33416 nm
+  A5: 7 sweeps, abs max 39205 nm
+  B1: 7 sweeps, abs max 29937 nm
+  B2: 7 sweeps, abs max 33343 nm
+  B3: 7 sweeps, abs max 13328 nm
+  B4: 7 sweeps, abs max 2344 nm
+  all sessions: n=56, std=10950.4 nm, IQR=1759.6 nm, p95 abs=33361.4 nm
+
+A2 mean-profile Ra u_A = 11.11 nm (half-range method, 2 kept revolutions)
+  A2 per-sweep mean heights: [-31.6, 31.6] nm
