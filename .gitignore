@@ -25,6 +25,12 @@ cert/
 .DS_Store
 bearing_balls/
 
+# IMEKO: raw photos and upstream template stay local
+IMEKO_2027/IMG_*.jpeg
+IMEKO_2027/class_iwc2027_v2.5/
+IMEKO_2027/*.log
+IMEKO_2027/*.out
+
 # Bearing-ball campaign results (1.9 GB) — keep only summary artifacts
 results/bearing_ball_profile_analysis/*
 !results/bearing_ball_profile_analysis/balls_summary.csv
