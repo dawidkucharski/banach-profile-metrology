@@ -44,6 +44,9 @@ def make_uncertainty() -> None:
     ax.set_xlabel("standard uncertainty, nm")
     ax.set_title("(a) Uncertainty contributions, ball 1, session A4\n"
                  "(revolution-averaged descriptors)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.42), ncol=2,
+              frameon=False, fontsize=6.5, columnspacing=1.2,
+              handlelength=1.4)
 
     table = pd.read_csv(FOLDER / "profile_analysis.csv")
     ax = axes[1]
@@ -60,16 +63,11 @@ def make_uncertainty() -> None:
     ax.set_xlabel("surface angle, deg")
     ax.set_ylabel("profile height, nm")
     ax.set_title("(b) Kept revolutions of session A4 (after closure)")
-    bar_handles = axes[0].containers[0], axes[0].containers[1]
-    fig.legend(handles=list(bar_handles),
-               loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2,
-               frameon=False, fontsize=6.5, columnspacing=1.2,
-               handlelength=1.4)
     fig.legend(handles=line_handles,
-               loc="lower center", bbox_to_anchor=(0.5, -0.14), ncol=4,
+               loc="lower center", bbox_to_anchor=(0.5, -0.01), ncol=4,
                frameon=False, fontsize=6.5, columnspacing=1.2,
                handlelength=1.4)
-    fig.tight_layout()
+    fig.subplots_adjust(hspace=0.62)
     fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf", bbox_inches="tight")
     plt.close(fig)
     print("wrote fig3_uncertainty.pdf")
