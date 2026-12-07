@@ -31,12 +31,19 @@ def make_uncertainty() -> None:
         b = budget[key]
         rows.append([label, b["u_A_nm"], b["u_B_mc_nm"], b["u_c_nm"]])
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
-    fig, axes = plt.subplots(2, 1, figsize=(4.4, 3.8))
-    ax = axes[0]
+    # Deterministic layout: each legend lives in its own dedicated grid row,
+    # so it can never overlap any axis or any other label.
+    fig = plt.figure(figsize=(4.6, 4.4))
+    gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 0.7, 3.0, 0.6],
+                          hspace=0.30, left=0.19, right=0.98,
+                          top=0.96, bottom=0.02)
+
+    # Panel (a): Type A/B bar chart
+    ax = fig.add_subplot(gs[0])
     y = np.arange(len(df))
     h = 0.35
-    ax.barh(y + h / 2, df.u_A, h, label="Type A (revolutions)", color="#0072B2")
-    ax.barh(y - h / 2, df.u_B, h, label="Type B (Monte Carlo)", color="#D95319")
+    p1 = ax.barh(y + h / 2, df.u_A, h, color="#0072B2")
+    p2 = ax.barh(y - h / 2, df.u_B, h, color="#D95319")
     ax.set_yticks(y)
     ax.set_yticklabels(df.descriptor)
     ax.invert_yaxis()
@@ -44,31 +51,41 @@ def make_uncertainty() -> None:
     ax.set_xlabel("standard uncertainty, nm")
     ax.set_title("(a) Uncertainty contributions, ball 1, session A4\n"
                  "(revolution-averaged descriptors)")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.42), ncol=2,
-              frameon=False, fontsize=6.5, columnspacing=1.2,
-              handlelength=1.4)
 
+    # Legend row for panel (a), directly below it
+    lega = fig.add_subplot(gs[1])
+    lega.axis("off")
+    lega.legend(handles=[p1, p2],
+                labels=["Type A (revolutions)", "Type B (Monte Carlo)"],
+                loc="center", ncol=2, frameon=False, fontsize=6.5,
+                columnspacing=1.2, handlelength=1.4)
+
+    # Panel (b): kept revolutions
+    axb = fig.add_subplot(gs[2])
     table = pd.read_csv(FOLDER / "profile_analysis.csv")
-    ax = axes[1]
     sweeps = sorted(table["sweep_index"].unique())
     colors = ["#0072B2", "#D95319", "#009E73", "#CC79A7"]
     line_handles = []
+    line_labels = []
     for s, color in zip(sweeps, colors):
         g = table[table.sweep_index == s]
-        (handle,) = ax.plot(g["angle_deg"], g["smoothed_profile_nm"],
-                            linewidth=0.7, alpha=0.8, color=color,
-                            label=f"rev {int(s)}")
+        (handle,) = axb.plot(g["angle_deg"], g["smoothed_profile_nm"],
+                             linewidth=0.7, alpha=0.8, color=color)
         line_handles.append(handle)
-    ax.set_xlim(0, 362)
-    ax.set_xlabel("surface angle, deg")
-    ax.set_ylabel("profile height, nm")
-    ax.set_title("(b) Kept revolutions of session A4 (after closure)")
-    fig.legend(handles=line_handles,
-               loc="lower center", bbox_to_anchor=(0.5, -0.01), ncol=4,
-               frameon=False, fontsize=6.5, columnspacing=1.2,
-               handlelength=1.4)
-    fig.subplots_adjust(hspace=0.62)
-    fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf", bbox_inches="tight")
+        line_labels.append(f"rev {int(s)}")
+    axb.set_xlim(0, 362)
+    axb.set_xlabel("surface angle, deg")
+    axb.set_ylabel("profile height, nm")
+    axb.set_title("(b) Kept revolutions of session A4 (after closure)")
+
+    # Legend row for panel (b), directly below it
+    legb = fig.add_subplot(gs[3])
+    legb.axis("off")
+    legb.legend(handles=line_handles, labels=line_labels,
+                loc="center", ncol=4, frameon=False, fontsize=6.5,
+                columnspacing=1.2, handlelength=1.4)
+
+    fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf")
     plt.close(fig)
     print("wrote fig3_uncertainty.pdf")
 
