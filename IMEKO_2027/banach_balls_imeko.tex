@@ -9,8 +9,8 @@
 \begin{document}
 
 % ARTICLE TITLE
-\title{Interferometric roundness measurement of ceramic bearing balls:
-repeatability and uncertainty assessment}
+\title{Interferometric characterisation of ceramic bearing balls:
+measurement uncertainty and discrimination capability}
 
 % AUTHOR NAMES WITH AN AFFILIATION INDEX
 \author[a1]{Dawid Kucharski}
@@ -28,17 +28,16 @@ Technology, Piotrowo 3, 60-965 Pozna\'n, Poland}
 
 \begin{abstract}
 An interferometric method for characterising circumferential profile
-deviations of ceramic bearing balls is investigated in terms of measurement
-precision, uncertainty and discrimination capability. Two \qty{30}{mm} alumina
+deviations of ceramic bearing balls is investigated for measurement
+uncertainty and discrimination capability. Two \qty{30}{mm} alumina
 bearing balls of grade~G16 were measured with a Twyman--Green interferometer,
 combining synchronised angular positioning, overlap-based closure correction
 and revolution averaging. Roundness (\desc{RONt}, \desc{RONq}), profile
 (\desc{Ra}) and Banach-space descriptors were evaluated over eight
-independently mounted sessions (four per ball; one commissioning session
-excluded). The
+independently mounted sessions (one commissioning session excluded). The
 revolution-averaged \desc{RONt} spanned \SIrange{135}{559}{nm} per session,
 while the between-session scatter was \SI{10}{nm} for \desc{RONq} and
-\SI{5.5}{nm} for \desc{Ra}, of the same order as the within-session terms. The two
+\SI{5.5}{nm} for \desc{Ra}. The two
 balls differ by about \SI{9}{nm} in \desc{Ra} ($p=0.062$); for five
 independent sessions per ball the projected minimum detectable difference is
 approximately \SI{11}{nm} at 80\,\% statistical power.
@@ -64,12 +63,10 @@ Kucharski and Wieczorowski~\cite{kucharski2025radial} developed radial image
 processing that decodes the phase of circular interferograms and reconstructs
 displacement profiles at sub-micrometre precision, and
 Kucharski~\cite{kucharski2026gradient} introduced Banach-space descriptors
-($L_1$, $L_2$, $L_\infty$, BV, $W^{1,2}$) that complement amplitude-averaging
-ISO parameters, with demonstrated sensitivity to localised defects. The
-present study applies this pipeline to certified bearing balls and addresses
-the question that decides its usefulness: how large is the between-session
-variability relative to the within-session variability, and what between-ball
-difference can be resolved?
+complementing amplitude-averaging ISO parameters. The present study applies
+this pipeline to certified bearing balls and asks how large the
+between-session variability is relative to the within-session variability,
+and what between-ball difference can be resolved.
 
 The contribution is threefold: (i)~a processing chain with fully synchronised
 camera--stage geometry, a \qty{400}{\degree}-overlap closure correction, and
@@ -88,8 +85,10 @@ The specimens are two \qty{30}{mm} aluminium-oxide (Al\textsubscript{2}O\textsub
 grade G16, lot AO2601021, produced by SFERAX S.A. and supplied by RGPBALLS
 S.r.l.~\cite{rgpballs}. The ball is placed on the rim of a tube and fixed with
 hard wax, so that it rotates with the stage about its own vertical axis. Each
-re-mount lets the ball settle with a new, effectively random rotation axis, so
-every session samples a different great circle of the sphere; the
+re-mount lets the ball settle with a new axis orientation, so
+every session samples a slightly different circumferential locus on the
+sphere (the latitude of the sampled circle is set by the optical alignment);
+the
 between-session precision reported here therefore includes the
 circumferential-trajectory variation of the sampled profile. A
 Twyman--Green interferometer with a stabilised \qty{532}{nm} laser illuminates
@@ -100,23 +99,21 @@ Each session comprises seven continuous \qty{400}{\degree} revolutions (about
 revolution re-measures the same surface sector and is used for closure
 control. The stage position is logged for every frame and interpolated to the
 camera hardware timestamp, giving the continuous rotation angle of each image.
-Unlike the unsynchronised setups of the earlier work, no frame assumes a
-uniform angular step: the logged frame-to-frame increments show a scatter of
-\SI{4.4e-4}{\degree} (standard deviation), while the accumulated deviation
-from the nominal uniform step reaches \SI{0.07}{\degree} within one session
---- an error that a fixed-step assumption would propagate into the profile.
+Unlike earlier unsynchronised setups, no frame assumes a uniform angular
+step: the logged increments show \SI{4.4e-4}{\degree} scatter while the
+accumulated deviation from the nominal step reaches \SI{0.07}{\degree} per
+session, which a fixed-step assumption would propagate into the profile.
 The optical layout and component details of the interferometer are described
 in~\cite{kucharski2026gradient,kucharski2025radial}; only the ball-bearing
 stage shown in Fig.~\ref{fig:setup} is specific to this study.
 
 \begin{figure*}[!ht]
 \centering
-\includegraphics[height=3.6cm]{setup_overview.jpeg}\hfill
-\includegraphics[height=3.6cm]{setup_ball_closeup.jpeg}
+\includegraphics[height=2.8cm]{setup_overview.jpeg}\hfill
+\includegraphics[height=2.8cm]{setup_ball_closeup.jpeg}
 \caption{Measurement setup: (a)~overview of the Twyman--Green interferometer
-and camera on the optical table, with the enclosed ball stage on the right;
-(b)~wax-mounted \qty{30}{mm} ceramic ball on the rotary stage with degree
-markings. The optical layout and component details are described
+and camera on the optical table; (b)~wax-mounted \qty{30}{mm} ceramic ball on
+the rotary stage. The optical layout and component details are described
 in~\cite{kucharski2026gradient}.}
 \label{fig:setup}
 \end{figure*}
@@ -126,11 +123,13 @@ in~\cite{kucharski2026gradient}.}
 \begin{enumerate}
 \item \emph{Per-frame phase decoding:} the excess fraction of the fringe order
 is fitted from the ring-diameter law, following the central-phase principle
-of~\cite{Meijer2018}, and refined by a sinusoidal radial-profile
-fit; a temporal continuity gate compares every suspicious jump against the raw
-images and re-fits or rejects artefacts; failed frames are recovered by
-ring-flow tracking. Across all sessions no frame failed permanently, and every
-jump remaining after the gate was image-confirmed as a real ball slip.
+of~\cite{Meijer2018}, and refined by a sinusoidal radial-profile fit; a
+continuity gate re-checks every suspicious jump against the raw images;
+failed frames are recovered by ring-flow tracking. Across the eight sessions
+one frame failed permanently (0.0001\,\%), and every
+jump remaining after the gate was image-confirmed as a fringe displacement;
+slip on the mount is the most plausible explanation, but alternative origins
+cannot be fully excluded for individual events.
 \item \emph{Geometry:} sweep and angle assignment uses the logged stage
 positions, so the analysis follows the true continuous rotation.
 \item \emph{Form removal:} the first harmonic (least-squares circle, LSC) is
@@ -155,47 +154,50 @@ Descriptors are computed twice: on the pooled sequence of all kept samples
 (``pooled''), and on the revolution-averaged profile (``mean''). A
 \qty{20}{dof} cubic spline provides the low-pass filter, identical to the
 processing of the reference objects in the published work. ISO roundness
-parameters follow ISO~12181~\cite{iso12181} and are reported with the
-filtering and association stated above; Banach descriptors are the
-$L_1$ and $L_2$ norms, the bounded-variation (BV) total variation and the
-$W^{1,2}$ seminorm, which are gradient-sensitive, and the $L_\infty$ norm,
-which is amplitude-based~\cite{kucharski2026gradient}. The defect-detection
-sensitivity of the gradient-sensitive descriptors was demonstrated by
-Kucharski~\cite{kucharski2026gradient}; they are retained here as descriptors
-for eventual defect detection on bearing balls, while the ISO parameters serve
-as the precision reference.
+parameters follow ISO~12181~\cite{iso12181} with the filtering and
+association stated above; the Banach descriptors are the gradient-sensitive
+$L_1$, $L_2$ norms, BV total variation and $W^{1,2}$ seminorm and the
+amplitude-based $L_\infty$ norm, computed on the \qty{0.5}{\degree}-binned
+revolution-averaged profile (all in nanometres)~\cite{kucharski2026gradient};
+their defect-detection sensitivity was demonstrated by
+Kucharski~\cite{kucharski2026gradient}. The primary measurand of this
+study is the set of descriptor values of the processed residual
+circumferential profile defined by the procedure above~\cite{vim}; these are
+not unrestricted roundness or spherical-form assessments.
 
 
 \section{Uncertainty evaluation}
 
-Uncertainties follow the GUM framework~\cite{jcgm100} and its
-Supplement~1~\cite{jcgm101}. The Type~A contribution $u_A$ is the standard
+Uncertainties follow the structure of the GUM~\cite{jcgm100} with Monte
+Carlo propagation per its
+Supplement~1~\cite{jcgm101}; full GUM compliance and metrological
+traceability are not claimed here. The Type~A contribution $u_A$ is the standard
 uncertainty of the session descriptor derived from the revolution-to-revolution
 scatter (Student-t; leave-one-out jackknife for the revolution-averaged
 profile); it is not the standard deviation of individual profile samples.
 Type~B contributions are propagated through the descriptor computation by
-Monte Carlo simulation with $M=400$ trials, giving a standard error of the
-resulting $u_B$ below \SI{4}{\percent}; all inputs are modelled as Gaussian:
+Monte Carlo simulation with $M=10\,000$ trials (standard error of $u_B$
+below \SI{1}{\percent}); all inputs are modelled as Gaussian:
 height-scale calibration \SI{5}{\percent} (bounded by an independent
 raw-image cross-check), laser wavelength \SI{1}{nm} at
-\SI{532}{nm}, stage angle \SI{0.0003}{\degree} (consistent with the
-\SI{4.4e-4}{\degree} scatter of the logged frame increments) plus a per-frame
-angle jitter of \SI{3e-4}{\degree} derived from the second differences of the
-logged positions, and residual closure drift
+\SI{532}{nm}, stage angle \SI{0.0003}{\degree} plus a per-frame angle jitter
+of \SI{3e-4}{\degree}, both consistent with the \SI{4.4e-4}{\degree}
+scatter of the logged frame increments, and residual closure drift
 \SI{100}{nm} per revolution. The combined and expanded uncertainties are
 \begin{equation}
 u_c = \sqrt{u_A^2 + u_B^2}, \qquad U = k\,u_c \quad (k=2),
 \end{equation}
 where $k=2$ gives approximate \SI{95}{\percent} coverage under the Gaussian
-assumptions. For the cleanest session (A4) the expanded uncertainties are
-\SI{47}{nm} for the revolution-averaged \desc{RONt}, \SI{12}{nm} for
-\desc{RONq} and \SI{11}{nm} for \desc{Ra}. A complete GUM-compliant budget
-would additionally require between-session components; these are treated
-separately below as intermediate precision.
+assumptions; numerically the $k=2$ interval contains \SIrange{95}{98}{\percent}
+of the propagated distributions. For the cleanest session (A4) the expanded
+uncertainties are \SI{47}{nm} (\desc{RONt}), \SI{11}{nm} (\desc{RONq}) and
+\SI{11}{nm} (\desc{Ra}); across the eight sessions the expanded \desc{Ra}
+uncertainty ranges from \SI{11}{nm} to \SI{106}{nm} (median \SI{20}{nm}).
 
 The between-session component, which no single-session budget can capture, is
-estimated from the nested design (sessions within balls) by an unbalanced
-one-way analysis of variance. The minimum between-ball difference detectable
+treated below as intermediate precision~\cite{iso5725}, estimated from the
+nested design (sessions within balls) by an unbalanced one-way analysis of
+variance. The minimum between-ball difference detectable
 at significance level $\alpha=0.05$ with power $1-\beta=0.8$ is
 \begin{equation}
 D_{80} = \bigl( t_{1-\alpha/2}(\nu) + t_{1-\beta}(\nu) \bigr)\,
@@ -230,7 +232,7 @@ scatter of Table~\ref{tab:variance} is of the same order as, or larger than,
 these within-session terms. Between-session variability, associated with
 re-mounting and changes of the sampled circumferential trajectory, therefore
 dominates the total measurement variability; in the terminology of
-ISO~5725 the between-session scatter is intermediate precision rather than
+ISO~5725~\cite{iso5725} the between-session scatter is intermediate precision rather than
 repeatability.
 
 \begin{figure}[!ht]\centering
@@ -285,16 +287,18 @@ Table~\ref{tab:variance} gives the between-session standard deviations and the
 corresponding detectable differences. For mean \desc{Ra} the between-session
 scatter is \SI{5.5}{nm} and the two balls differ by about \SI{9}{nm}
 ($p=0.062$), short of significance at the \SI{5}{\percent} level; the
-projected detectable difference is \SI{11}{nm} for five
-sessions per ball, and the current design ($n=4$ sessions per ball)
-resolves \SI{13}{nm}.
+95\,\% confidence interval of the difference is \SIrange{-0.6}{18}{nm},
+and the Welch ($p=0.081$) and exact permutation ($p=0.057$) tests agree.
+The detectable difference is \SI{13}{nm} from the exact noncentral-t power
+calculation (closed form \SI{12.9}{nm}), or \SI{11}{nm} for five sessions
+per ball; the 95\,\% confidence interval of the between-session scatter
+itself is \SIrange{3.5}{12}{nm}.
 
 \begin{table*}[!ht]
 \centering
 \caption{Between-session standard deviations and minimum detectable
-between-ball differences at 80\,\% power ($\alpha=0.05$): $D_{80}$ at the
-current effective sample size $n_0$, and projected for $k=5$ sessions per
-ball.}
+between-ball differences at 80\,\% power ($\alpha=0.05$), at the current
+sample size and projected for $k=5$ sessions per ball.}
 \label{tab:variance}
 \begin{tabular}{lccc}
 \toprule
@@ -311,15 +315,23 @@ mean $L_\infty$ & 67 & 159 & 136 \\
 
 Three findings follow. First, the processing chain is robust: across
 \num{8} sessions (about 1.12~million frames) only one frame failed
-permanently (about 0.0001\,\%), and
+permanently, and
 no processing artefact survived the raw-image validation. Second, the
 resolution is limited by between-session variability rather than by
 within-session scatter or frame processing: repeated re-mounting of the same
-ball contributes \SI{5.5}{nm} of scatter on the revolution-averaged \desc{Ra},
-of the same order as the within-session terms. Third, the two balls differ by
+ball contributes \SI{5.5}{nm} of scatter on the revolution-averaged \desc{Ra}.
+Third, the two balls differ by
 about \SI{9}{nm} in mean \desc{Ra}, short of significance ($p=0.062$), and the
 detectable difference at 80\,\% power is \SI{11}{nm} for five sessions per
-ball. The present
+ball; this is a statistical capability of the session-averaged comparison,
+distinct from the per-frame resolution of the instrument. The principal
+results are stable across processing choices: slip-rejection thresholds of
+30--90 leave the session A4 descriptors unchanged and the spline strength
+(10--80 effective degrees of freedom) has no measurable effect, whereas the
+harmonic-removal order and the closure correction matter strongly
+(\desc{RONt} 835~nm to 161~nm for $n=2\dots8$; pooled \desc{RONt} 424~nm
+against 538~nm without closure). The
+present
 measurements characterise individual circumferential profiles after removal of
 the first eight harmonics and therefore do not establish conformity with the
 G16 spherical form tolerance of about \SI{0.4}{\micro\metre}; individual
@@ -329,35 +341,27 @@ residual profiles, not to spherical form.
 Regarding the descriptor families: the peak-amplitude metrics (\desc{RONt},
 \desc{Rz}, $L_\infty$) carried the largest between-session scatter, whereas
 the mean amplitude statistics (\desc{Ra}, \desc{Rq}, \desc{RONq}) were the
-most stable and hence the most useful for between-ball comparisons. The
-gradient-sensitive Banach descriptors (BV, $W^{1,2}$) remain available for
-defect detection on such balls, as demonstrated by
-Kucharski~\cite{kucharski2026gradient}.
+most stable and hence the most useful for between-ball comparisons.
 
 
 \section{Conclusions}
 
 Interferometric characterisation of ceramic bearing balls demonstrated that
 between-session variability is of the same order as the within-session terms
-and defines the achievable discrimination capability.
-Synchronised angular positioning, overlap-based closure correction and
-revolution averaging enabled the reconstruction of residual circumferential
-profiles. The two balls differ by about \SI{9}{nm} in the revolution-averaged
-\desc{Ra} ($p=0.062$), short of significance at the \SI{5}{\percent} level.
-Improved mounting
-stability, controlled
-trajectories and more independent sessions are needed to firm up
-discrimination capability. Further work will compare these Twyman--Green
+and defines the achievable discrimination capability. Synchronised angular
+positioning, overlap-based closure correction and revolution averaging
+enabled the reconstruction of residual circumferential profiles. The two
+balls differ by about \SI{9}{nm} in the revolution-averaged \desc{Ra}
+($p=0.062$), short of significance at the \SI{5}{\percent} level; improved
+mounting stability, controlled trajectories and more independent sessions are
+needed to firm up discrimination capability. Further work will compare these
 profiles with white-light interferometric (WLI Optiva) measurements of the
-same balls. As in routine ball inspection, both instruments will sample
-random equators rather than one specially positioned profile, so the
-comparison will be descriptor-level and distributional, with data fusion
-across instruments. The processing code and the session-level results are
-available at \url{https://github.com/dawidkucharski/banach-profile-metrology};
-the raw interferograms (\qty{40}{GB} per campaign) remain with the authors
-and are available from the corresponding author on request.
+same balls, sampling randomly oriented circumferential profiles as in
+routine inspection, for descriptor-level comparison and data fusion. Code
+and session-level results: \url{https://github.com/dawidkucharski/banach-profile-metrology};
+raw interferograms (\qty{40}{GB} per campaign) available on request.
 
-\begin{thebibliography}{8}
+\begin{thebibliography}{10}
 
 \bibitem{kucharski2025radial}
 D.~Kucharski, M.~Wieczorowski, Radial image processing for phase extraction in
@@ -386,6 +390,15 @@ ISO 3290-2:2014, Rolling bearings --- Balls --- Part 2: Ceramic balls. ISO.
 \bibitem{iso12181}
 ISO 12181-1:2011, Geometrical product specifications (GPS) --- Roundness ---
 Part 1: Vocabulary and parameters of roundness. ISO.
+
+\bibitem{iso5725}
+ISO 5725-2:2019, Accuracy (trueness and precision) of measurement methods
+and results --- Part 2: Basic method for the determination of repeatability
+and reproducibility of a standard measurement method. ISO.
+
+\bibitem{vim}
+JCGM 200:2012, International vocabulary of metrology --- Basic and general
+concepts and associated terms (VIM). BIPM.
 
 \bibitem{jcgm100}
 JCGM 100:2008, Evaluation of measurement data --- Guide to the expression of

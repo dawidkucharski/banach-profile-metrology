@@ -31,7 +31,7 @@ def make_harmonics() -> None:
     a8, m8 = _mean_profile(base / "bearing_ball_1_waxed7_s4_auto_h8_close")
     ront = lambda m: np.nanmax(m) - np.nanmin(m)
     ronq = lambda m: np.sqrt(np.nanmean(m**2))
-    fig, axes = plt.subplots(2, 1, figsize=(4.8, 3.7), sharex=True)
+    fig, axes = plt.subplots(2, 1, figsize=(4.8, 3.1), sharex=True)
     axes[0].plot(a1, m1, linewidth=1.0, color="#0072B2")
     axes[0].set_ylabel("height, nm")
     axes[0].set_title("(a) LSC-centred mean profile (first harmonic removed)")
@@ -55,8 +55,10 @@ def make_sessions() -> None:
     """Session scatter of the mean-profile descriptors for both balls."""
     summary = pd.read_csv(PROJECT / "results/bearing_ball_profile_analysis/balls_summary.csv")
     sub = summary[summary.variant.str.endswith("auto_h8_close")].copy()
-    sub["session_idx"] = sub.groupby("ball").cumcount() + 1
-    fig, axes = plt.subplots(1, 3, figsize=(13.6, 4.2))
+    label_map = {"repeat": "A2", "s3": "A3", "s4": "A4", "s5": "A5",
+                 "s1": "B1", "s2": "B2", "s3": "B3", "s4": "B4"}
+    sub["label"] = sub["session"].map(label_map)
+    fig, axes = plt.subplots(1, 3, figsize=(13.6, 3.2))
     descriptors = [
         ("mean_profile_roundness_RONt_nm", "mean RONt, nm"),
         ("mean_profile_roundness_RONq_nm", "mean RONq, nm"),
@@ -64,11 +66,13 @@ def make_sessions() -> None:
     ]
     for ax, (key, ylabel) in zip(axes, descriptors):
         for ball, marker in ((1, "o"), (2, "s")):
-            data = sub[sub.ball == ball]
-            ax.plot(data.session_idx, data[key], marker=marker, linestyle="none",
+            data = sub[sub.ball == ball].sort_values("label")
+            ax.plot(range(len(data)), data[key], marker=marker, linestyle="none",
                     color=f"C{ball - 1}", label=f"ball {ball}")
             ax.axhline(data[key].mean(), color=f"C{ball - 1}", linestyle="--", linewidth=0.8)
-        ax.set_xlabel("session number")
+        ax.set_xticks(range(4))
+        ax.set_xticklabels(["A2/B1", "A3/B2", "A4/B3", "A5/B4"])
+        ax.set_xlabel("session")
         ax.set_ylabel(ylabel)
         ax.legend()
     fig.tight_layout()

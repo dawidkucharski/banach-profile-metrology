@@ -1,0 +1,45 @@
+== STATISTICS (mean Ra, 8 sessions, A1 excluded) ==
+ball1 n=4 mean=29.21 sd=7.03 | [32.1 37.8 23.9 23. ]
+ball2 n=4 mean=20.37 sd=3.16 | [22.5 16.2 23.1 19.8]
+pooled sigma_sess=5.45 | diff=8.84 | se=3.86
+95% CI diff: (-0.59, 18.28)
+Student t=2.293 p=0.0617 | Welch p=0.0810 | permutation p=0.0571
+MDD exact nct=12.98 | approx=12.93 nm
+sigma_sess 95% CI: (3.51, 12.01) nm
+
+== HARMONIC ORDER (A4, drops 0,5,6, dof 20, closure) ==
+h= 1: mean_RONt=  834.8 mean_RONq= 221.5 mean_Ra= 195.7 | pooled_RONt= 1121.6
+h= 2: mean_RONt=  306.9 mean_RONq=  68.0 mean_Ra=  55.3 | pooled_RONt=  540.5
+h= 4: mean_RONt=  220.6 mean_RONq=  35.3 mean_Ra=  28.2 | pooled_RONt=  440.5
+h= 6: mean_RONt=  220.7 mean_RONq=  34.7 mean_Ra=  27.6 | pooled_RONt=  450.7
+h= 8: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+h=10: mean_RONt=  147.6 mean_RONq=  24.9 mean_Ra=  20.3 | pooled_RONt=  409.8
+
+== SLIP THRESHOLD (A4, per-sweep REAL counts {0: 59, 1: 2, 2: 9, 3: 8, 4: 3, 5: 133, 6: 187}) ==
+thr=30 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+thr=45 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+thr=60 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+thr=75 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+thr=90 drops=[0, 5, 6]: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9
+
+== SPLINE DOF (A4, h8, drops 0,5,6) ==
+dof= 10: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+dof= 20: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+dof= 40: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+dof= 80: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+
+== CLOSURE ON/OFF (A4, h8, dof 20) ==
+close=True: mean_RONt=  161.4 mean_RONq=  29.2 mean_Ra=  23.9 | pooled_RONt=  423.8
+close=False: mean_RONt=  207.4 mean_RONq=  29.9 mean_Ra=  24.3 | pooled_RONt=  538.2
+
+== INJECTION (A4, h8): 100 nm sinusoids ==
+order= 6: pooled_RONt  423.8-> 423.6 (d=  -0.3) | mean_Ra   23.9->  23.9 (d=  +0.0)
+order=12: pooled_RONt  423.8-> 530.3 (d=+106.5) | mean_Ra   23.9->  67.4 (d= +43.5)
+
+== REVOLUTION CORRELATIONS (A4 kept revs, 0.5-deg bins) ==
+rev 1 vs 2: r=-0.187
+rev 1 vs 3: r=0.537
+rev 1 vs 4: r=0.251
+rev 2 vs 3: r=0.005
+rev 2 vs 4: r=-0.253
+rev 3 vs 4: r=-0.306

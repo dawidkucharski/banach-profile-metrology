@@ -93,6 +93,7 @@ def main() -> None:
     parser.add_argument("--variant", default="results/bearing_ball_profile_analysis/bearing_ball_1_waxed7_no_sweep01_h8_close")
     parser.add_argument("--n-mc", type=int, default=400)
     parser.add_argument("--seed", type=int, default=20261116)
+    parser.add_argument("--dump-samples", default="", help="Write the raw MC samples to this JSON file (for coverage checks)")
     args = parser.parse_args()
 
     folder = Path(args.variant)
@@ -142,6 +143,9 @@ def main() -> None:
         budget[key] = {"u_A_nm": u_a, "u_B_mc_nm": u_mc, "u_c_nm": u_c, "U95_k2_nm": 2.0 * u_c}
         print(f"{key:42s} {u_a:8.1f} {u_mc:9.1f} {u_c:8.1f} {2.0 * u_c:9.1f}")
     (folder / "uncertainty_budget.json").write_text(json.dumps(budget, indent=2))
+    if args.dump_samples:
+        with open(args.dump_samples, "w") as handle:
+            json.dump(mc_samples, handle)
     # merge the combined expanded uncertainty into metrics.json (additive keys)
     # so the figure writers and summary tables pick up the Type A+B values
     for key, values in budget.items():
