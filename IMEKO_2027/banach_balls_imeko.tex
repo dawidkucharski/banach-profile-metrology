@@ -33,14 +33,15 @@ precision, uncertainty and discrimination capability. Two \qty{30}{mm} alumina
 bearing balls of grade~G16 were measured with a Twyman--Green interferometer,
 combining synchronised angular positioning, overlap-based closure correction
 and revolution averaging. Roundness (\desc{RONt}, \desc{RONq}), profile
-(\desc{Ra}) and Banach-space descriptors were evaluated over seven
-independently mounted sessions (one commissioning session excluded). The
+(\desc{Ra}) and Banach-space descriptors were evaluated over eight
+independently mounted sessions (four per ball; one commissioning session
+excluded). The
 revolution-averaged \desc{RONt} spanned \SIrange{135}{559}{nm} per session,
-while the between-session scatter was \SI{9.9}{nm} for \desc{RONq} and
-\SI{5.1}{nm} for \desc{Ra}, exceeding the within-session variability. The two
-balls differ by about \SI{11}{nm} in \desc{Ra} ($p=0.036$); for five
+while the between-session scatter was \SI{10}{nm} for \desc{RONq} and
+\SI{5.5}{nm} for \desc{Ra}, of the same order as the within-session terms. The two
+balls differ by about \SI{9}{nm} in \desc{Ra} ($p=0.062$); for five
 independent sessions per ball the projected minimum detectable difference is
-approximately \SI{10}{nm} at 80\,\% statistical power.
+approximately \SI{11}{nm} at 80\,\% statistical power.
 \end{abstract}
 
 \begin{keywords}
@@ -206,8 +207,8 @@ standard deviation and $n$ the number of independent sessions per ball.
 
 \section{Results and discussion}
 
-Figure~\ref{fig:sessions} and Table~\ref{tab:sessions} summarise the seven
-sessions (three for ball~1, four for ball~2) analysed here; one declared
+Figure~\ref{fig:sessions} and Table~\ref{tab:sessions} summarise the eight
+sessions (four per ball) analysed here; one declared
 commissioning session was excluded. The revolution-averaged \desc{Ra} spans
 \SIrange{16}{38}{nm}, and the within-session Type~A terms are of the order of
 a few nanometres per revolution.
@@ -224,11 +225,11 @@ revolution-to-revolution scatter on which Type~A is based.}
 Figure~\ref{fig:uncertainty} details the uncertainty structure of session A4.
 The Type~B contribution, dominated by the height-scale term, exceeds the
 revolution-to-revolution Type~A scatter for every descriptor, and the kept
-revolutions agree within a few nanometres after closure; both are up to an
-order of magnitude smaller than the between-session scatter of
-Table~\ref{tab:variance}. Between-session variability, associated with
+revolutions agree within a few nanometres after closure. The between-session
+scatter of Table~\ref{tab:variance} is of the same order as, or larger than,
+these within-session terms. Between-session variability, associated with
 re-mounting and changes of the sampled circumferential trajectory, therefore
-exceeds the within-session measurement variability; in the terminology of
+dominates the total measurement variability; in the terminology of
 ISO~5725 the between-session scatter is intermediate precision rather than
 repeatability.
 
@@ -262,6 +263,7 @@ Ball & Session & kept & mean \desc{RONt} & mean \desc{RONq} & mean \desc{Ra}
 1 & A2 & 2 & 394 & 45 & 32 & 916 \\
 1 & A3 & 4 & 559 & 58 & 38 & 1040 \\
 1 & A4 & 4 & 161 & 29 & 24 & 424 \\
+1 & A5 & 4 & 233 & 31 & 23 & 814 \\
 2 & B1 & 4 & 269 & 30 & 22 & 829 \\
 2 & B2 & 3 & 135 & 21 & 16 & 512 \\
 2 & B3 & 5 & 245 & 32 & 23 & 1796 \\
@@ -274,17 +276,18 @@ Ball & Session & kept & mean \desc{RONt} & mean \desc{RONq} & mean \desc{Ra}
 \centering
 \includegraphics[width=\textwidth]{fig4_sessions.pdf}
 \caption{Between-session scatter of the revolution-averaged descriptors
-(sessions A2--A4 for ball~1, B1--B4 for ball~2; dashed lines: per-ball
+(sessions A2--A5 for ball~1, B1--B4 for ball~2; dashed lines: per-ball
 means).}
 \label{fig:sessions}
 \end{figure*}
 
 Table~\ref{tab:variance} gives the between-session standard deviations and the
 corresponding detectable differences. For mean \desc{Ra} the between-session
-scatter is \SI{5.1}{nm} and the two balls differ by about \SI{11}{nm}
-($p=0.036$); the projected detectable difference is \SI{10}{nm} for five
-sessions per ball, and the current design ($n\approx3.4$ sessions per ball)
-resolves \SI{14}{nm}.
+scatter is \SI{5.5}{nm} and the two balls differ by about \SI{9}{nm}
+($p=0.062$), short of significance at the \SI{5}{\percent} level; the
+projected detectable difference is \SI{11}{nm} for five
+sessions per ball, and the current design ($n=4$ sessions per ball)
+resolves \SI{13}{nm}.
 
 \begin{table*}[!ht]
 \centering
@@ -298,24 +301,25 @@ ball.}
 Descriptor & $\sigma_\text{sess}$ & $D_{80}$, now & $D_{80}$, $k=5$ \\
  & (nm) & (nm) & (nm) \\
 \midrule
-mean \desc{Ra} & 5.1 & 14 & 10 \\
-mean \desc{RONq} & 9.9 & 27 & 20 \\
-mean \desc{RONt} & 135 & 364 & 274 \\
-mean $L_\infty$ & 69 & 184 & 139 \\
+mean \desc{Ra} & 5.5 & 13 & 11 \\
+mean \desc{RONq} & 10 & 24 & 20 \\
+mean \desc{RONt} & 133 & 315 & 269 \\
+mean $L_\infty$ & 67 & 159 & 136 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 Three findings follow. First, the processing chain is robust: across
-\num{7} sessions (about \num{980000} frames) no frame failed permanently
-and no processing artefact survived the raw-image validation. Second, the
+\num{8} sessions (about 1.12~million frames) only one frame failed
+permanently (about 0.0001\,\%), and
+no processing artefact survived the raw-image validation. Second, the
 resolution is limited by between-session variability rather than by
 within-session scatter or frame processing: repeated re-mounting of the same
-ball contributes \SI{5.1}{nm} of scatter on the revolution-averaged \desc{Ra},
-an order of magnitude above the within-session terms. Third, the two balls
-differ by about \SI{11}{nm} in mean \desc{Ra} ($p=0.036$), and the detectable
-difference at 80\,\% power is \SI{10}{nm} for five sessions per ball. The
-present
+ball contributes \SI{5.5}{nm} of scatter on the revolution-averaged \desc{Ra},
+of the same order as the within-session terms. Third, the two balls differ by
+about \SI{9}{nm} in mean \desc{Ra}, short of significance ($p=0.062$), and the
+detectable difference at 80\,\% power is \SI{11}{nm} for five sessions per
+ball. The present
 measurements characterise individual circumferential profiles after removal of
 the first eight harmonics and therefore do not establish conformity with the
 G16 spherical form tolerance of about \SI{0.4}{\micro\metre}; individual
@@ -334,11 +338,13 @@ Kucharski~\cite{kucharski2026gradient}.
 \section{Conclusions}
 
 Interferometric characterisation of ceramic bearing balls demonstrated that
-between-session variability exceeds within-session measurement variability.
+between-session variability is of the same order as the within-session terms
+and defines the achievable discrimination capability.
 Synchronised angular positioning, overlap-based closure correction and
 revolution averaging enabled the reconstruction of residual circumferential
-profiles. The two balls differ by about \SI{11}{nm} in the revolution-averaged
-\desc{Ra} ($p=0.036$). Improved mounting
+profiles. The two balls differ by about \SI{9}{nm} in the revolution-averaged
+\desc{Ra} ($p=0.062$), short of significance at the \SI{5}{\percent} level.
+Improved mounting
 stability, controlled
 trajectories and more independent sessions are needed to firm up
 discrimination capability. Further work will compare these Twyman--Green
