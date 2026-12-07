@@ -34,8 +34,8 @@ def make_uncertainty() -> None:
     # Deterministic layout: each legend lives in its own dedicated grid row,
     # so it can never overlap any axis or any other label.
     fig = plt.figure(figsize=(4.6, 4.4))
-    gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 0.7, 3.0, 0.6],
-                          hspace=0.30, left=0.19, right=0.98,
+    gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 0.9, 3.0, 0.8],
+                          hspace=0.42, left=0.25, right=0.98,
                           top=0.96, bottom=0.02)
 
     # Panel (a): Type A/B bar chart
@@ -57,7 +57,7 @@ def make_uncertainty() -> None:
     lega.axis("off")
     lega.legend(handles=[p1, p2],
                 labels=["Type A (revolutions)", "Type B (Monte Carlo)"],
-                loc="center", ncol=2, frameon=False, fontsize=6.5,
+                loc="lower center", ncol=2, frameon=False, fontsize=6.5,
                 columnspacing=1.2, handlelength=1.4)
 
     # Panel (b): kept revolutions
@@ -82,7 +82,7 @@ def make_uncertainty() -> None:
     legb = fig.add_subplot(gs[3])
     legb.axis("off")
     legb.legend(handles=line_handles, labels=line_labels,
-                loc="center", ncol=4, frameon=False, fontsize=6.5,
+                loc="lower center", ncol=4, frameon=False, fontsize=6.5,
                 columnspacing=1.2, handlelength=1.4)
 
     fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf")
