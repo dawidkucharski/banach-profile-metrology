@@ -40,9 +40,9 @@ def make_uncertainty() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels(df.descriptor)
     ax.invert_yaxis()
+    ax.set_xlim(0, 1.12 * max(df.u_A.max(), df.u_B.max()))
     ax.set_xlabel("standard uncertainty, nm")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
-              frameon=False, fontsize=6.5)
+    ax.legend(loc="upper right", frameon=False, fontsize=6.5)
     ax.set_title("(a) Uncertainty contributions, ball 1, session A4\n"
                  "(revolution-averaged descriptors)")
 
@@ -55,8 +55,7 @@ def make_uncertainty() -> None:
                 label=f"rev {int(s)}")
     ax.set_xlabel("surface angle, deg")
     ax.set_ylabel("profile height, nm")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=5,
-              frameon=False, fontsize=6.5)
+    ax.legend(loc="upper right", frameon=False, fontsize=6, ncol=2)
     ax.set_title("(b) Kept revolutions of session A4 (after closure)")
     fig.tight_layout()
     fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf", bbox_inches="tight")
