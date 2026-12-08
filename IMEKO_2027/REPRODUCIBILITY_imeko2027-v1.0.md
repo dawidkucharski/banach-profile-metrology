@@ -1,8 +1,10 @@
-# Reproducibility package — imeko2027-v1.0
+# Reproducibility package — imeko2027-v1.1
 
 Exact code and data used for the submitted manuscript
 `banach_balls_imeko.tex` / `banach_balls_imeko.pdf` (4 pages, IMEKO 2027
-extended abstract). Git tag: `imeko2027-v1.0`.
+extended abstract). Git tag: `imeko2027-v1.1` (fifth revision: corrected
+spherical-harmonic normalisation, B3 phase diagnostics, $U_{k=2}$
+notation).
 
 ## Manuscript build
 
@@ -79,10 +81,24 @@ pdflatex -interaction=nonstopmode banach_balls_imeko.tex   # run twice
 | D80 exact (n = 4 / n = 5) | 12.98 / 11.04 nm |
 | D80 (n = 5) at CI bounds of SD | 7.1–24.3 nm |
 | k = 2 combined coverage (all sessions) | 90–96 % (mean 94 %) |
-| U95(mean Ra) range / median | 11–106 nm / 20 nm |
-| A4 U95 RONt/RONq/Ra | 47 / 11 / 11 nm |
+| U(k=2)(mean Ra) range / median | 11–106 nm / 20 nm |
+| A4 U(k=2) RONt/RONq/Ra | 47 / 11 / 11 nm |
 | A4 u_A vs u_B (Ra) | 3.9 vs 3.6 nm |
 | B3 u_A (Ra) | 52.8 nm |
 | Harmonic removal A4 (RONt/RONq/Ra) | 835→161 / 221→29 / 196→24 nm |
 | Harmonic removal, all sessions (RONt) | −35 % to −81 % (n = 1→8) |
 | Retention | 31/56 revolutions kept; 1 of ~1.12 M frames failed |
+
+## Spherical observability relation (Eq. (1))
+
+- Script: `tmp_revision/sh_equator_theory.py` (automated self-tests +
+  Monte Carlo); output: `tmp_revision/sh_equator_theory_verification.txt`.
+- Conventions: orthonormal $Y_{\ell m}$,
+  $E_\ell=\frac{1}{4\pi}\sum_m|a_{\ell m}|^2$,
+  $w_\ell^{(K)}=2\sum_{k=K+1}^{\ell}\frac{(\ell-k)!}{(\ell+k)!}P_\ell^k(0)^2$.
+- Reproduces all independent reviewer reference values (0.75, 0.625,
+  0.859375, 0.370941, 0.352394, ...) and the 200 000-orientation
+  degree-2 Monte Carlo (0.7494 ± 0.0011 vs 0.75).
+- B3 diagnostic: `tmp_revision/b3_phase_diagnostic.py` / `.txt`.
+- CV definition check: `tmp_revision/cv_check.py` (pooled session SD /
+  grand mean: Ra 22 %, RONq 30 %, RONt 49 %, $L_\infty$ 46 %).
