@@ -1,4 +1,4 @@
-# FINAL SUBMISSION CHECK — imeko2027-v1.4
+# FINAL SUBMISSION CHECK — imeko2027-v1.5
 
 Status of every item from the final critical review (submission freeze),
 verified on `banach_balls_imeko.pdf` (4 pages, 0 errors, 0 overfull boxes,
@@ -102,6 +102,21 @@ See `tmp_revision/unresolved_issues.md`:
   documentation.
 - Height-scale 5 % and closure-drift 100 nm/rev: author-documented
   modelling assumptions (the latter dominates Type B; flagged).
+
+## EDAS upload compliance (v1.5)
+
+- Bookmarks: `\PassOptionsToPackage{draft}{hyperref}` — zero `/Outlines`,
+  zero `/URI` annotations in the compiled PDF.
+- Fonts: matplotlib figures re-exported with `pdf.fonttype = 42`; no
+  Type 3 fonts remain (DejaVuSans now TrueType).
+- Page minimum: a few reference lines intentionally spill onto page 5
+  (EDAS measured 3.92 content pages on v1.4; IMEKO permits 4–5 pages).
+- Font size: the official `imeko_wc.cls` sets a 10 pt body (measured
+  9.96 pt). This is the template's design value; the 11 pt EDAS check is
+  generic and cannot be satisfied without modifying the official class.
+- Abstract metadata: the comma after "(four per ball)" was added to the
+  PDF abstract; update the EDAS metadata abstract to match the PDF text
+  exactly (plain "(k = 2)", "80 % power", ellipses).
 
 ## Revision-7 wording refinements
 

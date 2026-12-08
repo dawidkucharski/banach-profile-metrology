@@ -6,6 +6,9 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+matplotlib.rcParams["pdf.fonttype"] = 42   # TrueType, no Type 3 fonts
+matplotlib.rcParams["ps.fonttype"] = 42
 import numpy as np
 import pandas as pd
 

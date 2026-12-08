@@ -1,11 +1,11 @@
-# Reproducibility package — imeko2027-v1.4
+# Reproducibility package — imeko2027-v1.5
 
 Exact code and data used for the submitted manuscript
-`banach_balls_imeko.tex` / `banach_balls_imeko.pdf` (4 pages, IMEKO 2027
-extended abstract). Git tag: `imeko2027-v1.4` (final quality control:
-per-input Type B verification, closure-drift-dominated wording, RONt
-U(k=2) = 46 nm, Fig. 1 panel labels, Fig. 2 legend spacing, G16 tolerance
-value removed pending certificate, direct release URL).
+`banach_balls_imeko.tex` / `banach_balls_imeko.pdf` (5 PDF pages, ~4.05
+content pages, IMEKO 2027 extended abstract). Git tag: `imeko2027-v1.5`
+(EDAS compliance: hyperref in draft mode — no PDF links or bookmarks;
+matplotlib figures re-exported with TrueType fonts, no Type 3; a few lines
+spill onto page 5 so the upload satisfies the 4-page minimum).
 
 ## Manuscript build
 

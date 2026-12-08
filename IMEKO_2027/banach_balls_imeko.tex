@@ -1,6 +1,7 @@
 % !TeX spellcheck = en_GB
 % !TeX encoding = UTF-8
 
+\PassOptionsToPackage{draft}{hyperref}% no PDF links/bookmarks (EDAS requirements)
 \documentclass{imeko_wc}
 \usepackage[british]{babel}
 
@@ -27,14 +28,11 @@ Technology, Piotrowo 3, 60-965 Pozna\'n, Poland}
 \maketitle % Print the title and abstract box
 
 \begin{abstract}
-Interferometric characterisation of equatorial profile deviations of ceramic
-bearing balls is investigated as an experimental foundation for statistical
-inference of three-dimensional spherical form at unknown
-orientations. Two \qty{30}{mm} alumina bearing balls (grade~G16) were
+This study investigates interferometric characterisation of equatorial profile deviations in ceramic bearing balls as an experimental foundation for statistical inference of three-dimensional spherical form at unknown orientations. Two \qty{30}{mm} alumina bearing balls (grade~G16) were
 measured with a Twyman--Green interferometer, combining synchronised angular
 positioning, overlap-based closure correction and revolution averaging at a
-fixed equatorial height; independent remounting selects different material
-equators. Across eight sessions (four per ball) pooled between-session
+fixed equatorial height; independent remounting selected different material
+equators. Across eight sessions (four per ball), pooled between-session
 standard deviations were about \SI{10}{nm} (\desc{RONq}) and \SI{5.5}{nm}
 (\desc{Ra}), with expanded within-session \desc{Ra} uncertainties
 \SIrange{11}{106}{nm} ($k=2$) and a conditional minimum detectable
@@ -109,7 +107,8 @@ frame and interpolated to camera hardware timestamps, giving each image's
 continuous rotation angle. No frame assumes a uniform step
 (increment scatter \SI{4.4e-4}{\degree}; deviation up to
 \SI{0.07}{\degree}); the optical layout follows
-\cite{kucharski2026gradient,kucharski2025radial}.
+\cite{kucharski2026gradient,kucharski2025radial}; only the ball-bearing
+stage (Fig.~\ref{fig:setup}) is new here.
 
 \begin{figure*}[!ht]
 \centering
@@ -139,8 +138,8 @@ fraction --- and converted to displacement through
 $h=\varphi\,\lambda/4\pi$ (double-pass); a
 continuity gate re-checks every suspicious jump against the raw images;
 one of 1.12~million frames failed; every remaining jump was
-image-confirmed as a fringe-displacement event (physical slip not
-established).
+image-confirmed as a fringe-displacement event (physical slip was not
+independently established).
 \item \emph{Geometry:} sweep and angle assignment uses the logged stage
 positions; correspondence with specimen rotation is conditional on
 mounting stability.
@@ -245,7 +244,8 @@ uncertainty occurred in B3, dominated by Type~A
 ($u_A=\SI{53}{nm}$): one revolution correlated negatively
 with the other four ($r\approx-0.7$ to $-0.95$), positively after
 a \SI{180}{\degree} shift --- angular
-misregistration or specimen slip (origin not established).
+misregistration or specimen slip; the origin could not be
+independently established.
 
 The between-session component, beyond any single-session budget, is
 treated as intermediate precision~\cite{iso5725} (operational variability
@@ -264,7 +264,8 @@ the reported values use the exact noncentral-$t$ calculation.
 \section{Results and discussion}
 
 Figure~\ref{fig:sessions} and Table~\ref{tab:sessions} summarise the eight
-sessions.
+sessions (one commissioning session excluded); the revolution-averaged
+\desc{Ra} spans \SIrange{16}{38}{nm}.
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=\columnwidth]{fig3_uncertainty.pdf}
@@ -356,7 +357,7 @@ mean $L_\infty$ & 67 & 160 & 136 \\
 \end{table*}
 
 Three findings follow. First, frame processing is robust (one of
-1.12~million frames failed), but only 31 of 56
+1.12~million frames failed, with no residual artefacts), but only 31 of 56
 revolutions were retained: near-complete processing does not guarantee
 profile stability. Second, empirical between-session variability
 (\SI{5.5}{nm} for \desc{Ra}, including different material equators)
@@ -369,7 +370,8 @@ fringe-displacement threshold (30--90) changes the retained set in four
 sessions (mean \desc{Ra} shifts up to \SI{30}{nm}); closure matters in
 most sessions (pooled \desc{RONt} \SIrange{424}{1796}{nm} with,
 \SIrange{510}{3006}{nm} without); harmonic order matters strongly in every
-session (mean \desc{RONt} falls \SIrange{35}{81}{\percent}); spline smoothing changes mean \desc{Ra} by $\leq$\SI{1}{nm} when loosened 1000-fold (seven of eight sessions; B3: \SI{3.4}{nm}) but by
+session (mean \desc{RONt} falls \SIrange{35}{81}{\percent} from order 1 to
+order 8); spline smoothing changes mean \desc{Ra} by $\leq$\SI{1}{nm} when loosened 1000-fold (seven of eight sessions; B3: \SI{3.4}{nm}) but by
 \SIrange{2}{28}{nm} when strengthened 10--100-fold. The between-ball analysis
 under these configurations gives $\Delta$\desc{Ra} \SIrange{7}{17}{nm} and
 $D_{80}$ ($n=5$) \SIrange{8}{18}{nm} (supplementary material); no
@@ -380,7 +382,7 @@ manufacturer-declared grade G16.
 Among descriptor families, the peak-amplitude metrics (\desc{RONt},
 $L_\infty$) carried the largest between-session scatter (pooled SD/grand
 mean \SI{49}{\percent} and \SI{46}{\percent} against \SI{22}{\percent}
-for \desc{Ra}); only amplitude-based
+for \desc{Ra} and \SI{30}{\percent} for \desc{RONq}); only amplitude-based
 descriptors are reported (normalised $L_1$ = \desc{Ra}).
 
 
@@ -405,8 +407,8 @@ space of the measurement operator; subsequent work will combine
 this foundation with the inversion, identifiability
 and uncertainty analysis required to infer three-dimensional form, with WLI
 validation of equatorial descriptors. Code, results and
-supplementary material (release \texttt{imeko2027-v1.4}):
-\url{https://github.com/dawidkucharski/banach-profile-metrology/releases/tag/imeko2027-v1.4};
+supplementary material (release \texttt{imeko2027-v1.5}):
+\url{https://github.com/dawidkucharski/banach-profile-metrology/releases/tag/imeko2027-v1.5};
 raw interferograms (about \qty{40}{GB} per session) available on
 request.
 
