@@ -33,10 +33,10 @@ def make_uncertainty() -> None:
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
     # Deterministic layout: each legend lives in its own dedicated grid row,
     # so it can never overlap any axis or any other label.
-    fig = plt.figure(figsize=(4.6, 4.4))
+    fig = plt.figure(figsize=(4.4, 3.9))
     gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 0.9, 3.0, 0.8],
                           hspace=0.42, left=0.25, right=0.98,
-                          top=0.96, bottom=0.02)
+                          top=0.92, bottom=0.02)
 
     # Panel (a): Type A/B bar chart
     ax = fig.add_subplot(gs[0])
@@ -49,8 +49,7 @@ def make_uncertainty() -> None:
     ax.invert_yaxis()
     ax.set_xlim(0, 1.12 * max(df.u_A.max(), df.u_B.max()))
     ax.set_xlabel("standard uncertainty, nm")
-    ax.set_title("(a) Uncertainty contributions, ball 1, session A4\n"
-                 "(revolution-averaged descriptors)")
+    ax.set_title("(a) Uncertainty contributions, ball 1, session A4")
 
     # Legend row for panel (a), directly below it
     lega = fig.add_subplot(gs[1])

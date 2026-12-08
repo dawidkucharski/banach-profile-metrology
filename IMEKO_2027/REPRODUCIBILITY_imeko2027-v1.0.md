@@ -58,6 +58,11 @@ pdflatex -interaction=nonstopmode banach_balls_imeko.tex   # run twice
 - `tmp_revision/closure_sensitivity.py` — closure-drift input sensitivity.
 - `tmp_revision/smoothing_strong.py` — stronger-than-production smoothing.
 - `tmp_revision/mc_samples_<label>.json` — 8 × 10 000 MC sample dumps.
+- `tmp_revision/review_part_d.py` — B3 investigation, discrimination-capability
+  sensitivity, angular-offset invariance, relative variability; outputs
+  `review_part_d.txt/.json`.
+- `tmp_revision/supplementary_discrimination_and_uncertainty.md` —
+  discrimination sensitivity table and session-level uncertainty budgets.
 - `tmp_revision/FINAL_SCIENTIFIC_AUDIT.md` — issue-by-issue audit with
   VERIFIED / CORRECTED / UNSUPPORTED / REQUIRES AUTHOR CONFIRMATION statuses.
 - `tmp_revision/unresolved_issues.md` — items requiring author confirmation.

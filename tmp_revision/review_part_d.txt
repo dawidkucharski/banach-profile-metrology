@@ -1,0 +1,40 @@
+== B3 INVESTIGATION ==
+  rev 2: Ra= 135.9 RONt= 449.1 RONq= 150.8
+  rev 3: Ra= 178.3 RONt= 807.9 RONq= 201.9
+  rev 4: Ra= 132.1 RONt= 566.5 RONq= 148.2
+  rev 5: Ra= 427.9 RONt=1625.5 RONq= 485.1
+  rev 6: Ra=  72.9 RONt= 491.1 RONq=  86.3
+  descriptor(mean profile): Ra=23.1 RONq=32.0 RONt=245.2
+  mean(per-rev descriptors): Ra=189.4 RONq=214.4 RONt=788.0
+  cancellation ratio (desc(mean)/mean(desc)): Ra=0.12, RONq=0.15, RONt=0.31
+  LOO jackknife mean-Ra estimates: [ 44.   50.9  42.7 106.6  31.9]
+  jackknife u_A = 52.81 nm
+  rev 2 vs 3: optimal lag=6 bins (r=0.481, lag0 r=0.524)
+  rev 2 vs 4: optimal lag=6 bins (r=0.925, lag0 r=0.944)
+  rev 2 vs 5: optimal lag=6 bins (r=-0.898, lag0 r=-0.913)
+  rev 2 vs 6: optimal lag=6 bins (r=0.614, lag0 r=0.577)
+  rev 3 vs 4: optimal lag=6 bins (r=0.774, lag0 r=0.758)
+  rev 3 vs 5: optimal lag=6 bins (r=-0.748, lag0 r=-0.716)
+  rev 3 vs 6: optimal lag=6 bins (r=-0.247, lag0 r=-0.297)
+  rev 4 vs 5: optimal lag=6 bins (r=-0.946, lag0 r=-0.948)
+  rev 4 vs 6: optimal lag=6 bins (r=0.381, lag0 r=0.335)
+  rev 5 vs 6: optimal lag=6 bins (r=-0.336, lag0 r=-0.302)
+  B3 REAL event counts per sweep: {0: 145, 1: 343, 2: 3, 3: 5, 4: 4, 5: 47, 6: 22}
+
+== DISCRIMINATION-CAPABILITY SENSITIVITY (mean Ra, nm) ==
+  baseline      : dRa=   8.8 | sd1=  7.0 sd2=  3.2 pooled=  5.5 | CI=( -0.6, 18.3) | D80 n4= 13.0 n5= 11.0
+  threshold 30  : dRa=  17.4 | sd1= 12.5 sd2=  2.6 pooled=  9.0 | CI=(  1.8, 33.0) | D80 n4= 21.5 n5= 18.3
+  threshold 90  : dRa=   6.8 | sd1=  7.5 sd2=  4.1 pooled=  6.1 | CI=( -3.7, 17.3) | D80 n4= 14.4 n5= 12.3
+  harmonics 4   : dRa=  12.2 | sd1= 11.6 sd2=  3.4 pooled=  8.6 | CI=( -2.6, 27.1) | D80 n4= 20.4 n5= 17.3
+  harmonics 10  : dRa=   9.4 | sd1=  6.9 sd2=  2.9 pooled=  5.3 | CI=(  0.2, 18.6) | D80 n4= 12.6 n5= 10.7
+  closure off   : dRa=   7.0 | sd1=  8.3 sd2=  8.2 pooled=  8.3 | CI=( -7.3, 21.3) | D80 n4= 19.7 n5= 16.8
+  smooth x10    : dRa=   7.8 | sd1=  3.6 sd2=  4.3 pooled=  4.0 | CI=(  1.0, 14.7) | D80 n4=  9.4 n5=  8.0
+
+== A4 ANGULAR-OFFSET-ONLY MC (2000 trials) ==
+  u_B(mean Ra) from global offset 0.0003 deg alone: 0.001 nm
+
+== RELATIVE BETWEEN-SESSION VARIABILITY (baseline) ==
+  Ra   : sigma_sess=   7.0 nm, |grand mean|=  24.8 nm, CV= 28.1%
+  RONq : sigma_sess=  11.8 nm, |grand mean|=  33.7 nm, CV= 35.0%
+  RONt : sigma_sess= 131.3 nm, |grand mean|= 270.3 nm, CV= 48.6%
+  Linf : sigma_sess=  64.2 nm, |grand mean|= 144.5 nm, CV= 44.4%

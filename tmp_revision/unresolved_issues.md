@@ -44,6 +44,17 @@ author confirmation, documentation, or a wording change.
    outlier (G = 2.26) within ball 1; the decision is documented but not
    independently verifiable with four retained sessions per ball.
 
+9. **B3 half-turn event.** Revolution 5 of B3 is consistent with a 180°
+   slip of the ball within its mount (correlations flip from about −0.9 to
+   +0.9 after a 180° shift). The manuscript reports this as the most
+   plausible cause; independent confirmation (e.g. revisiting the raw
+   images of that sweep) is recommended.
+
+10. **Discrimination estimate is protocol-specific.** D₈₀(n=5) varies from
+   8 to 18 nm across alternative processing configurations (see the
+   supplementary sensitivity table); the 11 nm baseline value must always be
+   quoted with its protocol.
+
 8. **Coverage of k = 2.** Verified numerically on the combined Type A ⊕ Type B
    distributions: 90–96 % (mean 94 %) across sessions and descriptors. The
    paper reports these numbers and labels k = 2 conventional. If a nominal

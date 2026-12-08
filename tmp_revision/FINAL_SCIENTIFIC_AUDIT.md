@@ -202,3 +202,74 @@ Status summary: **4 CORRECTED-critical issues (Fig. 4, uncertainty
 conclusions, standards, harmonic wording), 1 genuine implementation issue
 exposed and honestly re-reported (spline parameter), 6 items requiring author
 confirmation (none fatal if answered or removed), 0 fabricated numbers.**
+
+---
+
+# Third-revision addendum (equatorial geometry, discrimination sensitivity, B3)
+
+## 1. Equatorial geometry — CORRECTED (author-confirmed)
+
+- The author confirmed: all measurements were performed along the equator of
+  each ball; measurement height, optical alignment and equatorial measurement
+  plane were constant throughout the campaign; each re-mount changed the
+  specimen orientation and hence the sampled material equator.
+- Manuscript now distinguishes the fixed equatorial measurement plane
+  (instrument frame) from the changing material equator (specimen frame),
+  uses "residual equatorial profile" throughout, and attributes the
+  between-session variability to measurement-procedure variability plus
+  genuine geometrical differences between sampled equatorial profiles
+  (no longer "arbitrary circumferential latitudes").
+- Encoder wording corrected: the logged stage rotation is the measurement;
+  correspondence with specimen rotation is conditional on mounting stability.
+- "167 µm" defined as the peak-to-valley radial displacement from mount
+  eccentricity and tilt; verified against
+  `eccentricity_amplitude_nm` = 166.2–168.7 µm per session.
+- Phase-to-displacement equation retained (h = φλ/4π, double-pass).
+
+## 2. Discrimination-capability sensitivity — VERIFIED (new analysis)
+
+- Full per-configuration statistics computed (8 sessions each, equal counts,
+  ν = 6): ΔRa = 6.8–17.4 nm and D₈₀(n=5) = 8.0–18.3 nm across baseline,
+  thresholds 30/90, harmonics 4/10, closure off, smoothing ×10.
+  Manuscript states the range and labels the 11 nm baseline as
+  protocol-specific; no configuration was tuned for significance.
+- Full table: `tmp_revision/supplementary_discrimination_and_uncertainty.md`.
+
+## 3. Session B3 — INVESTIGATED, statement qualified
+
+- Verified cause chain: one retained revolution (rev 5, Ra = 428 nm) is
+  anti-correlated with the other four (r = −0.72…−0.95) and becomes
+  positively correlated after a 180° shift (r = +0.72…+0.95) — consistent
+  with a half-turn slip of the ball within its mount; a registration
+  artefact is not excluded. Cancellation ratio descriptor(mean)/mean(per-rev
+  descriptors) = 0.12 (Ra); LOO jackknife u_A = 52.81 nm replicates the
+  budget. The manuscript reports this evidence and no longer claims the
+  106 nm value to be plain physical instability.
+
+## 4. Uncertainty model — VERIFIED with documented assumptions
+
+- Type A is a jackknife standard error (finite variance) treated as Gaussian
+  in the combined model; no Student-t variates with 1–2 df are drawn
+  (the two-revolution session uses a half-range heuristic). Constant
+  angular offsets verified negligible for full-period descriptors
+  (u_B = 0.001 nm for 0.0003°). Coverage 90–96 % reported as model-based.
+  Height scale 5 % and closure drift 100 nm/rev labelled as modelling
+  assumptions in the text and in `unresolved_issues.md`.
+- Session-level budget table (all 8 sessions): supplementary file.
+
+## 5. Remaining numerical/terminology fixes — CORRECTED
+
+- pooled RONt range corrected to 424–1796 nm (with closure) /
+  510–3006 nm (without) — the previous 1965 nm had used B1's without-closure
+  value inside the with-closure range.
+- "session variances differ" → "session standard deviations differ".
+- Spline statement now reads "at most 1 nm in seven of eight sessions
+  (B3: 3.4 nm)".
+- σ defined in s = 0.01·N·σ² (residual standard deviation).
+- Harmonic order notation distinct from session count n: "orders 2…8".
+- Peak descriptors supported in relative terms (CV 28 % for Ra vs 44–49 %
+  for the peak metrics).
+- Fig. 2(a) panel designation restored (single-line title, no clipping).
+- Page-4 orphaned words eliminated; compact footnote-size bibliography;
+  exactly four pages, 0 errors, 0 overfull boxes.
+
