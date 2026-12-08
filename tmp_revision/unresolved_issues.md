@@ -60,3 +60,12 @@ author confirmation, documentation, or a wording change.
    paper reports these numbers and labels k = 2 conventional. If a nominal
    95 % interval is required, report k = 2.2–2.3 or use Monte Carlo coverage
    intervals; author's choice.
+
+11. **Uniform orientation distribution is a theoretical assumption.** The
+    equatorial-spectral identity (Eq. (3) in the revised manuscript) holds
+    for uniformly distributed specimen orientations. The acquisition campaign
+    sampled only a few equators per ball at operator-chosen mountings, so the
+    assumption is not experimentally established; the manuscript states this
+    explicitly and infers no spherical-form values. Establishing (or
+    relaxing) the orientation model is future work for the full journal
+    article.

@@ -10,7 +10,7 @@
 
 % ARTICLE TITLE
 \title{Interferometric characterisation of ceramic bearing balls:
-measurement uncertainty and discrimination capability}
+uncertainty and implications for spherical-form inference}
 
 % AUTHOR NAMES WITH AN AFFILIATION INDEX
 \author[a1]{Dawid Kucharski}
@@ -28,20 +28,21 @@ Technology, Piotrowo 3, 60-965 Pozna\'n, Poland}
 
 \begin{abstract}
 An interferometric method for characterising equatorial profile
-deviations of ceramic bearing balls is investigated for measurement
-uncertainty and discrimination capability. Two \qty{30}{mm} alumina
-bearing balls of manufacturer-declared grade~G16 were measured along the
-equator with a
-Twyman--Green interferometer,
-combining synchronised angular positioning, overlap-based closure correction
-and revolution averaging. Roundness (\desc{RONt}, \desc{RONq}) and profile
-(\desc{Ra}) descriptors were evaluated over eight
-independently mounted sessions; between-session scatter was \SI{5.5}{nm}
-for \desc{Ra} (\SI{10}{nm} for \desc{RONq}), while
-within-session expanded \desc{Ra} uncertainties span \SIrange{11}{106}{nm}.
-A pilot-data-based projection gives a minimum detectable between-ball
+deviations of ceramic bearing balls is investigated as an experimental
+foundation for statistical inference of three-dimensional spherical form
+from measurements at unknown specimen orientations. Two \qty{30}{mm} alumina
+bearing balls of manufacturer-declared grade~G16 were measured with a
+Twyman--Green interferometer, combining synchronised angular positioning, closure correction and
+revolution averaging at a fixed equatorial height; independent remounting
+selects different material
+equators. Between-session standard deviations were \SI{10}{nm}
+(\desc{RONq}) and \SI{5.5}{nm} (\desc{Ra}), with within-session expanded
+\desc{Ra} uncertainties \SIrange{11}{106}{nm}; a
+pilot-data-based projection gives a minimum detectable between-ball
 \desc{Ra} difference of about \SI{11}{nm} for five sessions per ball at
-80\,\% power, conditional on the processing protocol.
+80\,\% power. The results establish
+an experimental basis for subsequent identifiability and inversion analyses
+of three-dimensional form.
 \end{abstract}
 
 \begin{keywords}
@@ -57,7 +58,7 @@ Ceramic bearing balls are graded in classes such as those of ISO~3290-2
 specimens investigated here carry manufacturer-declared grade G16
 (deviation-from-spherical-form bound about
 \SI{0.4}{\micro\metre} for \qty{30}{mm} balls). Interferometric
-evaluation must first remove the dominant systematic effect --- the mount
+evaluation must first remove the dominant systematic effect --- mount
 eccentricity and tilt (about \SI{167}{\micro\metre} peak-to-valley radial
 displacement) --- and then quantify its precision under
 repeated mounting.
@@ -67,15 +68,18 @@ processing that decodes circular-interferogram phase into sub-micrometre
 displacement profiles, and
 Kucharski~\cite{kucharski2026gradient} introduced Banach-space descriptors
 complementing amplitude-averaging ISO parameters. The present study applies
-this pipeline to graded bearing balls and asks how large the
-between-session variability is relative to the within-session variability,
-and what between-ball difference can be resolved.
+this pipeline to graded bearing balls, quantifying between-session relative
+to within-session variability and the resolvable between-ball difference.
+The study is also the
+experimental foundation of a broader programme: inference of
+three-dimensional spherical form from ensembles of equatorial sections at
+unknown orientations; Section~II links the expected equatorial spectral
+energy to the spherical-harmonic spectrum and its observability limits.
 
-The contribution is threefold: (i)~a processing chain with fully synchronised
+The contribution is threefold: (i)~a processing chain with synchronised
 camera--stage geometry, \qty{40}{\degree}-overlap closure correction and
-an objective jump-density sweep-selection rule; (ii)~a GUM-framework
-uncertainty budget separating within-session uncertainty from
-between-session (intermediate) precision; and (iii)~a nested design over two
+an objective sweep-selection rule; (ii)~a GUM-framework
+uncertainty budget; and (iii)~a nested design over two
 balls whose power-based assessment estimates the statistical discrimination
 capability.
 
@@ -85,38 +89,37 @@ capability.
 \subsection{Measurement setup}
 
 The specimens are two \qty{30}{mm} aluminium-oxide (Al\textsubscript{2}O\textsubscript{3}) bearing balls,
-manufacturer-declared grade G16 (lot AO2601021), produced by SFERAX S.A. and
-supplied by RGPBALLS S.r.l.~\cite{rgpballs}. The manufacturer's grading
-specification describes the specimens only; conformity assessment is outside
-this study. The ball is placed on the rim
-of a tube and fixed with hard wax, so that it rotates with the stage about its
+grade G16 (lot AO2601021), produced by SFERAX S.A. and
+supplied by RGPBALLS S.r.l.~\cite{rgpballs}; conformity assessment is outside
+this study. The ball, fixed with hard wax on a
+tube rim, rotates with the stage about its
 own vertical axis. All measurements were performed along the equator of each
-ball, with measurement height, optical alignment and equatorial measurement
-plane kept constant throughout the campaign. Within a session, successive
-revolutions nominally sample the same equatorial profile; each re-mount
-changes the ball's orientation, so a different material equator is sampled
-under the same equatorial geometry. The between-session variability
-therefore incorporates measurement-procedure variability and genuine
-geometrical differences between the sampled equatorial profiles. A
-Twyman--Green interferometer with a stabilised \qty{532}{nm} laser illuminates
-the ball from above; the camera records \num{640}$\times$\num{480} \num{8}-bit
-images at \qty{4}{fps} while the stage rotates at \qty{0.08}{\degree\per\second}.
-Each session comprises seven continuous sweeps of \qty{400}{\degree} (about
+ball, with measurement height, optical alignment and equatorial plane kept
+constant throughout the campaign; within a session, successive revolutions
+nominally sample the same equatorial profile, whereas each re-mount selects
+a different material equator under the same equatorial geometry. The
+between-session variability therefore incorporates measurement-procedure
+variability and genuine geometrical differences between the sampled
+equatorial profiles. A stabilised \qty{532}{nm}
+Twyman--Green interferometer illuminates the ball from above; the camera
+records \num{640}$\times$\num{480} \num{8}-bit images at \qty{4}{fps}
+while the stage rotates at \qty{0.08}{\degree\per\second}.
+Each session comprises seven \qty{400}{\degree} sweeps (about
 \num{140000} frames, \SI{9.7}{h}); the final \qty{40}{\degree} of each
 sweep re-measures its initial sector for closure
-control. Stage positions are logged for every frame and interpolated to the
-camera hardware timestamp, giving each image's continuous rotation angle.
+control. Stage positions are logged per frame and interpolated to camera hardware
+timestamps, giving each image's continuous rotation angle.
 Unlike earlier unsynchronised setups, no frame assumes a uniform step
 (logged increment scatter \SI{4.4e-4}{\degree}; accumulated deviation up to
 \SI{0.07}{\degree} per session).
-The interferometer's optical layout is described
+The optical layout is described
 in~\cite{kucharski2026gradient,kucharski2025radial}; only the ball-bearing
 stage (Fig.~\ref{fig:setup}) is specific to this study.
 
 \begin{figure*}[!ht]
 \centering
-\includegraphics[height=2.1cm]{setup_overview.jpeg}\hfill
-\includegraphics[height=2.1cm]{setup_ball_closeup.jpeg}
+\includegraphics[height=1.9cm]{setup_overview.jpeg}\hfill
+\includegraphics[height=1.9cm]{setup_ball_closeup.jpeg}
 \caption{Measurement setup: (a)~Twyman--Green interferometer and camera on
 the optical table; (b)~wax-mounted \qty{30}{mm} ceramic ball on the rotary
 stage.}
@@ -127,15 +130,13 @@ stage.}
 
 \begin{enumerate}
 \item \emph{Per-frame phase decoding:} the excess fraction of the fringe order
-is fitted from the ring-diameter law, following the central-phase principle
-of~\cite{Meijer2018}, refined by a sinusoidal radial-profile fit and
-converted to displacement through
+is fitted from the ring-diameter law~\cite{Meijer2018}, refined by a
+sinusoidal radial-profile fit and converted to displacement through
 $h=\varphi\,\lambda/4\pi$ (double-pass, $\lambda=\qty{532}{nm}$); a
 continuity gate re-checks every suspicious jump against the raw images;
-failed frames are recovered by ring-flow tracking; one frame failed
-permanently in 1.12~million, and every remaining jump was image-confirmed as
-a fringe-displacement event (slip on the mount is plausible, but
-physical slip was not independently established).
+one frame failed permanently in 1.12~million, and every remaining jump was
+image-confirmed as a fringe-displacement event (slip on the mount is
+plausible, but physical slip was not independently established).
 \item \emph{Geometry:} sweep and angle assignment uses the logged stage
 positions, i.e. the measured stage rotation; correspondence with specimen
 rotation is conditional on mounting stability.
@@ -143,8 +144,8 @@ rotation is conditional on mounting stability.
 per-sweep harmonics of orders $2\dots8$ are removed to define a residual
 equatorial-profile
 measurand with reduced sensitivity to low-order circumferential components.
-These components may mix mounting-induced and genuine specimen deviations. The
-reported descriptors therefore characterise this residual measurand, not
+These components may mix mounting-induced and genuine specimen deviations;
+the descriptors characterise this residual measurand, not
 unrestricted roundness (Fig.~\ref{fig:harmonics}).
 \item \emph{Closure correction:} the drift accumulated during one revolution is
 measured in the \qtyrange{360}{400}{\degree} overlap and subtracted as
@@ -152,20 +153,19 @@ a linear ramp, closing the profile (measured drifts
 \SIrange{0.04}{40}{\micro\metre}).
 \item \emph{Sweep selection:} the settling revolution and any revolution with
 more than 60 image-confirmed fringe-displacement events are excluded by an
-objective jump-density rule.
+objective rule.
 \item \emph{Revolution averaging:} kept revolutions are binned on surface
-angle (\qty{0.5}{\degree}) and averaged, giving the revolution-averaged
-profile of Fig.~\ref{fig:harmonics}(b).
+angle (\qty{0.5}{\degree}) and averaged (Fig.~\ref{fig:harmonics}(b)).
 \end{enumerate}
 
-Descriptors are computed twice: on the pooled sequence of all kept samples
-(``pooled''), and on the revolution-averaged profile (``mean''). A
+Descriptors are computed on the pooled sequence of all kept samples
+(``pooled'') and on the revolution-averaged profile (``mean''). A
 cubic smoothing spline with data-driven smoothing
-($s = 0.01\,N\,\sigma^2$, where $\sigma$ is the standard deviation of the
+($s = 0.01\,N\,\sigma^2$; $\sigma$ = standard deviation of the
 $N$ residual samples) provides the low-pass
-filter, identical to the reference-object processing in the published work.
+filter, as in the reference-object processing~\cite{kucharski2026gradient}.
 The roundness
-descriptors follow the definitions of ISO~12181~\cite{iso12181} with the
+descriptors follow ISO~12181~\cite{iso12181} with the
 filtering and association stated above; the Banach descriptors are the
 amplitude-based $L_1$, $L_2$ and $L_\infty$ norms and the variation- and
 gradient-sensitive BV total variation and $W^{1,2}$ seminorm, computed on the
@@ -175,6 +175,28 @@ The primary measurand~\cite{vim} is the set of descriptor
 values of this processed residual equatorial profile, not unrestricted
 roundness or spherical-form assessments.
 
+Each retained session provides one equatorial section of the same underlying
+three-dimensional surface. Writing the ball's radial deviation as a
+spherical-harmonic expansion with degree-$\ell$ energy $E_\ell$ and averaging
+over uniformly distributed specimen orientations, the expected squared
+roundness of an equatorial section is
+\begin{equation}
+\begin{split}
+\mathbb{E}_R[\mathrm{RONq}^2] &= \sum_{\ell=2}^{\infty} w_\ell\,E_\ell, \\[1pt]
+w_\ell &= \frac{1}{4\pi}
+\sum\nolimits_{k\in\mathcal{K},\, k\le\ell,\, \ell-k\ \mathrm{even}}
+\frac{(\ell-k)!}{(\ell+k)!}\,P_\ell^k(0)^2,
+\end{split}
+\end{equation}
+where $\mathcal{K}$ is the set of retained circular orders and
+$P_\ell^k$ are associated Legendre functions (Monte Carlo verified;
+supplementary material). Under the adopted removal
+of circular orders $1\dots8$, $w_\ell=0$ for $\ell<9$ and higher degrees are
+only partially visible, so the present descriptors sample a filtered subset
+of the spherical spectrum. Uniform orientations are a theoretical
+assumption; no spherical-form values are inferred from the present filtered
+profiles.
+
 
 \section{Uncertainty evaluation}
 
@@ -182,13 +204,13 @@ Uncertainties follow the GUM structure~\cite{jcgm100} with Monte
 Carlo propagation per its
 Supplement~1~\cite{jcgm101}; full GUM compliance and metrological
 traceability are not claimed. The Type~A contribution $u_A$ is the standard
-uncertainty of the session descriptor from the revolution-to-revolution
+uncertainty of the session descriptor from revolution-to-revolution
 scatter, estimated by leave-one-out jackknife of the revolution-averaged
-profile (half-range heuristic for the two-revolution session) and treated as
+profile (half-range heuristic for the two-revolution session), treated as
 Gaussian in the combined model.
-Type~B contributions are propagated by Monte Carlo simulation with
+Type~B inputs, propagated by Monte Carlo simulation with
 $M=10\,000$ trials ($u_B$ standard error
-below \SI{1}{\percent}); inputs are Gaussian:
+below \SI{1}{\percent}), are Gaussian:
 height-scale calibration \SI{5}{\percent} (modelling assumption from an
 independent raw-image cross-check), wavelength \SI{1}{nm} at
 \SI{532}{nm}, stage-angle offset \SI{0.0003}{\degree} plus per-frame jitter
@@ -198,27 +220,22 @@ combined and expanded uncertainties are
 \begin{equation}
 u_c = \sqrt{u_A^2 + u_B^2}, \qquad U = k\,u_c \quad (k=2),
 \end{equation}
-where $k=2$ is a conventional expansion factor containing
-\SIrange{90}{96}{\percent} of the combined
-(Type~A $\oplus$ Type~B) model distributions (mean \SI{94}{\percent}); this
-coverage is model-based, not experimentally validated.
-For the selected
-illustrative session (A4) the expanded
-uncertainties are \SI{47}{nm} (\desc{RONt}), \SI{11}{nm} (\desc{RONq}) and
-\SI{11}{nm} (\desc{Ra}); across sessions the expanded \desc{Ra}
-uncertainty ranges \SIrange{11}{106}{nm} (median \SI{20}{nm}). The largest value (B3) is dominated by Type~A
-($u_A=\SI{53}{nm}$): one retained revolution is anti-correlated with the
-other four ($r\approx-0.7$ to $-0.95$) and positively correlated after a
-\SI{180}{\degree} shift ($r\approx+0.7$ to $+0.95$), consistent with a
-half-turn slip in the mount (a registration artefact is not excluded); the
-reported mean reflects cancellation of that phase-inverted revolution.
+where $k=2$ contains \SIrange{90}{96}{\percent} of the combined
+(Type~A $\oplus$ Type~B) model distributions (mean \SI{94}{\percent});
+model-based coverage, not experimentally validated.
+For the illustrative session (A4) the expanded
+uncertainties are \SI{47}{nm} (\desc{RONt}) and \SI{11}{nm} (\desc{RONq},
+\desc{Ra}); across sessions $U_{95}$(\desc{Ra}) ranges
+\SIrange{11}{106}{nm} (median \SI{20}{nm}). The largest value (B3) is dominated by Type~A
+($u_A=\SI{53}{nm}$): one revolution is anti-correlated with the
+other four ($r\approx-0.7$ to $-0.95$) but positively correlated after a
+\SI{180}{\degree} shift --- a half-turn slip in the mount
+(registration artefacts not excluded).
 
 The between-session component, which no single-session budget can capture, is
-treated below as intermediate precision~\cite{iso5725} (operational
-variability that includes different material equators),
-estimated from the balanced session-level design (four sessions per ball) by
-one-way analysis of
-variance. The minimum between-ball difference detectable
+treated as intermediate precision~\cite{iso5725} (operational variability
+including different material equators),
+estimated from the balanced session-level design (four sessions per ball). The minimum between-ball difference detectable
 at significance level $\alpha=0.05$ with power $1-\beta=0.8$ is
 \begin{equation}
 D_{80} \approx \bigl( t_{1-\alpha/2}(\nu) + t_{1-\beta}(\nu) \bigr)\,
@@ -243,19 +260,17 @@ after closure.}
 \label{fig:uncertainty}
 \end{figure}
 
-Figure~\ref{fig:uncertainty} details the uncertainty structure of session A4:
-Type~B, dominated by the height-scale term, exceeds Type~A for \desc{RONt}
-(\SI{18.5}{nm} against \SI{14.0}{nm}) and \desc{RONq} (\SI{4.2}{nm} against
+Figure~\ref{fig:uncertainty} details session A4: for \desc{RONt} and
+\desc{RONq} Type~B (height-scale-dominated) exceeds
+Type~A (\SI{18.5}{nm} against \SI{14.0}{nm}; \SI{4.2}{nm} against
 \SI{3.8}{nm}), while for \desc{Ra} Type~A (\SI{3.9}{nm}) slightly exceeds
-Type~B (\SI{3.6}{nm}). The aligned revolutions differ pointwise by
-\SIrange{47}{117}{nm} (pairwise RMS); Type~A quantifies this at descriptor
-level. Between-session variability
-(re-mounting plus the material equator sampled) is
-treated as intermediate precision~\cite{iso5725} and provides the empirical
-discrimination estimate; it is not demonstrated to dominate the
-total uncertainty, since the within-session combined standard uncertainties
-for \desc{Ra} (\SIrange{5.3}{53}{nm}, median \SI{10}{nm}) are comparable to
-or larger than the between-session scatter (\SI{5.5}{nm}).
+Type~B (\SI{3.6}{nm}); aligned revolutions differ pointwise by
+\SIrange{47}{117}{nm} RMS. Between-session variability
+(re-mounting plus the material equator) is
+treated as intermediate precision~\cite{iso5725}; it does not demonstrably
+dominate, since within-session $u_c$ for \desc{Ra}
+(\SIrange{5.3}{53}{nm}, median \SI{10}{nm}) is comparable to or larger than
+the between-session scatter (\SI{5.5}{nm}).
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=\columnwidth]{fig3_harmonics.pdf}
@@ -265,11 +280,6 @@ descriptors characterise the residual profile (b), not unrestricted
 roundness.}
 \label{fig:harmonics}
 \end{figure}
-
-For session A4 this removal changes the
-revolution-averaged \desc{RONt} from \SI{835}{nm} (LSC only) to
-\SI{161}{nm}, \desc{RONq} from \SI{221}{nm} to \SI{29}{nm} and \desc{Ra} from
-\SI{196}{nm} to \SI{24}{nm} (Fig.~\ref{fig:harmonics}).
 
 \begin{table*}[!ht]
 \centering
@@ -307,15 +317,14 @@ corresponding detectable differences. For mean \desc{Ra} the between-session
 scatter is \SI{5.5}{nm} and the two balls differ by about \SI{9}{nm}
 ($p=0.062$), short of significance at the \SI{5}{\percent} level; the
 95\,\% confidence interval of the difference is \SIrange{-0.6}{18}{nm},
-with Welch $p=0.081$ and exact-permutation $p=0.057$ (the latter assuming
-exchangeability; session standard deviations differ, \SI{7.1}{nm} against
+with Welch $p=0.081$ and exact-permutation $p=0.057$ (assuming
+exchangeability; session SDs differ, \SI{7.1}{nm} against
 \SI{3.3}{nm}).
 The detectable difference is \SI{13}{nm} (exact noncentral-$t$; closed form
-\SI{12.9}{nm}), or \SI{11}{nm} for five sessions
-per ball; propagating the 95\,\% confidence interval of the between-session
-scatter (\SIrange{3.5}{12}{nm}) into the power calculation widens this to
-\SIrange{7}{24}{nm}: a pilot-data-based conditional estimate, not a
-demonstrated measurement capability.
+\SI{12.9}{nm}) or \SI{11}{nm} for five sessions per ball, widening to
+\SIrange{7}{24}{nm} when the 95\,\% CI of the between-session scatter
+(\SIrange{3.5}{12}{nm}) is propagated through the power calculation:
+a pilot-data-based conditional estimate.
 
 \begin{table*}[!ht]
 \centering
@@ -337,11 +346,10 @@ mean $L_\infty$ & 67 & 160 & 136 \\
 \end{table*}
 
 Three findings follow. First, frame-level processing is robust (one of
-about 1.12~million frames failed permanently and no residual artefacts were
-identified by the applied validation procedure), but only 31 of the 56
-acquired revolutions were retained after excluding settling and
-fringe-displacement-heavy revolutions: near-complete interferogram
-processing does not guarantee profile stability. Second,
+about 1.12~million frames failed permanently, with no residual artefacts
+identified), but only 31 of the 56 acquired revolutions were retained:
+near-complete interferogram processing does not guarantee profile stability.
+Second,
 the discrimination capability is empirically limited by between-session
 variability (\SI{5.5}{nm} for \desc{Ra}, including different material
 equators) rather than by frame processing.
@@ -349,29 +357,27 @@ Third, the two balls differ by
 about \SI{9}{nm} in mean \desc{Ra}, short of significance ($p=0.062$);
 non-significance is not equivalence, and the 80\,\%-power detectable
 difference (\SI{11}{nm}, five sessions per ball) is a pilot-data-based
-projection, not an instrumental resolution. Across all eight sessions: the
-fringe-displacement rejection threshold (30--90) changes the retained
-revolution set in four of eight sessions, shifting mean \desc{Ra} by up to
-\SI{30}{nm}; the closure correction matters in most sessions (pooled
-\desc{RONt} \SIrange{424}{1796}{nm} with, \SIrange{510}{3006}{nm} without);
-the harmonic-removal order matters strongly in every session (mean
-\desc{RONt} falls \SIrange{35}{81}{\percent} from order 1 to order 8); and the
-final spline smoothing changes mean \desc{Ra} by at most \SI{1}{nm} when
-loosened 1000-fold in seven of eight sessions (B3: \SI{3.4}{nm}) but by
-\SIrange{2}{28}{nm} when strengthened 10--100-fold. Repeating the
-between-ball analysis under these configurations, the \desc{Ra} difference
-spans \SIrange{7}{17}{nm} and $D_{80}$ ($n=5$) \SIrange{8}{18}{nm}
-(supplementary material); no configuration was tuned for significance. The measurements therefore characterise residual equatorial profiles and do
+projection, not an instrumental resolution. Across all eight sessions, the
+fringe-displacement threshold (30--90) changes the retained set in four of
+eight sessions (mean \desc{Ra} shifts up to \SI{30}{nm}); closure matters in
+most sessions (pooled \desc{RONt} \SIrange{424}{1796}{nm} with,
+\SIrange{510}{3006}{nm} without); harmonic order matters strongly in every
+session (mean \desc{RONt} falls \SIrange{35}{81}{\percent} from order 1 to
+order 8); spline smoothing changes mean \desc{Ra} by $\leq$\SI{1}{nm}
+loosened 1000-fold in seven of eight sessions (B3: \SI{3.4}{nm}) but
+\SIrange{2}{28}{nm} strengthened 10--100-fold. The between-ball analysis
+under these configurations gives $\Delta$\desc{Ra} \SIrange{7}{17}{nm} and
+$D_{80}$ ($n=5$) \SIrange{8}{18}{nm} (supplementary material); no
+configuration was tuned for significance. The measurements therefore characterise residual equatorial profiles and do
 not establish conformity with the
 manufacturer-declared G16 spherical-form tolerance (about
 \SI{0.4}{\micro\metre}).
 
 Regarding the descriptor families: the peak-amplitude metrics (\desc{RONt},
-\desc{Rz}, $L_\infty$) carried the largest between-session scatter in
-absolute and relative terms (CV \SI{28}{\percent} for \desc{Ra} against
-\SIrange{44}{49}{\percent} for the peak metrics); only amplitude-based
-descriptors are reported quantitatively (the normalised $L_1$ norm coincides
-with \desc{Ra}).
+\desc{Rz}, $L_\infty$) carried the largest between-session scatter (CV
+\SIrange{44}{49}{\percent} against \SI{28}{\percent} for \desc{Ra}); only
+amplitude-based descriptors are reported quantitatively (normalised $L_1$
+coincides with \desc{Ra}).
 
 
 \section{Conclusions}
@@ -387,11 +393,15 @@ sessions per ball at 80\,\% power, with limits of about
 (supplementary material). Despite near-complete frame-level processing
 success, only \SI{55}{\percent} of acquired revolutions were retained.
 Sensitivity analyses showed that harmonic removal, sweep selection and
-smoothing substantially influence the descriptors: a fixed protocol,
+smoothing substantially influence the descriptors; a fixed protocol,
 mounting stability and controlled equatorial trajectories are
-therefore essential. Further work will compare these profiles with
-white-light interferometric (WLI Optiva) measurements for descriptor-level
-data fusion. Code and session-level results:
+essential. Each session contributes one equatorial section of the
+same underlying surface, and the spectral relation of Section~II defines the
+observable subset of the spherical spectrum; subsequent work will combine
+this foundation with the complete inversion, identifiability
+and uncertainty analysis required to infer three-dimensional form
+from finite equatorial ensembles, with WLI Optiva
+measurements as validation. Code and session-level results:
 \url{https://github.com/dawidkucharski/banach-profile-metrology};
 raw interferograms (about \qty{40}{GB} per session) available on request.
 
@@ -415,32 +425,29 @@ displacement of a rough surface, Optical Engineering 57 (10) (2018) 104101,
 doi:10.1117/1.oe.57.10.104101.
 
 \bibitem{rgpballs}
-RGPBALLS S.r.l., Cinisello Balsamo (MI), Italy. Available:
-https://www.rgpballs.com (accessed 2 December 2026).
+RGPBALLS S.r.l., Cinisello Balsamo (MI), Italy. https://www.rgpballs.com
+(accessed 2 December 2026).
 
 \bibitem{iso3290}
-ISO 3290-2:2014, Rolling bearings --- Balls --- Part 2: Ceramic balls
-(finished silicon nitride balls). ISO.
+ISO 3290-2:2014, Rolling bearings --- Balls --- Part 2: Ceramic balls. ISO.
 
 \bibitem{iso12181}
 ISO 12181-1:2011, Geometrical product specifications (GPS) --- Roundness ---
-Part 1: Vocabulary and parameters of roundness. ISO.
+Part 1: Vocabulary and parameters. ISO.
 
 \bibitem{iso5725}
 ISO 5725-3:2023, Accuracy (trueness and precision) of measurement methods
-and results --- Part 3: Intermediate precision and alternative designs for
-collaborative studies. ISO.
+and results --- Part 3: Intermediate precision. ISO.
 
 \bibitem{vim}
 JCGM 200:2012, International vocabulary of metrology (VIM). BIPM.
 
 \bibitem{jcgm100}
-JCGM 100:2008, Evaluation of measurement data --- Guide to the expression of
-uncertainty in measurement (GUM). BIPM.
+JCGM 100:2008, Evaluation of measurement data (GUM). BIPM.
 
 \bibitem{jcgm101}
-JCGM 101:2008, Evaluation of measurement data --- Supplement 1 to the GUM
-(Propagation of distributions by a Monte Carlo method). BIPM.
+JCGM 101:2008, Evaluation of measurement data --- Supplement 1 (Monte
+Carlo propagation). BIPM.
 
 \end{thebibliography}
 

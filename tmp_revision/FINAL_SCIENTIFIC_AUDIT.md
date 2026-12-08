@@ -273,3 +273,41 @@ confirmation (none fatal if answered or removed), 0 fabricated numbers.**
 - Page-4 orphaned words eliminated; compact footnote-size bibliography;
   exactly four pages, 0 errors, 0 overfull boxes.
 
+## 6. Equatorial-to-spherical spectral relation — VERIFIED (fourth revision)
+
+The revised manuscript motivates the study as the experimental foundation for
+statistical inference of three-dimensional spherical form and reports the
+identity (Eq. (3))
+
+$$\mathbb{E}_R[\mathrm{RONq}^2] = \sum_{\ell=2}^{\infty} w_\ell E_\ell,
+\qquad w_\ell = \frac{1}{4\pi}
+\sum_{\substack{k\in\mathcal{K}\\ k\le\ell,\ \ell-k\ \mathrm{even}}}
+\frac{(\ell-k)!}{(\ell+k)!}\,P_\ell^k(0)^2,$$
+
+where $E_\ell$ is the degree-$\ell$ energy of the spherical-harmonic spectrum,
+$\mathcal{K}$ the retained circular orders, and the expectation is over
+uniformly distributed specimen orientations.
+
+Independent verification (`tmp_revision/sh_equator_theory.py`, output in
+`tmp_revision/sh_equator_theory_verification.txt`):
+
+- Monte Carlo (random quaternions, 400 orientations, scipy `sph_harm`/`lpmv`)
+  against the closed form:
+  - unfiltered ($\mathcal{K}=2\dots40$): ratio 1.0250 (MC se 0.007);
+  - filtered ($\mathcal{K}=9\dots40$): ratio 1.0255 (MC se 0.005);
+  - per-degree ($\ell=9,10,11$): ratios 0.94–1.07.
+- Parity property $P_\ell^k(0)=0$ for odd $\ell-k$ checked.
+- Implementation note: a 0.5-factor discrepancy found during development was
+  a double application of Parseval's factor in the circular-spectrum routine
+  ($G_k = 2|\mathrm{rfft}/N|^2$ already equals $(c_k^2+s_k^2)/2$); after the
+  fix, Monte Carlo and closed form agree to within MC noise.
+- Consequences reported in the manuscript: with circular orders 1–8 removed,
+  $w_\ell = 0$ for $\ell<9$ and $\sum_{\ell=9}^{20} w_\ell = 0.279$ against the
+  full-pass value $19/4\pi = 1.512$, i.e. only about 18 % of the spectral
+  energy is observable at fixed equatorial height; higher degrees are only
+  partially visible. Uniform orientations are stated as a theoretical
+  assumption and no spherical-form values are inferred from the present
+  filtered profiles. Derivation summary added to the supplementary file
+  (`supplementary_discrimination_and_uncertainty.md`); no three-dimensional
+  reconstruction is claimed.
+

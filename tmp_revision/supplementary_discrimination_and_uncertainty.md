@@ -74,3 +74,46 @@ Interpretation:
 Full per-descriptor budgets (RONt, RONq, Ra, L∞) for all sessions are in
 `tmp_revision/coverage_check.txt` and `results/bearing_ball_profile_analysis/
 <session>/uncertainty_budget.json`.
+
+---
+
+# Supplementary: equatorial spectral energy vs spherical spectrum (Eq. (3))
+
+## Derivation outline
+
+1. Write the ball's radial deviation as a real spherical-harmonic expansion
+   with degree-$\ell$ energy $E_\ell = \sum_m |a_{\ell m}|^2$ (spectral
+   energy per degree).
+2. A great-circle section at orientation $R$ (rotation applied to the field)
+   has circular harmonic coefficients that are linear combinations of the
+   $a_{\ell m}$ with coefficients proportional to associated Legendre
+   functions $P_\ell^k$ evaluated at $0$; only orders with $\ell-k$ even
+   survive on the equator (parity property $P_\ell^k(0)=0$ for odd
+   $\ell-k$).
+3. Averaging the squared circular coefficients over uniformly distributed
+   rotations $R$ (uniform measure on SO(3), sampled as random unit
+   quaternions) and applying Parseval on the circle gives
+
+$$w_\ell = \frac{1}{4\pi}
+\sum_{\substack{k\in\mathcal{K}\\ k\le\ell,\ \ell-k\ \mathrm{even}}}
+\frac{(\ell-k)!}{(\ell+k)!}\,P_\ell^k(0)^2,$$
+
+   with $\mathrm{RONq}^2 = \sum_{k\in\mathcal{K}} G_k$ where
+   $G_k = (c_k^2+s_k^2)/2 = 2\,|\mathrm{rfft}/N|^2$ for the discrete profile.
+4. Numerical verification (`tmp_revision/sh_equator_theory.py`,
+   `tmp_revision/sh_equator_theory_verification.txt`):
+   - unfiltered $\mathcal{K}=2\dots40$: MC/closed-form ratio 1.0250;
+   - filtered $\mathcal{K}=9\dots40$: ratio 1.0255;
+   - per-degree checks $\ell=9,10,11$: ratios 0.94–1.07 (MC se ≈ 0.005).
+
+## Consequences used in the manuscript
+
+- With circular orders 1–8 removed, $w_\ell = 0$ for $\ell < 9$; summing the
+  weights $\ell = 9\dots20$ gives 0.279 against the full-pass value
+  $19/4\pi \approx 1.512$ — about 18 % of the spectral energy remains
+  observable at a fixed equatorial height.
+- The identity holds for uniformly distributed orientations; the campaign's
+  few operator-chosen equators do not establish this distribution, so the
+  manuscript reports the relation only as the analytical bridge to the
+  identifiability and inversion studies, with no spherical-form values
+  inferred and no three-dimensional reconstruction claimed.

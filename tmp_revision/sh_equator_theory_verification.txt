@@ -1,0 +1,32 @@
+== A. unfiltered (K_obs = 2..40): E_R[RONq^2] vs sum w_l E_l ==
+  MC mean = 0.68669  |  theory = 0.66991  |  ratio = 1.0250  (MC se 0.00746)
+  (for reference: full-pass bound 19/4pi = 1.51197; w_2 = 0.02984, w_3 = 0.02487)
+
+== B. filtered (K_obs = 9..40): MC vs closed form ==
+  MC mean = 0.28580  |  theory = 0.27869  |  ratio = 1.0255  (MC se 0.00480)
+
+  per-degree weights w_l (filtered K_obs=9..40):
+    l= 2: w_l = 0.000000  (invisible)
+    l= 3: w_l = 0.000000  (invisible)
+    l= 4: w_l = 0.000000  (invisible)
+    l= 5: w_l = 0.000000  (invisible)
+    l= 6: w_l = 0.000000  (invisible)
+    l= 7: w_l = 0.000000  (invisible)
+    l= 8: w_l = 0.000000  (invisible)
+    l= 9: w_l = 0.014759
+    l=10: w_l = 0.014021
+    l=11: w_l = 0.020395
+    l=12: w_l = 0.019518
+    ...
+    l=18: w_l = 0.026934
+    l=19: w_l = 0.029091
+    l=20: w_l = 0.028286
+  sum over l of w_l = 0.27869  (full-pass = 19/4pi = 1.51197)
+
+== C. per-order MC check for a single degree ==
+  l=9: MC = 0.015791 | closed form w_l = 0.014759 | ratio = 1.0699
+  l=10: MC = 0.013206 | closed form w_l = 0.014021 | ratio = 0.9419
+  l=11: MC = 0.021249 | closed form w_l = 0.020395 | ratio = 1.0419
+
+== D. parity check P_l^k(0) = 0 for odd l-k ==
+  parity check done
