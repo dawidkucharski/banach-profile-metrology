@@ -1,10 +1,10 @@
-# Reproducibility package — imeko2027-v1.1
+# Reproducibility package — imeko2027-v1.2
 
 Exact code and data used for the submitted manuscript
 `banach_balls_imeko.tex` / `banach_balls_imeko.pdf` (4 pages, IMEKO 2027
-extended abstract). Git tag: `imeko2027-v1.1` (fifth revision: corrected
-spherical-harmonic normalisation, B3 phase diagnostics, $U_{k=2}$
-notation).
+extended abstract). Git tag: `imeko2027-v1.2` (submission freeze: centred
+Fig.~1, restored figure heights, final theoretical consequence, coverage
+wording, statistical assumptions, Giardini--Ha reference, release link).
 
 ## Manuscript build
 

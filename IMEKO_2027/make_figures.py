@@ -32,7 +32,7 @@ def make_harmonics() -> None:
     a8, m8 = _mean_profile(base / "bearing_ball_1_waxed7_s4_auto_h8_close")
     ront = lambda m: np.nanmax(m) - np.nanmin(m)
     ronq = lambda m: np.sqrt(np.nanmean(m**2))
-    fig, axes = plt.subplots(2, 1, figsize=(4.4, 2.45), sharex=True)
+    fig, axes = plt.subplots(2, 1, figsize=(4.4, 2.6), sharex=True)
     axes[0].plot(a1, m1, linewidth=1.0, color="#0072B2")
     axes[0].set_ylabel("height, nm")
     axes[0].set_title(f"(a) LSC-centred mean profile\n"
@@ -58,7 +58,7 @@ def make_sessions() -> None:
     summary = pd.read_csv(PROJECT / "results/bearing_ball_profile_analysis/balls_summary.csv")
     sub = summary[summary.variant.str.endswith("auto_h8_close")].copy()
     sub = SL.label_sessions(sub)
-    fig, axes = plt.subplots(1, 3, figsize=(13.6, 2.2))
+    fig, axes = plt.subplots(1, 3, figsize=(13.6, 2.3))
     descriptors = [
         ("mean_profile_roundness_RONt_nm", "mean RONt, nm"),
         ("mean_profile_roundness_RONq_nm", "mean RONq, nm"),
