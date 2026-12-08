@@ -273,41 +273,93 @@ confirmation (none fatal if answered or removed), 0 fabricated numbers.**
 - Page-4 orphaned words eliminated; compact footnote-size bibliography;
   exactly four pages, 0 errors, 0 overfull boxes.
 
-## 6. Equatorial-to-spherical spectral relation — VERIFIED (fourth revision)
+## 6. Equatorial-to-spherical spectral relation — VERIFIED, normalisation CORRECTED (fifth revision)
 
-The revised manuscript motivates the study as the experimental foundation for
-statistical inference of three-dimensional spherical form and reports the
-identity (Eq. (3))
+A critical external review identified a normalisation ambiguity in the
+fourth-revision form of Eq. (1) (the $1/(4\pi)$ factor and the missing
+convention for positive/negative circular orders). The equation was
+rewritten in an explicit, standard convention:
 
-$$\mathbb{E}_R[\mathrm{RONq}^2] = \sum_{\ell=2}^{\infty} w_\ell E_\ell,
-\qquad w_\ell = \frac{1}{4\pi}
-\sum_{\substack{k\in\mathcal{K}\\ k\le\ell,\ \ell-k\ \mathrm{even}}}
-\frac{(\ell-k)!}{(\ell+k)!}\,P_\ell^k(0)^2,$$
+$$h=\sum_{\ell\ge2}\sum_m a_{\ell m}Y_{\ell m},\qquad
+E_\ell = \frac{1}{4\pi}\sum_m |a_{\ell m}|^2, \qquad
+\mathbb{E}_R[\mathrm{RONq}^2_K] = \sum_\ell w^{(K)}_\ell E_\ell,$$
 
-where $E_\ell$ is the degree-$\ell$ energy of the spherical-harmonic spectrum,
-$\mathcal{K}$ the retained circular orders, and the expectation is over
-uniformly distributed specimen orientations.
+$$w^{(K)}_\ell = 2\sum_{k=K+1}^{\ell}\frac{(\ell-k)!}{(\ell+k)!}
+[P_\ell^k(0)]^2,$$
 
-Independent verification (`tmp_revision/sh_equator_theory.py`, output in
-`tmp_revision/sh_equator_theory_verification.txt`):
+derived by averaging $|c_k|^2$ over uniform rotations via the Wigner-D
+orthogonality relation and Parseval on the circle (full derivation in
+`supplementary_discrimination_and_uncertainty.md`).
 
-- Monte Carlo (random quaternions, 400 orientations, scipy `sph_harm`/`lpmv`)
-  against the closed form:
-  - unfiltered ($\mathcal{K}=2\dots40$): ratio 1.0250 (MC se 0.007);
-  - filtered ($\mathcal{K}=9\dots40$): ratio 1.0255 (MC se 0.005);
-  - per-degree ($\ell=9,10,11$): ratios 0.94–1.07.
-- Parity property $P_\ell^k(0)=0$ for odd $\ell-k$ checked.
-- Implementation note: a 0.5-factor discrepancy found during development was
-  a double application of Parseval's factor in the circular-spectrum routine
-  ($G_k = 2|\mathrm{rfft}/N|^2$ already equals $(c_k^2+s_k^2)/2$); after the
-  fix, Monte Carlo and closed form agree to within MC noise.
-- Consequences reported in the manuscript: with circular orders 1–8 removed,
-  $w_\ell = 0$ for $\ell<9$ and $\sum_{\ell=9}^{20} w_\ell = 0.279$ against the
-  full-pass value $19/4\pi = 1.512$, i.e. only about 18 % of the spectral
-  energy is observable at fixed equatorial height; higher degrees are only
-  partially visible. Uniform orientations are stated as a theoretical
-  assumption and no spherical-form values are inferred from the present
-  filtered profiles. Derivation summary added to the supplementary file
-  (`supplementary_discrimination_and_uncertainty.md`); no three-dimensional
-  reconstruction is claimed.
+Verification (`tmp_revision/sh_equator_theory.py`, automated self-tests +
+Monte Carlo, output `tmp_revision/sh_equator_theory_verification.txt`):
+
+- Closed form reproduces all independent reviewer reference values:
+  $w_2^{(0)}=0.75$, $w_3^{(0)}=1.0$, $w_3^{(1)}=0.625$,
+  $w_4^{(0)}=0.859375$, $w_7^{(1)}=0.829102$, $w_9^{(8)}=0.370941$,
+  $w_{10}^{(8)}=0.352394$, $w_{11}^{(8)}=0.512573$,
+  $w_{12}^{(8)}=0.490549$ — all PASS.
+- Monte Carlo (exact DFT sampling, $N\ge2\ell+1$ points): pure degree 2
+  with 200 000 orientations gives $0.7494\pm0.0011$ (reviewer's
+  independent MC: 0.7497); all other pure-degree checks within
+  $0.7\,\mathrm{se}$; mixed degrees 2–20 under the manuscript filter
+  ($K=8$) give ratio 1.0045 (1.3 se).
+- With orders 1–8 removed, $w_\ell=0$ for $\ell<9$; for $\ell\ge9$ the
+  weight increases with degree (0.371 at $\ell=9$ to 0.711 at $\ell=20$,
+  0.886 at $\ell=50$), so only the lowest visible degrees are strongly
+  suppressed.
+
+## 7. Fifth-revision corrections (critical external review)
+
+- **Ideal vs experimental operator**: the manuscript now states that
+  Eq. (1) describes an idealised great-circle measurement operator and
+  that the transfer characteristics of the complete chain (closure,
+  sweep selection, binning, revolution averaging, adaptive smoothing)
+  remain to be established; no 3D spherical-form estimates are inferred.
+  Circular-order pipeline injection tests (100 nm at orders 6 and 12)
+  support the intended pass-band at circular level only.
+- **B3**: complex Fourier phase diagnostic
+  (`tmp_revision/b3_phase_diagnostic.txt`) shows the 180° reversal
+  (r ≈ +0.72…+0.95) but best shifts are non-uniform (≈ −147°, +160°,
+  +176°, +112°) and per-order phases do not follow $c'_k=c_k e^{ik\delta}$
+  with a single $\delta$; the manuscript now says ``angular
+  misregistration or specimen slip'' and that the origin could not be
+  independently established. Original revolution retained everywhere.
+- **Uncertainty notation**: $U_{95}$ replaced by $U_{k=2}$ (model
+  coverage 90–96 % is not a genuine 95 % interval); the evaluation is
+  labelled provisional and model-based; the two-revolution half-range
+  estimate is labelled provisional; normality of the Type A model is
+  stated as unestablishable from 2–5 sweeps; the 5 % height-scale term
+  is an assumed relative standard uncertainty; quadratic combination
+  assumes independence.
+- **CV consistency**: the descriptor-family comparison now uses the same
+  definition for all descriptors (pooled session SD / grand mean):
+  Ra 22 %, RONq 30 %, RONt 49 %, $L_\infty$ 46 %
+  (`tmp_revision/cv_check.py`); the previous 28 % mixed total and pooled
+  variability.
+- **Literature**: added G.~Mana, Metrologia 31 (1994) 289–300,
+  doi:10.1088/0026-1394/31/4/002 and W.~Giardini, G.~Mana, Rev. Sci.
+  Instrum. 69 (1998) 1383–1390, doi:10.1063/1.1148770 (both verified
+  against Crossref) as precedents for the spherical-harmonic /
+  angular-momentum framework.
+- **Geometry wording**: the interferometer is now described with a
+  horizontal measurement axis illuminating the ball at the equatorial
+  plane (consistent with the setup photographs); the exact beam path
+  remains to be confirmed against optical documentation
+  (`unresolved_issues.md`).
+- **Editorial**: equation cross-references use `\eqref` (broken
+  ``Equation (2)'' reference removed); the abstract now states eight
+  sessions (four per ball), $k=2$ notation and the analytical
+  observability result; the supplementary material is referenced with
+  version tag \texttt{imeko2027-v1.1}; page-4 orphan removed.
+- Statistics re-verified: Student p = 0.0617 (unrounded data; reviewer's
+  0.0589 from rounded Table I values — acceptable), Welch p = 0.0810,
+  permutation p = 0.0571, D80(n=4) = 12.98, D80(n=5) = 11.04.
+  Sensitivity p-values added to the supplementary table: baseline 0.062;
+  threshold 30: 0.034; threshold 90: 0.163; harmonics 1–4: 0.090;
+  harmonics 1–10: 0.046; closure off: 0.275; smoothing ×10: 0.032 (all
+  differences positive, eight sessions in every configuration; none
+  tuned for significance).
+- Build: exactly four pages, 0 errors, 0 overfull boxes; all manuscript
+  consistency checks pass.
 

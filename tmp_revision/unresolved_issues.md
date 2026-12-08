@@ -44,11 +44,15 @@ author confirmation, documentation, or a wording change.
    outlier (G = 2.26) within ball 1; the decision is documented but not
    independently verifiable with four retained sessions per ball.
 
-9. **B3 half-turn event.** Revolution 5 of B3 is consistent with a 180°
-   slip of the ball within its mount (correlations flip from about −0.9 to
-   +0.9 after a 180° shift). The manuscript reports this as the most
-   plausible cause; independent confirmation (e.g. revisiting the raw
-   images of that sweep) is recommended.
+9. **B3 registration anomaly.** Revolution 5 of B3 is negatively correlated
+   with revolutions 2–4 (r ≈ −0.91, −0.72, −0.95) and positively correlated
+   after a 180° shift (≈ +0.92, +0.72, +0.95). The Fourier diagnostic
+   (`tmp_revision/b3_phase_diagnostic.txt`) does not support a clean
+   half-turn: best circular shifts differ across references (≈ −147°,
+   +160°, +176°, +112°) and per-order phases do not follow
+   c'_k = c_k·e^{ikδ} with a single δ. The manuscript now reports
+   "angular misregistration or specimen slip", origin not independently
+   established; revisiting the raw images of that sweep is recommended.
 
 10. **Discrimination estimate is protocol-specific.** D₈₀(n=5) varies from
    8 to 18 nm across alternative processing configurations (see the
@@ -62,10 +66,24 @@ author confirmation, documentation, or a wording change.
    intervals; author's choice.
 
 11. **Uniform orientation distribution is a theoretical assumption.** The
-    equatorial-spectral identity (Eq. (3) in the revised manuscript) holds
-    for uniformly distributed specimen orientations. The acquisition campaign
-    sampled only a few equators per ball at operator-chosen mountings, so the
-    assumption is not experimentally established; the manuscript states this
-    explicitly and infers no spherical-form values. Establishing (or
-    relaxing) the orientation model is future work for the full journal
-    article.
+    equatorial-spectral identity (Eq. (1) in the revised manuscript) holds
+    for uniformly distributed specimen orientations and is stated as an
+    idealised great-circle measurement operator; the acquisition campaign
+    sampled only a few equators per ball at operator-chosen mountings, and
+    the transfer characteristics of the complete processing chain are not
+    captured by the closed form. No spherical-form values are inferred.
+    Establishing (or relaxing) the orientation model is future work for
+    the full journal article.
+
+12. **Optical axis and illumination geometry.** The manuscript now states
+    that the interferometer has a horizontal measurement axis illuminating
+    the ball at the equatorial plane, consistent with the setup
+    photographs (objective beside the ball). The exact beam path and the
+    correspondence between the measured surface displacement and the
+    radial spherical-form model should be confirmed against the optical
+    documentation before final submission.
+
+13. **G16 tolerance source.** The 0.4 µm bound is attributed to the
+    manufacturer-declared grade G16; it should be checked against the
+    SFERAX/RGPBALLS product documentation rather than the supplier
+    homepage alone.

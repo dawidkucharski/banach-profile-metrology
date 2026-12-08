@@ -1,32 +1,44 @@
-== A. unfiltered (K_obs = 2..40): E_R[RONq^2] vs sum w_l E_l ==
-  MC mean = 0.68669  |  theory = 0.66991  |  ratio = 1.0250  (MC se 0.00746)
-  (for reference: full-pass bound 19/4pi = 1.51197; w_2 = 0.02984, w_3 = 0.02487)
+Analytic reference checks (closed form vs independent values):
+  w_2^(0) = 0.750000000  (reference 0.75)  PASS
+  w_3^(0) = 1.000000000  (reference 1.0)  PASS
+  w_3^(1) = 0.625000000  (reference 0.625)  PASS
+  w_4^(0) = 0.859375000  (reference 0.859375)  PASS
+  w_7^(1) = 0.829101562  (reference 0.829101562)  PASS
+  w_9^(8) = 0.370941162  (reference 0.370941162)  PASS
+  w_10^(8) = 0.352394104  (reference 0.352394104)  PASS
+  w_11^(8) = 0.512573242  (reference 0.512573)  PASS
+  w_12^(8) = 0.490548611  (reference 0.490549)  PASS
+  sphere-average h^2 of 11 unit-energy degrees = 10.9873 (expected 11.0)  PASS
+  ALL ANALYTIC SELF-TESTS PASSED
 
-== B. filtered (K_obs = 9..40): MC vs closed form ==
-  MC mean = 0.28580  |  theory = 0.27869  |  ratio = 1.0255  (MC se 0.00480)
+== Monte Carlo, pure degrees, closed form vs MC ==
+  l= 2 K=0: MC = 0.749368 +/- 0.001095 | w = 0.750000 | diff = -0.000632 (0.6 se)
+  l= 3 K=0: MC = 0.999395 +/- 0.003143 | w = 1.000000 | diff = -0.000605 (0.2 se)
+  l= 3 K=1: MC = 0.627534 +/- 0.003668 | w = 0.625000 | diff = +0.002534 (0.7 se)
+  l= 4 K=0: MC = 0.859383 +/- 0.003181 | w = 0.859375 | diff = +0.000008 (0.0 se)
+  l= 7 K=1: MC = 0.829699 +/- 0.002202 | w = 0.829102 | diff = +0.000597 (0.3 se)
+  l= 9 K=8: MC = 0.370900 +/- 0.002826 | w = 0.370941 | diff = -0.000041 (0.0 se)
+  l=10 K=8: MC = 0.354089 +/- 0.002279 | w = 0.352394 | diff = +0.001695 (0.7 se)
+  l=11 K=8: MC = 0.511925 +/- 0.001768 | w = 0.512573 | diff = -0.000648 (0.4 se)
+  l=12 K=8: MC = 0.491485 +/- 0.002046 | w = 0.490549 | diff = +0.000936 (0.5 se)
 
-  per-degree weights w_l (filtered K_obs=9..40):
-    l= 2: w_l = 0.000000  (invisible)
-    l= 3: w_l = 0.000000  (invisible)
-    l= 4: w_l = 0.000000  (invisible)
-    l= 5: w_l = 0.000000  (invisible)
-    l= 6: w_l = 0.000000  (invisible)
-    l= 7: w_l = 0.000000  (invisible)
-    l= 8: w_l = 0.000000  (invisible)
-    l= 9: w_l = 0.014759
-    l=10: w_l = 0.014021
-    l=11: w_l = 0.020395
-    l=12: w_l = 0.019518
-    ...
-    l=18: w_l = 0.026934
-    l=19: w_l = 0.029091
-    l=20: w_l = 0.028286
-  sum over l of w_l = 0.27869  (full-pass = 19/4pi = 1.51197)
+== Mixed degrees 2..20, K=8 (manuscript filter), MC vs closed form ==
+  MC = 7.035779 +/- 0.025146 | theory = 7.004261 | ratio = 1.004500 | diff +0.031518 (1.3 se)
 
-== C. per-order MC check for a single degree ==
-  l=9: MC = 0.015791 | closed form w_l = 0.014759 | ratio = 1.0699
-  l=10: MC = 0.013206 | closed form w_l = 0.014021 | ratio = 0.9419
-  l=11: MC = 0.021249 | closed form w_l = 0.020395 | ratio = 1.0419
-
-== D. parity check P_l^k(0) = 0 for odd l-k ==
-  parity check done
+== Observable weight table (w_l^(K), reference for the manuscript) ==
+  l= 2: w^(1) = 0.750000 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 3: w^(1) = 0.625000 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 4: w^(1) = 0.859375 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 5: w^(1) = 0.765625 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 6: w^(1) = 0.902344 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 7: w^(1) = 0.829102 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 8: w^(1) = 0.925232 | w^(8) = 0.000000  (degrees < 9 invisible)
+  l= 9: w^(1) = 0.865417 | w^(8) = 0.370941
+  l=10: w^(1) = 0.939438 | w^(8) = 0.352394
+  l=11: w^(1) = 0.888969 | w^(8) = 0.512573
+  l=12: w^(1) = 0.949111 | w^(8) = 0.490549
+  l=13: w^(1) = 0.905492 | w^(8) = 0.597283
+  l=14: w^(1) = 0.956121 | w^(8) = 0.574758
+  l= 20: w^(8) = 0.710907
+  l= 30: w^(8) = 0.809373
+  l= 50: w^(8) = 0.885947

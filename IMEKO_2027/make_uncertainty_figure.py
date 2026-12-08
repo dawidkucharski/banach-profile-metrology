@@ -33,7 +33,7 @@ def make_uncertainty() -> None:
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
     # Deterministic layout: each legend lives in its own dedicated grid row,
     # so it can never overlap any axis or any other label.
-    fig = plt.figure(figsize=(4.0, 3.5))
+    fig = plt.figure(figsize=(3.8, 3.3))
     gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 0.9, 3.0, 0.8],
                           hspace=0.42, left=0.25, right=0.98,
                           top=0.92, bottom=0.02)

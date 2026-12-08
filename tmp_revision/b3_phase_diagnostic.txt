@@ -1,0 +1,47 @@
+B3 sweeps: [np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6)] (720 bins of 0.5 deg, smoothed spline profiles)
+
+== Pairwise correlations (smoothed profiles, binned) ==
+  rev 2 vs rev 3: r = +0.524
+  rev 2 vs rev 4: r = +0.944
+  rev 2 vs rev 5: r = -0.913
+  rev 2 vs rev 6: r = +0.577
+  rev 3 vs rev 4: r = +0.758
+  rev 3 vs rev 5: r = -0.716
+  rev 3 vs rev 6: r = -0.297
+  rev 4 vs rev 5: r = -0.948
+  rev 4 vs rev 6: r = +0.335
+  rev 5 vs rev 6: r = -0.302
+  mean r vs others: {np.int64(2): 0.283, np.int64(3): 0.067, np.int64(4): 0.272, np.int64(5): -0.72, np.int64(6): 0.078}
+  outlier candidate: revolution 5
+
+== Circular cross-correlation, outlier vs each other rev ==
+  vs rev 2: r(0) = -0.913 | r(180) = +0.917 | r_max = +0.965 at delta = +160.5 deg
+  vs rev 3: r(0) = -0.716 | r(180) = +0.724 | r_max = +0.951 at delta = -146.5 deg
+  vs rev 4: r(0) = -0.948 | r(180) = +0.952 | r_max = +0.957 at delta = +175.5 deg
+  vs rev 6: r(0) = -0.302 | r(180) = +0.297 | r_max = +0.898 at delta = +112.0 deg
+
+== Complex phase differences across orders (k = 9..20) ==
+  vs rev 2: delta_est = +77.7 deg (circular mean over k); residual phase vs pi = +61.6 deg
+    even k = [10, 12, 14, 16, 18, 20]: |ratio| = [np.float64(8.45), np.float64(13.28), np.float64(5.99), np.float64(9.2), np.float64(8.7), np.float64(11.16)], arg = [94, 4, 112, 27, -10, 177] deg
+    odd k = [9, 11, 13, 15, 17, 19]: |ratio| = [np.float64(20.03), np.float64(12.25), np.float64(4.16), np.float64(26.07), np.float64(7.32), np.float64(7.47)], arg = [159, 21, -66, -36, 9, 23] deg
+  vs rev 3: delta_est = -1.3 deg (circular mean over k); residual phase vs pi = +102.5 deg
+    even k = [10, 12, 14, 16, 18, 20]: |ratio| = [np.float64(2.92), np.float64(3.43), np.float64(4.16), np.float64(4.4), np.float64(8.93), np.float64(5.4)], arg = [51, 179, -86, 83, 168, 44] deg
+    odd k = [9, 11, 13, 15, 17, 19]: |ratio| = [np.float64(3.77), np.float64(2.69), np.float64(1.18), np.float64(4.78), np.float64(5.57), np.float64(2.19)], arg = [137, -50, 38, -177, 57, 149] deg
+  vs rev 4: delta_est = +10.5 deg (circular mean over k); residual phase vs pi = +83.8 deg
+    even k = [10, 12, 14, 16, 18, 20]: |ratio| = [np.float64(6.08), np.float64(10.06), np.float64(7.83), np.float64(7.1), np.float64(3.7), np.float64(3.35)], arg = [47, 120, -101, 44, -166, -12] deg
+    odd k = [9, 11, 13, 15, 17, 19]: |ratio| = [np.float64(7.55), np.float64(4.98), np.float64(2.39), np.float64(6.51), np.float64(6.46), np.float64(22.31)], arg = [122, -51, -21, 169, -35, 65] deg
+  vs rev 6: delta_est = +67.9 deg (circular mean over k); residual phase vs pi = -166.6 deg
+    even k = [10, 12, 14, 16, 18, 20]: |ratio| = [np.float64(3.51), np.float64(1.74), np.float64(2.73), np.float64(3.2), np.float64(5.27), np.float64(1.49)], arg = [142, 87, 4, -28, -114, -138] deg
+    odd k = [9, 11, 13, 15, 17, 19]: |ratio| = [np.float64(12.92), np.float64(10.84), np.float64(2.14), np.float64(9.39), np.float64(6.83), np.float64(1.98)], arg = [-128, -74, -59, -121, 158, -173] deg
+
+== Same phase test on unsmoothed detrended residuals ==
+  vs rev 2: delta_est = +71.8 deg; residual phase vs pi = +62.5 deg
+  vs rev 3: delta_est = -4.5 deg; residual phase vs pi = +102.1 deg
+  vs rev 4: delta_est = +13.3 deg; residual phase vs pi = +83.9 deg
+  vs rev 6: delta_est = +67.6 deg; residual phase vs pi = -163.5 deg
+
+== Registration-adjusted mean profile (sensitivity only) ==
+  best shift of rev 5: +175.0 deg
+  mean profile (original): Ra = 23.1 nm | RONq = 32.0 nm | RONt = 245.2 nm
+  mean profile (adjusted): Ra = 169.2 nm | RONq = 188.9 nm | RONt = 616.3 nm
+  (manuscript uses the ORIGINAL revolution; adjusted values are a diagnostic, not a correction)
