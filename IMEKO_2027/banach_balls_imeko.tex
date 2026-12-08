@@ -57,9 +57,7 @@ uncertainty; intermediate precision
 
 Ceramic bearing balls are graded in classes such as ISO~3290-2
 (silicon nitride balls~\cite{iso3290}); the alumina
-specimens carry manufacturer-declared grade G16
-(spherical-form bound about
-\SI{0.4}{\micro\metre} for \qty{30}{mm} balls). Interferometric
+specimens carry manufacturer-declared grade G16. Interferometric
 evaluation must first remove the dominant systematic effect --- mount
 eccentricity and tilt (about \SI{167}{\micro\metre} peak-to-valley radial
 displacement) --- and then quantify its precision under
@@ -116,10 +114,12 @@ continuous rotation angle. No frame assumes a uniform step
 \begin{figure*}[!ht]
 \centering
 \begin{minipage}{0.30\textwidth}\centering
+\scriptsize(a)\\[-0.18cm]
 \includegraphics[height=1.9cm]{setup_overview.jpeg}
 \end{minipage}%
 \hspace{0.08\textwidth}%
 \begin{minipage}{0.30\textwidth}\centering
+\scriptsize(b)\\[-0.18cm]
 \includegraphics[height=1.9cm]{setup_ball_closeup.jpeg}
 \end{minipage}
 \caption{Measurement setup: (a)~Twyman--Green interferometer and camera on
@@ -177,8 +177,8 @@ The primary measurand~\cite{vim} is the descriptor set of this processed
 residual equatorial profile, not unrestricted roundness or spherical-form
 assessments.
 
-Each retained session provides one equatorial section of the same underlying
-surface. For ideal great-circle measurements, expanding the
+Each retained session provides one equatorial section of the same respective
+ball. For ideal great-circle measurements, expanding the
 radial deviation $h=\sum_{\ell\ge2}\sum_m a_{\ell m}Y_{\ell m}(\theta,\phi)$
 in orthonormal spherical harmonics with degree energy
 $E_\ell=\frac{1}{4\pi}\sum_m|a_{\ell m}|^2$ (squared RMS
@@ -238,7 +238,7 @@ where the symmetric intervals defined by $U=2u_c$ contain
 these coverage probabilities are model-dependent and not experimentally
 validated.
 For the illustrative session (A4) the expanded
-uncertainties are \SI{47}{nm} (\desc{RONt}) and \SI{11}{nm} (\desc{RONq},
+uncertainties are \SI{46}{nm} (\desc{RONt}) and \SI{11}{nm} (\desc{RONq},
 \desc{Ra}); across sessions $U_{k=2}$(\desc{Ra}) ranges
 \SIrange{11}{106}{nm}. The largest expanded
 uncertainty occurred in B3, dominated by Type~A
@@ -274,7 +274,7 @@ after closure.}
 \label{fig:uncertainty}
 \end{figure}
 
-Figure~\ref{fig:uncertainty} details A4: Type~B (height-scale-dominated)
+Figure~\ref{fig:uncertainty} details A4: Type~B (closure-drift-dominated)
 exceeds Type~A for \desc{RONt} (\SI{18.5}{nm} vs \SI{14.0}{nm}) and
 \desc{RONq} (\SI{4.2}{nm} vs \SI{3.8}{nm}); for \desc{Ra} Type~A
 (\SI{3.9}{nm}) slightly exceeds Type~B (\SI{3.6}{nm}); aligned revolutions
@@ -358,9 +358,10 @@ mean $L_\infty$ & 67 & 160 & 136 \\
 Three findings follow. First, frame processing is robust (one of
 1.12~million frames failed), but only 31 of 56
 revolutions were retained: near-complete processing does not guarantee
-profile stability. Second, discrimination is limited by
-between-session variability (\SI{5.5}{nm} for \desc{Ra}, including
-different material equators) rather than frame processing.
+profile stability. Second, empirical between-session variability
+(\SI{5.5}{nm} for \desc{Ra}, including different material equators)
+provides the basis for estimating discrimination capability under the
+specified protocol.
 Third, non-significance ($p=0.062$) is not equivalence; the
 80\,\%-power detectable difference (\SI{11}{nm}) is a pilot-data-based
 projection, not an instrumental resolution. Across all eight sessions, the
@@ -373,9 +374,8 @@ session (mean \desc{RONt} falls \SIrange{35}{81}{\percent}); spline smoothing ch
 under these configurations gives $\Delta$\desc{Ra} \SIrange{7}{17}{nm} and
 $D_{80}$ ($n=5$) \SIrange{8}{18}{nm} (supplementary material); no
 configuration was tuned for significance. The measurements therefore characterise residual equatorial profiles and do
-not establish conformity with the
-manufacturer-declared G16 tolerance (about
-\SI{0.4}{\micro\metre}).
+not constitute a conformity assessment against the
+manufacturer-declared grade G16.
 
 Among descriptor families, the peak-amplitude metrics (\desc{RONt},
 $L_\infty$) carried the largest between-session scatter (pooled SD/grand
@@ -398,14 +398,15 @@ revolutions were retained despite near-complete frame processing.
 Sensitivity analyses showed that harmonic removal, sweep selection and
 smoothing substantially influence the descriptors; a fixed protocol is
 essential. Each session contributes one equatorial section of the
-same underlying surface, and the spectral relation \eqref{eq:spectral} of
-Section~II defines, for an idealised great-circle operator, the observable
-subset of the spherical spectrum; subsequent work will combine
+same respective ball, and the spectral relation \eqref{eq:spectral} of
+Section~II establishes which spherical degrees can contribute to the
+ideally filtered equatorial RMS energy and identifies a fundamental null
+space of the measurement operator; subsequent work will combine
 this foundation with the inversion, identifiability
 and uncertainty analysis required to infer three-dimensional form, with WLI
 validation of equatorial descriptors. Code, results and
-supplementary material (release \texttt{imeko2027-v1.3}):
-\url{https://github.com/dawidkucharski/banach-profile-metrology/releases};
+supplementary material (release \texttt{imeko2027-v1.4}):
+\url{https://github.com/dawidkucharski/banach-profile-metrology/releases/tag/imeko2027-v1.4};
 raw interferograms (about \qty{40}{GB} per session) available on
 request.
 
@@ -423,8 +424,10 @@ surface metrology: Complementing amplitude-averaging ISO parameters,
 Measurement 123273 (2026), doi:10.1016/j.measurement.2026.123273.
 
 \bibitem{rgpballs}
-RGPBALLS S.r.l., Cinisello Balsamo (MI), Italy. https://www.rgpballs.com
-(accessed 2 December 2026).
+RGPBALLS S.r.l., Cinisello Balsamo (MI), Italy, aluminium oxide
+(Al\textsubscript{2}O\textsubscript{3}) balls.
+https://www.rgpballs.com/en/aluminum-oxide-al2o3-balls (accessed
+2 December 2026).
 
 \bibitem{mana1994}
 G.~Mana, Volume of quasi-spherical solid density standards, Metrologia 31

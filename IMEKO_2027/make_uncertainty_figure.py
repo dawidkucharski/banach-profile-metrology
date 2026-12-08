@@ -33,8 +33,8 @@ def make_uncertainty() -> None:
     df = pd.DataFrame(rows, columns=["descriptor", "u_A", "u_B", "u_c"])
     # Deterministic layout: each legend lives in its own dedicated grid row,
     # so it can never overlap any axis or any other label.
-    fig = plt.figure(figsize=(3.7, 3.2))
-    gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 0.9, 3.0, 0.8],
+    fig = plt.figure(figsize=(3.8, 3.5))
+    gs = fig.add_gridspec(4, 1, height_ratios=[3.0, 1.0, 3.0, 1.0],
                           hspace=0.55, left=0.25, right=0.98,
                           top=0.92, bottom=0.02)
 
@@ -57,7 +57,8 @@ def make_uncertainty() -> None:
     lega.legend(handles=[p1, p2],
                 labels=["Type A (revolutions)", "Type B (Monte Carlo)"],
                 loc="lower center", ncol=2, frameon=False, fontsize=6.5,
-                columnspacing=1.2, handlelength=1.4)
+                columnspacing=1.2, handlelength=1.4, labelspacing=0.3,
+                borderaxespad=0.15)
 
     # Panel (b): kept revolutions
     axb = fig.add_subplot(gs[2])
@@ -82,7 +83,8 @@ def make_uncertainty() -> None:
     legb.axis("off")
     legb.legend(handles=line_handles, labels=line_labels,
                 loc="lower center", ncol=4, frameon=False, fontsize=6.5,
-                columnspacing=1.2, handlelength=1.4)
+                columnspacing=1.2, handlelength=1.4, labelspacing=0.3,
+                borderaxespad=0.15)
 
     fig.savefig(OUT / "fig3_uncertainty.pdf", format="pdf")
     plt.close(fig)

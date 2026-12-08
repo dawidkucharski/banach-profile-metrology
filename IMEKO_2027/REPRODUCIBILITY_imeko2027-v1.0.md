@@ -1,10 +1,11 @@
-# Reproducibility package — imeko2027-v1.3
+# Reproducibility package — imeko2027-v1.4
 
 Exact code and data used for the submitted manuscript
 `banach_balls_imeko.tex` / `banach_balls_imeko.pdf` (4 pages, IMEKO 2027
-extended abstract). Git tag: `imeko2027-v1.3` (v1.2 corrections plus: phase
-decoding described as radial excess-fraction (EFM) fringe analysis;
-ring-diameter attribution to Meijer removed together with the reference).
+extended abstract). Git tag: `imeko2027-v1.4` (final quality control:
+per-input Type B verification, closure-drift-dominated wording, RONt
+U(k=2) = 46 nm, Fig. 1 panel labels, Fig. 2 legend spacing, G16 tolerance
+value removed pending certificate, direct release URL).
 
 ## Manuscript build
 

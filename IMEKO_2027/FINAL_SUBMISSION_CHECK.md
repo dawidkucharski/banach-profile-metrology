@@ -1,4 +1,4 @@
-# FINAL SUBMISSION CHECK — imeko2027-v1.2
+# FINAL SUBMISSION CHECK — imeko2027-v1.4
 
 Status of every item from the final critical review (submission freeze),
 verified on `banach_balls_imeko.pdf` (4 pages, 0 errors, 0 overfull boxes,
@@ -30,12 +30,34 @@ verified on `banach_balls_imeko.pdf` (4 pages, 0 errors, 0 overfull boxes,
 - Descriptor terminology (RONt/RONq/Ra of the residual profile, not
   unrestricted roundness) retained throughout.
 
-## Uncertainty — PASS
+## Uncertainty — PASS (revision 7 targeted check)
 
-- $U_{k=2}$ notation; coverage sentence reworded: "the symmetric intervals
-  defined by $U=2u_c$ contain 90–96 % (mean 94 %) of the combined model
-  distributions; these coverage probabilities are model-dependent and not
-  experimentally validated."
+Per-input Type B contributions, session A4 (`tmp_revision/typeB_contributions.py`,
+same Monte Carlo model as `scripts/compute_descriptor_uncertainty.py`,
+n = 2000, seed 20261208):
+
+| Input alone | mean RONt | mean RONq | mean Ra | pooled RONt |
+|---|---|---|---|---|
+| height scale 5 % | 7.9 | 1.4 | 1.2 | 20.8 |
+| wavelength 1 nm | 0.3 | 0.05 | 0.04 | 0.8 |
+| angle offset 0.0003 deg | 0.0 | 0.0 | 0.0 | 0.0 |
+| angle jitter 0.0003 deg | 0.0 | 0.0 | 0.0 | 0.0 |
+| closure drift 100 nm/rev | 16.7 | 4.0 | 3.4 | 61.1 |
+| all combined | 17.6 | 4.0 | 3.4 | 63.2 |
+
+The height scale alone reproduces the reviewer's multiplicative expectation
+(0.05 x 161 / 29 / 24 nm = 8.1 / 1.45 / 1.20 nm), but the dominant Type B
+input for every descriptor is the assumed residual closure drift
+(100 nm/rev), followed by the height scale. The manuscript wording was
+corrected from "height-scale-dominated" to "closure-drift-dominated".
+
+Rounding check: unrounded A4 RONt budget u_A = 14.026, u_B = 18.524,
+U(k=2) = 46.47 nm; the manuscript now reports 46 nm (was 47).
+
+$U_{k=2}$ notation; coverage sentence reworded: "the symmetric intervals
+defined by $U=2u_c$ contain 90–96 % (mean 94 %) of the combined model
+distributions; these coverage probabilities are model-dependent and not
+experimentally validated."
 - Provisional/model-based labels, half-range heuristic labelled provisional,
   Gaussian normality caveat, 5 % height scale as assumed relative standard
   uncertainty, independence assumption for quadratic combination.
@@ -49,20 +71,21 @@ verified on `banach_balls_imeko.pdf` (4 pages, 0 errors, 0 overfull boxes,
   1048–1052) — all three verified against Crossref DOIs before inclusion.
 - Contribution paragraph now includes the analytical observability result.
 
-## Figures and layout — PASS
+## Figures and layout — PASS (revision 7)
 
-- Fig. 1: two setup photographs centred as an adjacent minipage group
-  (no full-width separation), panel labels in caption.
+- Fig. 1: two setup photographs centred as an adjacent minipage group with
+  explicit panel labels (a)/(b) above each photograph.
 - Fig. 2(a)/(b): each legend occupies its own dedicated grid row below the
-  panel — structural impossibility of axis-label overlap.
-- Fig. 3: panel height restored (4.4 × 2.6 in); Fig. 4: 13.6 × 2.3 in.
-- Conclusions no longer stranded at the very bottom of page 3.
+  panel with enlarged spacing (hspace 0.55, taller legend rows) — the
+  standalone exported figure was re-inspected: no axis-label/legend overlap.
+- Fig. 3: panel height 4.4 x 2.6 in; Fig. 4: 13.6 x 2.3 in.
+- Conclusions now start at the top of page 4.
 - Exactly four pages, official `imeko_wc.cls` template.
 
 ## Reproducibility — PASS
 
-- Manuscript links to release `imeko2027-v1.2`:
-  https://github.com/dawidkucharski/banach-profile-metrology/releases
+- Manuscript links to release `imeko2027-v1.4`:
+  https://github.com/dawidkucharski/banach-profile-metrology/releases/tag/imeko2027-v1.4
 - Supplementary material: `tmp_revision/supplementary_discrimination_and_uncertainty.md`
   (sensitivity table with p-values, session budgets, B3 diagnostics,
   spectral derivation and verification).
@@ -71,9 +94,22 @@ verified on `banach_balls_imeko.pdf` (4 pages, 0 errors, 0 overfull boxes,
 ## Remaining author-confirmation items (no numerical impact)
 
 See `tmp_revision/unresolved_issues.md`:
-- 0.4 µm G16 tolerance: verify against SFERAX/RGPBALLS product
-  documentation (ISO 3290-2 itself covers silicon nitride balls only).
+- G16 grade retained as manufacturer-declared; the unsupported 0.4 µm
+  numerical tolerance was removed (no documentary evidence for lot
+  AO2601021 in the workspace or on the supplier's Al2O3 product page).
+  If a certificate is available, the value can be reinstated.
 - Horizontal measurement axis / beam path: confirm against optical
   documentation.
 - Height-scale 5 % and closure-drift 100 nm/rev: author-documented
-  modelling assumptions.
+  modelling assumptions (the latter dominates Type B; flagged).
+
+## Revision-7 wording refinements
+
+- Observability vs identifiability: conclusions now state that the spectral
+  relation "establishes which spherical degrees can contribute to the
+  ideally filtered equatorial RMS energy and identifies a fundamental null
+  space of the measurement operator" (no claim of identifying individual
+  degree energies).
+- Discrimination sentence replaced by the empirical-basis formulation.
+- "Each session contributes one equatorial section of the same respective
+  ball."

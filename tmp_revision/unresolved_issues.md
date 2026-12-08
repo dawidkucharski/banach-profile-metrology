@@ -83,7 +83,16 @@ author confirmation, documentation, or a wording change.
     radial spherical-form model should be confirmed against the optical
     documentation before final submission.
 
-13. **G16 tolerance source.** The 0.4 µm bound is attributed to the
-    manufacturer-declared grade G16; it should be checked against the
-    SFERAX/RGPBALLS product documentation rather than the supplier
-    homepage alone.
+13. **G16 tolerance source — RESOLVED by removal.** No documentary evidence
+    for the 0.4 µm spherical-form bound (lot AO2601021) was found in the
+    workspace or on the supplier's aluminium-oxide product page, so the
+    numerical tolerance was removed in revision 7; the manuscript retains
+    "manufacturer-declared grade G16" and cites the product page. If the
+    certificate is located, the value can be reinstated.
+
+14. **Closure-drift input dominates Type B.** The per-input verification
+    (`tmp_revision/typeB_contributions.py`) shows the assumed residual
+    closure drift (100 nm/rev) contributes ~16.7 nm to mean-RONt Type B
+    (vs ~7.9 nm from the 5 % height scale). The 100 nm/rev value is itself
+    an author-documented modelling assumption; its dominance should be
+    revisited in the journal paper with direct overlap-closure evidence.
