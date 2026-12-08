@@ -131,9 +131,11 @@ stage.}
 \subsection{Processing chain}
 
 \begin{enumerate}
-\item \emph{Per-frame phase decoding:} the excess fraction of the fringe order
-is fitted from the ring-diameter law~\cite{Meijer2018}, refined by a
-sinusoidal radial-profile fit and converted to displacement through
+\item \emph{Per-frame phase decoding:} the wrapped excess fraction of the
+fringe order is decoded from each interferogram by radial excess-fraction
+(EFM) fringe analysis --- a ring-diameter fit initialises the phase period
+and a full-profile sinusoidal radial fit refines the wrapped excess
+fraction --- and converted to displacement through
 $h=\varphi\,\lambda/4\pi$ (double-pass); a
 continuity gate re-checks every suspicious jump against the raw images;
 one of 1.12~million frames failed; every remaining jump was
@@ -402,7 +404,7 @@ subset of the spherical spectrum; subsequent work will combine
 this foundation with the inversion, identifiability
 and uncertainty analysis required to infer three-dimensional form, with WLI
 validation of equatorial descriptors. Code, results and
-supplementary material (release \texttt{imeko2027-v1.2}):
+supplementary material (release \texttt{imeko2027-v1.3}):
 \url{https://github.com/dawidkucharski/banach-profile-metrology/releases};
 raw interferograms (about \qty{40}{GB} per session) available on
 request.
@@ -419,12 +421,6 @@ doi:10.1016/j.measurement.2025.117102.
 D.~Kucharski, Gradient-sensitive functional descriptors for interferometric
 surface metrology: Complementing amplitude-averaging ISO parameters,
 Measurement 123273 (2026), doi:10.1016/j.measurement.2026.123273.
-
-\bibitem{Meijer2018}
-F.~Meijer, D.~Kucharski, E.~Stachowska, Determination of the phase in the
-center of a circular two-beam interference pattern to determine the
-displacement of a rough surface, Optical Engineering 57 (10) (2018) 104101,
-doi:10.1117/1.oe.57.10.104101.
 
 \bibitem{rgpballs}
 RGPBALLS S.r.l., Cinisello Balsamo (MI), Italy. https://www.rgpballs.com
