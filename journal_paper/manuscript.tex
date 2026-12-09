@@ -1,0 +1,335 @@
+%% Double-blind anonymised draft for Measurement (Elsevier)
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[british]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\journal{Measurement}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Equatorial interferometry of ceramic bearing balls: experimental
+uncertainty, processing-induced observability limits, and a framework for
+spherical-form inference at unknown orientations}
+
+% Author block withheld for double-blind review.
+% \author[put]{...}
+
+\begin{abstract}
+Statistical inference of three-dimensional spherical form from
+equatorial profiles measured at unknown specimen orientations is studied
+using an existing white-light Twyman--Green interferometric campaign on two
+\qty{30}{mm} alumina bearing balls (eight sessions, four per ball, about
+1.12~million decoded frames). The processing chain --- radial excess-fraction
+fringe decoding, overlap-based closure correction, removal of circular
+orders 1--8, data-driven spline smoothing and revolution averaging --- is
+characterised as a measurement operator by injecting synthetic circular
+harmonics of orders 2--40 through the complete pipeline: the chain acts as a
+high-pass filter with an empirically verified null space at orders 1--8 and a
+pass band of near-unit gain (0.80--1.12) at orders 9--40. The analytical
+relationship between the expected squared roundness of a great circle and the
+spherical-harmonic spectrum is re-derived for orthonormal harmonics and
+verified against independent reference values; under ideal great-circle
+sampling with uniformly distributed orientations, degrees 2--8 are
+unobservable and no finite upper bound on the total RMS spherical-form
+deviation follows from ideally filtered equatorial observations alone.
+Between-session variability of the residual-profile descriptors
+($\sigma_\mathrm{sess}(\mathrm{Ra})=\SI{5.5}{nm}$) and revolution-level
+coherence diagnostics indicate that registration and re-mounting effects,
+rather than frame processing, currently limit the information content of the
+equatorial ensemble. The results establish an experimental and theoretical
+basis for the inversion and identifiability analysis required to infer
+three-dimensional form from finite equatorial ensembles.
+\end{abstract}
+
+\begin{keyword}
+spherical form \sep interferometry \sep roundness \sep spherical harmonics
+\sep uncertainty \sep observability
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Bearing balls are graded by deviation-from-spherical-form bounds, yet
+industrial roundness instruments sample one or a few equatorial profiles,
+so the relation between measured equatorial deviations and the
+three-dimensional form of the specimen must be established before form
+conclusions are drawn. Radial-method sphericity measurement, in which a set
+of great circles is measured and combined statistically, has a long
+tradition~\cite{janecki2015,kanada1997,murthy1979,kanada1995,fan1999};
+quasi-spherical density standards connect spherical harmonics and
+angular-momentum theory to form metrology~\cite{mana1994,giardini1998,giardini1994};
+recent interferometric work reports absolute diameter and complete
+topography of spheres~\cite{kuhn2026,neupert2026} and alignment-error
+analyses of spherical Fizeau interferometers~\cite{kawashima2025}. In
+roundness metrology, uncertainty propagation through multi-step and
+multi-probe systems has been treated with transfer-function
+formalisms~\cite{shi2020,shi2021}, and sampling theory for band-limited
+spherical signals is available~\cite{khan2025}.
+
+The present programme is built on a radial excess-fraction (EFM)
+interferometric pipeline for sub-micrometre displacement profiles
+\cite{kucharski2025radial} and on Banach-space descriptors complementing
+amplitude-averaging parameters~\cite{kucharski2026gradient}. An extended
+conference abstract reported the measurement campaign, its uncertainty
+budget and the discrimination capability between the two balls
+(supplementary material, release imeko2027-v1.5). This article extends that
+study in three directions. First, the complete processing chain is
+characterised experimentally as a linear-ish operator by synthetic
+harmonic injection, quantifying its actual pass band and null space.
+Second, revolution-level coherence and registration diagnostics are
+computed for all retained revolutions, identifying where the equatorial
+ensemble loses information. Third, the ideal great-circle observability
+relation is stated in a verified form and connected to the measured chain,
+framing the subsequent inversion and identifiability problem.
+
+The contribution is: (i) an empirically characterised measurement operator
+for equatorial interferometry; (ii) session-level uncertainty and
+revolution-coherence diagnostics for ceramic bearing balls; and (iii) a
+verified analytical basis for spherical-form inference at unknown
+orientations, including its fundamental limitations.
+
+\section{Measurement system and data}
+\label{sec:data}
+
+Two \qty{30}{mm} aluminium-oxide (Al$_2$O$_3$) bearing balls of
+manufacturer-declared grade G16 (lot AO2601021) were measured on a
+stabilised \qty{532}{nm} Twyman--Green interferometer with a horizontal
+measurement axis at the equatorial plane. Each session comprises seven
+\qty{400}{\degree} sweeps (about \num{140000} frames, \SI{9.7}{h}); the
+final \qty{40}{\degree} re-measures the initial sector for closure control.
+Stage positions are logged per frame and interpolated to camera hardware
+timestamps. Eight sessions are retained (four per ball; one commissioning
+session excluded), with independent remounting selecting a different
+material equator in every session. Uniform specimen orientation across
+remounts is not verified and is treated as a modelling assumption.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Processing chain}
+\label{sec:chain}
+
+Each frame is decoded by radial EFM fringe analysis --- a ring-diameter fit
+initialises the phase period and a full-profile sinusoidal radial fit
+refines the wrapped excess fraction --- and converted to displacement
+$h=\varphi\lambda/4\pi$. Drift accumulated during one revolution is
+estimated in the \qtyrange{360}{400}{\degree} overlap and subtracted as a
+linear ramp. The least-squares circle and per-sweep harmonics of orders
+$2\dots8$ are removed, a cubic smoothing spline with data-driven smoothing
+($s=0.01N\sigma^2$, $\sigma$ the standard deviation of the $N$ residual
+samples) provides the low-pass stage, and kept revolutions are binned on
+\qty{0.5}{\degree} and averaged. Descriptors (RONt, RONq, Ra and the Banach
+$L_1$, $L_2$, $L_\infty$, BV and $W^{1,2}$ functionals) are computed on the
+pooled sample sequence and on the revolution-averaged profile.
+
+\subsection{Experimental transfer operator}
+\label{sec:operator}
+
+The complete chain is characterised by injecting a synthetic circular
+harmonic of order $k$ and amplitude $A=\SI{100}{nm}$ into the decoded
+height sequence before processing and measuring the induced change in the
+revolution-averaged descriptors:
+\begin{equation}
+\Gamma_k = \frac{2}{A^2}\left(\mathrm{RONq}_k^2 - \mathrm{RONq}_0^2\right),
+\label{eq:gain}
+\end{equation}
+which equals unity for an ideal all-pass filter at a single order.
+
+\subsection{Ideal great-circle observability}
+\label{sec:ideal}
+
+For a radial deviation
+$h(\theta,\phi)=\sum_{\ell\ge2}\sum_m a_{\ell m}Y_{\ell m}(\theta,\phi)$
+expanded in orthonormal spherical harmonics with degree energy
+$E_\ell=\frac{1}{4\pi}\sum_m|a_{\ell m}|^2$, the expected squared roundness
+of a great-circle section over uniformly distributed orientations $R$ is
+\begin{equation}
+\mathbb{E}_R[\mathrm{RONq}^2]=\sum_{\ell=2}^{\infty}w_\ell E_\ell,
+\qquad
+w_\ell=2\sum_{k=K+1}^{\ell}\frac{(\ell-k)!}{(\ell+k)!}P_\ell^k(0)^2,
+\label{eq:spectral}
+\end{equation}
+with circular orders $1\dots K$ removed; the factor 2 accounts for the
+$\pm k$ orders of a real profile and $P_\ell^k(0)=0$ for odd $\ell-k$. The
+closed form reproduces the independently published reference values
+($w_2^{(0)}=0.75$, $w_3^{(1)}=0.625$, $w_9^{(8)}=0.370941$,
+$w_{10}^{(8)}=0.352394$) and a Monte Carlo verification with
+200\,000 uniformly distributed orientations (degree 2: $0.7494\pm0.0011$);
+see the supplementary material.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Transfer operator of the processing chain}
+\label{sec:transfer}
+
+Fig.~\ref{fig:transfer} shows $\Gamma_k$ for orders $2\dots40$. Orders
+$2\dots8$ are suppressed ($\Gamma_k<10^{-3}$), consistent with the harmonic
+filter. Orders $9\dots40$ pass with gain $0.80\le\Gamma_k\le1.12$;
+values slightly above unity arise from interaction of the injected
+harmonic with the per-sweep closure ramp and the LSC fit. The chain is
+therefore an approximately transparent high-pass operator with a sharp
+null space at orders 1--8 and no measurable attenuation up to order 40.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_transfer_function.pdf}
+\caption{Experimental transfer function of the complete processing chain
+(session A4, injection amplitude \SI{100}{nm}). Shaded band: circular orders
+removed by the harmonic filter.}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{Session-level descriptors and uncertainty}
+\label{sec:sessions}
+
+Table~\ref{tab:sessions} summarises the eight retained sessions. The pooled
+between-session standard deviation of Ra is \SI{5.5}{nm}; within-session
+expanded uncertainties $U_{k=2}$(Ra) range \SIrange{11}{106}{nm} with
+model-based coverage \SIrange{90}{96}{\percent}. The per-input Type B
+decomposition (supplementary material) shows that the assumed residual
+closure drift (\SI{100}{nm}/rev), not the \SI{5}{\percent} height-scale
+term, dominates the Type B contribution for the amplitude descriptors.
+The minimum detectable between-ball Ra difference is \SI{13}{nm}
+(four sessions per ball) or \SI{11}{nm} (five sessions per ball) at
+80\,\% power.
+
+\begin{table}[!t]
+\caption{Descriptors per session (mean-profile values).}
+\label{tab:sessions}
+\begin{tabular}{llccccc}
+\toprule
+Ball & Session & kept & RONt & RONq & Ra & pooled RONt \\
+ & & revs & (nm) & (nm) & (nm) & (nm) \\
+\midrule
+1 & A2 & 2 & 394 & 45 & 32 & 916 \\
+1 & A3 & 4 & 559 & 58 & 38 & 1040 \\
+1 & A4 & 4 & 161 & 29 & 24 & 424 \\
+1 & A5 & 4 & 233 & 31 & 23 & 814 \\
+2 & B1 & 4 & 269 & 30 & 22 & 829 \\
+2 & B2 & 3 & 135 & 21 & 16 & 512 \\
+2 & B3 & 5 & 245 & 32 & 23 & 1796 \\
+2 & B4 & 5 & 167 & 25 & 20 & 567 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Revolution-level coherence and registration}
+\label{sec:coherence}
+
+Pairwise correlations of the revolution-averaged residual profiles within
+each session are generally weak and occasionally strongly negative
+(Table~\ref{tab:coherence}). The most striking case is session B3, where
+one revolution correlates at $r\approx-0.95$ with another and becomes
+positively correlated after a \SI{180}{\degree} shift; per-order complex
+phase differences do not follow a single angular-shift law, so the
+anomaly is attributed to angular misregistration or specimen slip without
+a uniquely established physical origin. Coherence diagnostics of this kind
+are direct probes of how much of the nominal ``same equatorial profile''
+is actually reproduced across revolutions.
+
+\begin{table}[!t]
+\caption{Revolution-level coherence per session (smoothed profiles,
+\qty{0.5}{\degree} bins).}
+\label{tab:coherence}
+\begin{tabular}{lcccc}
+\toprule
+Session & revs & mean $r$ & min $r$ & median best shift (\si{\degree}) \\
+\midrule
+A3 & 4 & $+0.01$ & $-0.39$ & $-107.5$ \\
+A4 & 4 & $+0.01$ & $-0.31$ & $-22.8$ \\
+A5 & 4 & $-0.16$ & $-0.42$ & $+16.5$ \\
+B2 & 3 & $-0.24$ & $-0.75$ & $-16.5$ \\
+B3 & 5 & $-0.00$ & $-0.95$ & $-42.5$ \\
+B4 & 5 & $-0.11$ & $-0.80$ & $+35.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Closure-drift statistics}
+\label{sec:drift}
+
+The per-sweep closure estimates range from below \SI{1}{\micro\metre} to
+\SI{40}{\micro\metre} peak values (session medians of $|d|$ between
+\SI{0.8}{\micro\metre} and \SI{7.3}{\micro\metre}), which quantifies the
+mechanical stability the linear-ramp correction must absorb. The residual
+closure error after correction is modelled as \SI{100}{nm}/rev in the
+uncertainty budget; its dominance in the Type B decomposition makes this
+assumption the single most influential modelling choice in the study
+(supplementary material).
+
+\subsection{Implications for spherical-form inference}
+\label{sec:implications}
+
+With orders 1--8 removed, Eq.~\eqref{eq:spectral} gives $w_\ell=0$ for
+$\ell<9$ and $w_9=0.371$, $w_{10}=0.352$, $w_{11}=0.513$, $w_{12}=0.490$,
+approaching unity at high degrees. The measured chain reproduces this
+structure: its empirical null space coincides with the ideal one, and its
+pass band (orders 9--40) is transparent, so the remaining discrepancy
+between the ideal operator and the experiment is governed by closure,
+registration and re-mounting effects rather than by the filtering stages.
+Consequently, ideally filtered equatorial observations alone cannot bound
+the total RMS spherical-form deviation without constraints on the
+unobservable low-order components: degrees 2--8 form a fundamental null
+space of the measurement operator, and only a weighted aggregate of
+spherical spectral energies is observable, not the individual degree
+energies.
+
+\section{Discussion}
+\label{sec:disc}
+
+The results delineate what the existing equatorial ensemble can and cannot
+support. Between-session variability provides the empirical basis for
+discrimination capability under the specified protocol, and revolution
+coherence shows that registration stability, not frame processing, is the
+current bottleneck. The transfer operator confirms that the chain is close
+to ideal above order 8, so the statistical problem of combining sessions
+with unknown mutual orientations reduces to rotation-group averaging of
+the retained spectral content, in which degrees 2--8 are structurally
+invisible. Subsequent work will combine this foundation with inversion and
+identifiability analysis --- how many equators, at which orientations and
+with which prior constraints, are required to recover the observable
+spectrum --- and with independent white-light interferometric validation
+of equatorial descriptors.
+
+\section{Conclusions}
+\label{sec:concl}
+
+Eight interferometric equatorial sessions on two ceramic bearing balls
+were re-analysed to characterise the complete processing chain as a
+measurement operator and to connect it to a verified spherical-harmonic
+observability relation. The chain suppresses circular orders 1--8 and is
+transparent to orders 9--40; spherical degrees 2--8 are therefore
+unobservable in the ideal model, and no finite bound on total RMS
+spherical form follows from ideally filtered equators alone.
+Session-level uncertainties ($U_{k=2}(\mathrm{Ra})=\SIrange{11}{106}{nm}$)
+and revolution-coherence diagnostics identify registration and
+re-mounting as the limiting factors. These results provide the
+experimental and theoretical foundation for spherical-form inversion at
+unknown orientations, which is the subject of ongoing work.
+
+\section*{Acknowledgements}
+Withheld for double-blind review.
+
+\appendix
+\section{Supplementary material}
+Per-input Type B decomposition, session-level uncertainty budgets,
+sensitivity and coherence diagnostics, and the Monte Carlo verification of
+Eq.~\eqref{eq:spectral} are provided as supplementary material (release
+imeko2027-v1.5 of the associated reproducibility package, link withheld
+for double-blind review).
+
+\bibliographystyle{elsarticle-num}
+\bibliography{journal}
+
+\end{document}

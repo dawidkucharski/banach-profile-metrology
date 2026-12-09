@@ -1,0 +1,26 @@
+== CHAIN TRANSFER FUNCTION (A4, 100 nm injection, mean profile) ==
+  k= 2: gain_RONq=+0.0001 | dRa= +0.01 | dRONq= +0.00 | dPooledRONq= +0.02
+  k= 3: gain_RONq=+0.0000 | dRa= +0.00 | dRONq= +0.00 | dPooledRONq= +0.02
+  k= 4: gain_RONq=+0.0000 | dRa= +0.00 | dRONq= +0.00 | dPooledRONq= +0.01
+  k= 5: gain_RONq=+0.0000 | dRa= +0.00 | dRONq= +0.00 | dPooledRONq= +0.01
+  k= 6: gain_RONq=+0.0000 | dRa= +0.00 | dRONq= +0.00 | dPooledRONq= +0.01
+  k= 7: gain_RONq=+0.0000 | dRa= +0.00 | dRONq= +0.00 | dPooledRONq= +0.00
+  k= 8: gain_RONq=+0.0000 | dRa= +0.00 | dRONq= +0.00 | dPooledRONq= +0.00
+  k= 9: gain_RONq=+0.9468 | dRa=+41.22 | dRONq=+45.53 | dPooledRONq=+30.01
+  k=10: gain_RONq=+0.8026 | dRa=+36.02 | dRONq=+40.54 | dPooledRONq=+26.10
+  k=11: gain_RONq=+0.9384 | dRa=+40.29 | dRONq=+45.25 | dPooledRONq=+29.80
+  k=12: gain_RONq=+1.0022 | dRa=+43.53 | dRONq=+47.36 | dPooledRONq=+31.50
+  k=13: gain_RONq=+1.1192 | dRa=+46.00 | dRONq=+51.08 | dPooledRONq=+34.53
+  k=14: gain_RONq=+1.0844 | dRa=+44.70 | dRONq=+49.99 | dPooledRONq=+33.64
+  k=15: gain_RONq=+1.0826 | dRa=+46.33 | dRONq=+49.94 | dPooledRONq=+33.60
+  k=16: gain_RONq=+0.8639 | dRa=+38.57 | dRONq=+42.70 | dPooledRONq=+27.82
+  k=17: gain_RONq=+0.9657 | dRa=+42.23 | dRONq=+46.16 | dPooledRONq=+30.56
+  k=18: gain_RONq=+0.9158 | dRa=+40.25 | dRONq=+44.48 | dPooledRONq=+29.22
+  k=19: gain_RONq=+0.9312 | dRa=+40.17 | dRONq=+45.00 | dPooledRONq=+29.65
+  k=20: gain_RONq=+0.9617 | dRa=+41.24 | dRONq=+46.02 | dPooledRONq=+30.46
+  k=21: gain_RONq=+0.9865 | dRa=+42.64 | dRONq=+46.84 | dPooledRONq=+31.13
+  k=22: gain_RONq=+0.9463 | dRa=+41.06 | dRONq=+45.51 | dPooledRONq=+30.06
+  k=23: gain_RONq=+1.0532 | dRa=+44.48 | dRONq=+49.00 | dPooledRONq=+32.89
+  k=24: gain_RONq=+0.8967 | dRa=+39.58 | dRONq=+43.83 | dPooledRONq=+28.75
+  k=25: gain_RONq=+0.9566 | dRa=+41.13 | dRONq=+45.85 | dPooledRONq=+30.36
+  k=26: gain_RONq=+0.9970 | dRa=+42.79 | dRONq=+47.19 | dPooledRONq=+31.43

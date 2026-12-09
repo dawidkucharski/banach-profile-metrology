@@ -1,0 +1,50 @@
+[
+  {
+    "session": "ball 1 session s4 (4 revs)",
+    "n_revs": 4,
+    "mean_r": 0.008104127250471235,
+    "min_r": -0.30599220899543184,
+    "max_abs_r": 0.5374165291686387,
+    "best_shift_deg": -22.75
+  },
+  {
+    "session": "ball 1 session s5 (4 revs)",
+    "n_revs": 4,
+    "mean_r": -0.16323759636415788,
+    "min_r": -0.42237267663858086,
+    "max_abs_r": 0.42237267663858086,
+    "best_shift_deg": 16.5
+  },
+  {
+    "session": "ball 1 session s3 (4 revs)",
+    "n_revs": 4,
+    "mean_r": 0.014466735886321256,
+    "min_r": -0.3867143356223398,
+    "max_abs_r": 0.5832513938546563,
+    "best_shift_deg": -107.5
+  },
+  {
+    "session": "ball 2 session s2 (3 revs)",
+    "n_revs": 3,
+    "mean_r": -0.24129782000548314,
+    "min_r": -0.7540301689619497,
+    "max_abs_r": 0.7540301689619497,
+    "best_shift_deg": -16.5
+  },
+  {
+    "session": "ball 2 session s3 (5 revs)",
+    "n_revs": 5,
+    "mean_r": -0.0037026169978745804,
+    "min_r": -0.9481201989752261,
+    "max_abs_r": 0.9481201989752261,
+    "best_shift_deg": -42.5
+  },
+  {
+    "session": "ball 2 session s4 (5 revs)",
+    "n_revs": 5,
+    "mean_r": -0.11047277003399061,
+    "min_r": -0.801519464488499,
+    "max_abs_r": 0.801519464488499,
+    "best_shift_deg": 35.0
+  }
+]

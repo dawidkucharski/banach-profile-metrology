@@ -1,0 +1,284 @@
+{
+  "base": {
+    "pooled_RONq": 63.91410267782657,
+    "pooled_Ra": 51.81613746212548,
+    "mean_RONq": 29.227838468867873,
+    "mean_Ra": 23.903860459488982
+  },
+  "amplitude_nm": 100.0,
+  "orders": [
+    {
+      "order": 2,
+      "gain_RONq": 0.0001,
+      "d_mean_Ra_nm": 0.01,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.02
+    },
+    {
+      "order": 3,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.02
+    },
+    {
+      "order": 4,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.01
+    },
+    {
+      "order": 5,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.01
+    },
+    {
+      "order": 6,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.01
+    },
+    {
+      "order": 7,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.0
+    },
+    {
+      "order": 8,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.0
+    },
+    {
+      "order": 9,
+      "gain_RONq": 0.9468,
+      "d_mean_Ra_nm": 41.22,
+      "d_mean_RONq_nm": 45.53,
+      "d_pooled_RONq_nm": 30.01
+    },
+    {
+      "order": 10,
+      "gain_RONq": 0.8026,
+      "d_mean_Ra_nm": 36.02,
+      "d_mean_RONq_nm": 40.54,
+      "d_pooled_RONq_nm": 26.1
+    },
+    {
+      "order": 11,
+      "gain_RONq": 0.9384,
+      "d_mean_Ra_nm": 40.29,
+      "d_mean_RONq_nm": 45.25,
+      "d_pooled_RONq_nm": 29.8
+    },
+    {
+      "order": 12,
+      "gain_RONq": 1.0022,
+      "d_mean_Ra_nm": 43.53,
+      "d_mean_RONq_nm": 47.36,
+      "d_pooled_RONq_nm": 31.5
+    },
+    {
+      "order": 13,
+      "gain_RONq": 1.1192,
+      "d_mean_Ra_nm": 46.0,
+      "d_mean_RONq_nm": 51.08,
+      "d_pooled_RONq_nm": 34.53
+    },
+    {
+      "order": 14,
+      "gain_RONq": 1.0844,
+      "d_mean_Ra_nm": 44.7,
+      "d_mean_RONq_nm": 49.99,
+      "d_pooled_RONq_nm": 33.64
+    },
+    {
+      "order": 15,
+      "gain_RONq": 1.0826,
+      "d_mean_Ra_nm": 46.33,
+      "d_mean_RONq_nm": 49.94,
+      "d_pooled_RONq_nm": 33.6
+    },
+    {
+      "order": 16,
+      "gain_RONq": 0.8639,
+      "d_mean_Ra_nm": 38.57,
+      "d_mean_RONq_nm": 42.7,
+      "d_pooled_RONq_nm": 27.82
+    },
+    {
+      "order": 17,
+      "gain_RONq": 0.9657,
+      "d_mean_Ra_nm": 42.23,
+      "d_mean_RONq_nm": 46.16,
+      "d_pooled_RONq_nm": 30.56
+    },
+    {
+      "order": 18,
+      "gain_RONq": 0.9158,
+      "d_mean_Ra_nm": 40.25,
+      "d_mean_RONq_nm": 44.48,
+      "d_pooled_RONq_nm": 29.22
+    },
+    {
+      "order": 19,
+      "gain_RONq": 0.9312,
+      "d_mean_Ra_nm": 40.17,
+      "d_mean_RONq_nm": 45.0,
+      "d_pooled_RONq_nm": 29.65
+    },
+    {
+      "order": 20,
+      "gain_RONq": 0.9617,
+      "d_mean_Ra_nm": 41.24,
+      "d_mean_RONq_nm": 46.02,
+      "d_pooled_RONq_nm": 30.46
+    },
+    {
+      "order": 21,
+      "gain_RONq": 0.9865,
+      "d_mean_Ra_nm": 42.64,
+      "d_mean_RONq_nm": 46.84,
+      "d_pooled_RONq_nm": 31.13
+    },
+    {
+      "order": 22,
+      "gain_RONq": 0.9463,
+      "d_mean_Ra_nm": 41.06,
+      "d_mean_RONq_nm": 45.51,
+      "d_pooled_RONq_nm": 30.06
+    },
+    {
+      "order": 23,
+      "gain_RONq": 1.0532,
+      "d_mean_Ra_nm": 44.48,
+      "d_mean_RONq_nm": 49.0,
+      "d_pooled_RONq_nm": 32.89
+    },
+    {
+      "order": 24,
+      "gain_RONq": 0.8967,
+      "d_mean_Ra_nm": 39.58,
+      "d_mean_RONq_nm": 43.83,
+      "d_pooled_RONq_nm": 28.75
+    },
+    {
+      "order": 25,
+      "gain_RONq": 0.9566,
+      "d_mean_Ra_nm": 41.13,
+      "d_mean_RONq_nm": 45.85,
+      "d_pooled_RONq_nm": 30.36
+    },
+    {
+      "order": 26,
+      "gain_RONq": 0.997,
+      "d_mean_Ra_nm": 42.79,
+      "d_mean_RONq_nm": 47.19,
+      "d_pooled_RONq_nm": 31.43
+    },
+    {
+      "order": 27,
+      "gain_RONq": 1.05,
+      "d_mean_Ra_nm": 44.13,
+      "d_mean_RONq_nm": 48.9,
+      "d_pooled_RONq_nm": 32.84
+    },
+    {
+      "order": 28,
+      "gain_RONq": 1.0002,
+      "d_mean_Ra_nm": 42.5,
+      "d_mean_RONq_nm": 47.29,
+      "d_pooled_RONq_nm": 31.55
+    },
+    {
+      "order": 29,
+      "gain_RONq": 0.9492,
+      "d_mean_Ra_nm": 40.92,
+      "d_mean_RONq_nm": 45.61,
+      "d_pooled_RONq_nm": 30.19
+    },
+    {
+      "order": 30,
+      "gain_RONq": 0.9526,
+      "d_mean_Ra_nm": 41.03,
+      "d_mean_RONq_nm": 45.72,
+      "d_pooled_RONq_nm": 30.3
+    },
+    {
+      "order": 31,
+      "gain_RONq": 0.9702,
+      "d_mean_Ra_nm": 41.67,
+      "d_mean_RONq_nm": 46.31,
+      "d_pooled_RONq_nm": 30.78
+    },
+    {
+      "order": 32,
+      "gain_RONq": 0.9622,
+      "d_mean_Ra_nm": 41.46,
+      "d_mean_RONq_nm": 46.04,
+      "d_pooled_RONq_nm": 30.57
+    },
+    {
+      "order": 33,
+      "gain_RONq": 0.9327,
+      "d_mean_Ra_nm": 40.4,
+      "d_mean_RONq_nm": 45.05,
+      "d_pooled_RONq_nm": 29.81
+    },
+    {
+      "order": 34,
+      "gain_RONq": 1.0281,
+      "d_mean_Ra_nm": 43.94,
+      "d_mean_RONq_nm": 48.2,
+      "d_pooled_RONq_nm": 32.36
+    },
+    {
+      "order": 35,
+      "gain_RONq": 0.9879,
+      "d_mean_Ra_nm": 42.01,
+      "d_mean_RONq_nm": 46.89,
+      "d_pooled_RONq_nm": 31.29
+    },
+    {
+      "order": 36,
+      "gain_RONq": 1.0447,
+      "d_mean_Ra_nm": 43.79,
+      "d_mean_RONq_nm": 48.73,
+      "d_pooled_RONq_nm": 32.79
+    },
+    {
+      "order": 37,
+      "gain_RONq": 0.983,
+      "d_mean_Ra_nm": 42.18,
+      "d_mean_RONq_nm": 46.73,
+      "d_pooled_RONq_nm": 31.18
+    },
+    {
+      "order": 38,
+      "gain_RONq": 0.9551,
+      "d_mean_Ra_nm": 40.93,
+      "d_mean_RONq_nm": 45.8,
+      "d_pooled_RONq_nm": 30.46
+    },
+    {
+      "order": 39,
+      "gain_RONq": 0.9624,
+      "d_mean_Ra_nm": 40.97,
+      "d_mean_RONq_nm": 46.05,
+      "d_pooled_RONq_nm": 30.67
+    },
+    {
+      "order": 40,
+      "gain_RONq": 1.0661,
+      "d_mean_Ra_nm": 44.59,
+      "d_mean_RONq_nm": 49.42,
+      "d_pooled_RONq_nm": 33.41
+    }
+  ]
+}

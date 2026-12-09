@@ -1,0 +1,10 @@
+== CLOSURE-DRIFT STATISTICS (sweep_closure.csv per session) ==
+  bearing_ball_1_waxed7_auto_h8_close: n=7 mean|d|=4058.6 sd=3655.1 IQR=2209.6 max|d|=12073.0
+  bearing_ball_1_waxed7_repeat_auto_h8_close: n=7 mean|d|=7348.6 sd=14378.4 IQR=3282.9 max|d|=40040.2
+  bearing_ball_1_waxed7_s3_auto_h8_close: n=7 mean|d|=2145.2 sd=3179.6 IQR=1815.9 max|d|=8892.8
+  bearing_ball_1_waxed7_s4_auto_h8_close: n=7 mean|d|=5564.1 sd=11814.8 IQR=1503.5 max|d|=33415.8
+  bearing_ball_1_waxed7_s5_auto_h8_close: n=7 mean|d|=6919.7 sd=14155.5 IQR=1880.8 max|d|=39205.0
+  bearing_ball_2_waxed7_auto_h8_close: n=7 mean|d|=5717.2 sd=10294.7 IQR=1483.2 max|d|=29937.2
+  bearing_ball_2_waxed7_s2_auto_h8_close: n=7 mean|d|=6332.8 sd=12370.5 IQR=1199.4 max|d|=33343.3
+  bearing_ball_2_waxed7_s3_auto_h8_close: n=7 mean|d|=3921.8 sd=5059.6 IQR=6191.4 max|d|=13328.3
+  bearing_ball_2_waxed7_s4_auto_h8_close: n=7 mean|d|=822.7 sd=866.3 IQR=976.5 max|d|=2344.4

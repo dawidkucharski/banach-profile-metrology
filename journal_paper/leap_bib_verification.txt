@@ -1,0 +1,30 @@
+OK    10.1088/0957-0233/27/1/015005 | CR: Sphericity measurements by the radial method: I. Mathematical fundamen
+OK    10.1016/s0141-6359(97)00013-5 | CR: Estimation of sphericity by means of statistical processing for roundn
+OK    10.1111/cgf.15231 | CR: FSH3D: 3D Representation via Fibonacci Spherical Harmonics
+EXCLUDED (topic): Unstructured spherical harmonic transforms and application to sea leve | 10.6038/cjg2026T0634
+OK    10.1016/j.measurement.2020.107530 | CR: Modeling, quantification, and mitigation of uncertainty propagation in
+EXCLUDED (topic): Error analysis of laser interferometric system for measuring radius of | 10.1007/s12596-023-01269-9
+EXCLUDED (topic): Comparison of Dimensional Accuracy between a Laser Scanner and a Laser | 10.3390/metrology4020013
+OK    10.1016/j.cpc.2018.06.015 | CR: SHAVEL: A program for the spherical harmonic analysis of a horizontal 
+OK    10.1093/gji/ggv361 | CR: A method of spherical harmonic analysis in the geosciences via hierarc
+EXCLUDED (topic): An advanced Fourier-based separation method for spindle error motion i | 10.1016/j.precisioneng.2021.11.016
+OK    10.1088/0026-1394/53/1A/04004 | CR: Comparison of the measurement standards of the length unit in the fiel
+EXCLUDED (topic): New Radius and Roundness Measurement for Microspheres Using a High-Pre | 10.1109/TIM.2022.3179508
+OK    10.1007/s00190-024-01900-y | CR: Two methods for spherical harmonic analysis of area mean values over e
+OK    10.1088/1361-6501/aebef2 | CR: Interferometric diameter topography calibration of test spheres
+OK    10.1109/LSP.2025.3532394 | CR: Efficient Sampling and Accurate Reconstruction of Order-Limited Spheri
+OK    10.1016/0043-1648(79)90150-9 | CR: Evaluation of spherical surfaces
+OK    10.1016/j.precisioneng.2020.11.011 | CR: Uncertainty evaluation and reduction in three-probe roundness profile 
+OK    10.1016/j.asr.2025.10.089 | CR: The improved Taiwan Ionospheric Model (TWIM2) and its applications on 
+OK    10.1016/0141-6359(95)00017-8 | CR: Evaluation of spherical form errors—Computation of sphericity by means
+EXCLUDED (topic): Model reference adaptive control-based differential confocal global su | 10.1016/j.optlastec.2026.115949
+OK    10.1016/S0141-6359(98)00024-5 | CR: Analysis of minimum zone sphericity error using minimum potential ener
+OK    10.1016/j.precisioneng.2019.09.017 | CR: Measurement of form error of a probe tip ball for coordinate measuring
+OK    10.1016/j.optlaseng.2024.108646 | CR: Novel analysis of alignment error on spherical Fizeau interferometer a
+OK    10.1016/j.precisioneng.2017.10.001 | CR: Comparative study of roundness evaluation algorithms for coordinate me
+OK    10.1016/j.precisioneng.2026.09.008 | CR: A study of error separation in roundness measurement using cooperative
+EXCLUDED (topic): Automated thermal main spindle \& B-axis error compensation of 5-axis  | 10.1016/j.cirp.2016.04.018
+OK    10.21307/ijssis-2017-788 | CR: Method of Optimal Measurement Strategy for Ultra-High-Precision Machin
+OK    10.1007/s11018-022-02055-y | CR: Selection of Reference Circles in the Analysis of Roundness of Rolling
+OK    10.1088/1361-6501/aeaf72 | CR: First high-precision characterisation of the absolute diameter and com
+OK    10.1016/j.powtec.2026.122216 | CR: Partitioning populations of real and manufactured particles using sphe
