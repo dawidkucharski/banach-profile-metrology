@@ -24,8 +24,7 @@ import reconstruct_radial_profile_sequence as P  # noqa: E402
 import recompute_bearing_ball_subset as R  # noqa: E402
 
 RES = PROJECT / "results" / "bearing_ball_profile_analysis"
-OUT = PROJECT / "journal_paper"
-OUT.mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent
 
 A4_RAW = RES / "bearing_ball_1_waxed7_s4"
 A4_DROPS = {0, 5, 6}

@@ -1,0 +1,69 @@
+@article{togne2022,
+  author = {Toguem Tagne, S.-C. and Vissiere, A. and Damak, M. and Mehdi-Souzani, C. and Anwer, N. and Alzahrani, B.A.M. and Bouazizi, M.L. and Nouira, H.},
+  title = {An advanced Fourier-based separation method for spindle error motion identification},
+  journal = {Precision Engineering},
+  year = {2022},
+  volume = {74},
+  pages = {334-346},
+  doi = {10.1016/j.precisioneng.2021.11.016},
+}
+
+@article{zhao2022,
+  author = {Zhao, Wenkai and Li, Ruijun and Duan, Liuhui and Cheng, Zhenying and Cheng, Rongjun and Huang, Qiangxian and Fan, Kuang-Chao},
+  title = {New Radius and Roundness Measurement for Microspheres Using a High-Precision Run-Out Error Separation Method},
+  journal = {IEEE Transactions on Instrumentation and Measurement},
+  year = {2022},
+  volume = {71},
+  pages = {1-10},
+  doi = {10.1109/tim.2022.3179508},
+}
+
+@article{ito2020,
+  author = {Ito, So and Tsutsumi, Daisuke and Kamiya, Kazuhide and Matsumoto, Kimihisa and Kawasegi, Noritaka},
+  title = {Measurement of form error of a probe tip ball for coordinate measuring machine (CMM) using a rotating reference sphere},
+  journal = {Precision Engineering},
+  year = {2020},
+  volume = {61},
+  pages = {41-47},
+  doi = {10.1016/j.precisioneng.2019.09.017},
+}
+
+@article{pt2018,
+  author = {PT, Rhinithaa and P, Selvakumar and Sudhakaran, Nikhil and Anirudh, Vysyaraju and Lawrence K, Deepak and Mathew, Jose},
+  title = {Comparative study of roundness evaluation algorithms for coordinate measurement and form data},
+  journal = {Precision Engineering},
+  year = {2018},
+  volume = {51},
+  pages = {458-467},
+  doi = {10.1016/j.precisioneng.2017.10.001},
+}
+
+@article{huang2027,
+  author = {Huang, Lei and Wang, Liping and Li, Weitao and Yu, Guang},
+  title = {A study of error separation in roundness measurement using cooperative multi-particle swarm optimization approach},
+  journal = {Precision Engineering},
+  year = {2027},
+  volume = {103},
+  pages = {468-484},
+  doi = {10.1016/j.precisioneng.2026.09.008},
+}
+
+@article{ali2015,
+  author = {Ali, Salah H. R.},
+  title = {Method of Optimal Measurement Strategy for Ultra-High-Precision Machine in Roundness Nanometrology},
+  journal = {International Journal on Smart Sensing and Intelligent Systems},
+  year = {2015},
+  volume = {8},
+  pages = {896-920},
+  doi = {10.21307/ijssis-2017-788},
+}
+
+@article{laberge2026,
+  author = {Laberge, Gabriel and Laforest, Marc and Prudhomme, Serge},
+  title = {Partitioning populations of real and manufactured particles using spherical harmonics representations},
+  journal = {Powder Technology},
+  year = {2026},
+  volume = {473},
+  pages = {122216},
+  doi = {10.1016/j.powtec.2026.122216},
+}

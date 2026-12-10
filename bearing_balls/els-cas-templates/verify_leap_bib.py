@@ -13,8 +13,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 LEAP = PROJECT / "bearing_balls" / "elsarticle" / "References_LeapSpace.bib"
-OUT = PROJECT / "journal_paper"
-OUT.mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent
 
 EXCLUDE = re.compile(
     r"graphics|sea level|geophys|ionosphere|laser scanner|laser tracker|"

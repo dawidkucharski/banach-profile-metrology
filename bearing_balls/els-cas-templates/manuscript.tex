@@ -1,5 +1,5 @@
-%% Double-blind anonymised draft for Measurement (Elsevier)
-\documentclass[preprint,12pt]{elsarticle}
+%% Double-blind anonymised draft for Measurement (Elsevier), cas-sc template
+\documentclass[a4paper,fleqn]{cas-sc}
 
 \usepackage[british]{babel}
 \usepackage{amsmath}
@@ -8,53 +8,48 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{microtype}
-
-\journal{Measurement}
+\usepackage[numbers]{natbib}
 
 \begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
 
-\begin{frontmatter}
+\shorttitle{Spherical form from equatorial profiles}
+\shortauthors{Anonymous}
 
-\title{Equatorial interferometry of ceramic bearing balls: experimental
-uncertainty, processing-induced observability limits, and a framework for
-spherical-form inference at unknown orientations}
+\title[mode=title]{Spherical form from equatorial profiles: uncertainty,
+observability limits and an experimental transfer operator}
 
 % Author block withheld for double-blind review.
-% \author[put]{...}
+% \author[1]{...}
+% \affiliation[1]{organization={...}, city={...}, country={...}}
 
 \begin{abstract}
-Statistical inference of three-dimensional spherical form from
-equatorial profiles measured at unknown specimen orientations is studied
-using an existing white-light Twyman--Green interferometric campaign on two
-\qty{30}{mm} alumina bearing balls (eight sessions, four per ball, about
-1.12~million decoded frames). The processing chain --- radial excess-fraction
-fringe decoding, overlap-based closure correction, removal of circular
-orders 1--8, data-driven spline smoothing and revolution averaging --- is
-characterised as a measurement operator by injecting synthetic circular
-harmonics of orders 2--40 through the complete pipeline: the chain acts as a
-high-pass filter with an empirically verified null space at orders 1--8 and a
-pass band of near-unit gain (0.80--1.12) at orders 9--40. The analytical
-relationship between the expected squared roundness of a great circle and the
-spherical-harmonic spectrum is re-derived for orthonormal harmonics and
-verified against independent reference values; under ideal great-circle
-sampling with uniformly distributed orientations, degrees 2--8 are
-unobservable and no finite upper bound on the total RMS spherical-form
-deviation follows from ideally filtered equatorial observations alone.
-Between-session variability of the residual-profile descriptors
-($\sigma_\mathrm{sess}(\mathrm{Ra})=\SI{5.5}{nm}$) and revolution-level
-coherence diagnostics indicate that registration and re-mounting effects,
-rather than frame processing, currently limit the information content of the
-equatorial ensemble. The results establish an experimental and theoretical
-basis for the inversion and identifiability analysis required to infer
-three-dimensional form from finite equatorial ensembles.
+Spherical-form inference from equatorial profiles measured at unknown
+specimen orientations is studied with an interferometric campaign on two
+\qty{30}{mm} alumina bearing balls (eight sessions, four per ball). The
+complete processing chain --- radial excess-fraction decoding, closure
+correction, removal of circular orders 1--8, spline smoothing and
+revolution averaging --- is characterised as a measurement operator by
+injecting synthetic harmonics of orders 2--40: the chain suppresses orders
+1--8 and passes orders 9--40 with near-unit gain. The ideal great-circle
+observability relation is re-derived and verified for orthonormal
+spherical harmonics: degrees 2--8 form a fundamental null space, and
+ideally filtered equators alone cannot bound the total RMS spherical-form
+deviation. Session-level uncertainty, revolution coherence and
+closure-drift diagnostics identify registration and re-mounting effects
+as the limiting factors. The results provide the experimental and
+theoretical foundation for spherical-form inversion at unknown
+orientations.
 \end{abstract}
 
-\begin{keyword}
+\begin{keywords}
 spherical form \sep interferometry \sep roundness \sep spherical harmonics
 \sep uncertainty \sep observability
-\end{keyword}
+\end{keywords}
 
-\end{frontmatter}
+\maketitle
 
 \section{Introduction}
 \label{sec:intro}
@@ -63,29 +58,52 @@ Bearing balls are graded by deviation-from-spherical-form bounds, yet
 industrial roundness instruments sample one or a few equatorial profiles,
 so the relation between measured equatorial deviations and the
 three-dimensional form of the specimen must be established before form
-conclusions are drawn. Radial-method sphericity measurement, in which a set
-of great circles is measured and combined statistically, has a long
-tradition~\cite{janecki2015,kanada1997,murthy1979,kanada1995,fan1999};
-quasi-spherical density standards connect spherical harmonics and
-angular-momentum theory to form metrology~\cite{mana1994,giardini1998,giardini1994};
-recent interferometric work reports absolute diameter and complete
-topography of spheres~\cite{kuhn2026,neupert2026} and alignment-error
-analyses of spherical Fizeau interferometers~\cite{kawashima2025}. In
-roundness metrology, uncertainty propagation through multi-step and
-multi-probe systems has been treated with transfer-function
-formalisms~\cite{shi2020,shi2021}, and sampling theory for band-limited
-spherical signals is available~\cite{khan2025}.
+conclusions are drawn. Janecki, St{\k e}pie{\'n} and
+Adamczak~\cite{janecki2015} developed the mathematical fundamentals of
+radial-method sphericity measurement, in which a set of great circles is
+combined into a three-dimensional form estimate. Kanada~\cite{kanada1997}
+estimated sphericity by statistical processing of roundness profiles of
+spherical parts, and earlier Kanada~\cite{kanada1995} computed spherical
+form error with the minimum-zone criterion and examined the method on
+simulated data. The minimum-zone evaluation of spherical surfaces has a
+longer classical tradition~\cite{murthy1979}, and Fan and
+Lee~\cite{fan1999} recast minimum-zone sphericity analysis in terms of
+minimum-potential-energy theory.
 
-The present programme is built on a radial excess-fraction (EFM)
-interferometric pipeline for sub-micrometre displacement profiles
-\cite{kucharski2025radial} and on Banach-space descriptors complementing
-amplitude-averaging parameters~\cite{kucharski2026gradient}. An extended
-conference abstract reported the measurement campaign, its uncertainty
-budget and the discrimination capability between the two balls
-(supplementary material, release imeko2027-v1.5). This article extends that
-study in three directions. First, the complete processing chain is
-characterised experimentally as a linear-ish operator by synthetic
-harmonic injection, quantifying its actual pass band and null space.
+Quasi-spherical solid density standards connect spherical-harmonic and
+angular-momentum theory to form metrology. Mana~\cite{mana1994} determined
+volumes of such standards from interferometric measurements, Giardini and
+Mana~\cite{giardini1998} analysed their sphericity with rotationally
+invariant spectral quantities, and Giardini and Ha~\cite{giardini1994}
+characterised approximately spherical objects for volume determination.
+Recent interferometric work extends this line: Kuhn and
+Peter~\cite{kuhn2026} reported the first high-precision absolute diameter
+and complete topography of a \qty{30}{mm} silicon sphere,
+Neupert-Wentz, Bartl and Sch{\"o}del~\cite{neupert2026} calibrated test
+spheres by interferometric diameter topography, and Kawashima et
+al.~\cite{kawashima2025} analysed alignment errors of a spherical Fizeau
+interferometer within a random-ball-test sphericity calibration.
+
+In roundness metrology, Shi et al.~\cite{shi2020} modelled, quantified and
+mitigated uncertainty propagation in two-step roundness measurements, and
+the same group~\cite{shi2021} evaluated and reduced the uncertainty of
+three-probe roundness profiling through the system transfer function.
+Sampling and reconstruction guarantees for order-limited signals on the
+sphere were established by Khan, Nadeem and Khalid~\cite{khan2025}.
+
+The present programme rests on a radial excess-fraction (EFM)
+interferometric pipeline for sub-micrometre displacement
+profiles~\cite{kucharski2025radial}. Banach-space descriptors
+complementing amplitude-averaging parameters were introduced in recent
+work~\cite{kucharski2026gradient}. A conference companion~\cite{anon2027}
+reports the metrological characterisation of the campaign (uncertainty,
+discrimination capability, sensitivity); the present article reports its
+information-theoretic analysis and the operational basis for inversion,
+and the two publications present intentionally disjoint primary results.
+This article extends that study in three directions. First, the complete
+processing chain is characterised experimentally as a linear-ish operator
+by synthetic harmonic injection, quantifying its actual pass band and null
+space.
 Second, revolution-level coherence and registration diagnostics are
 computed for all retained revolutions, identifying where the equatorial
 ensemble loses information. Third, the ideal great-circle observability
@@ -102,7 +120,8 @@ orientations, including its fundamental limitations.
 \label{sec:data}
 
 Two \qty{30}{mm} aluminium-oxide (Al$_2$O$_3$) bearing balls of
-manufacturer-declared grade G16 (lot AO2601021) were measured on a
+manufacturer-declared grade G16, lot AO2601021, certified to
+ISO~3290-2 and DIN~5401~\cite{iso3290,din5401}, were measured on a
 stabilised \qty{532}{nm} Twyman--Green interferometer with a horizontal
 measurement axis at the equatorial plane. Each session comprises seven
 \qty{400}{\degree} sweeps (about \num{140000} frames, \SI{9.7}{h}); the
@@ -130,7 +149,11 @@ $2\dots8$ are removed, a cubic smoothing spline with data-driven smoothing
 samples) provides the low-pass stage, and kept revolutions are binned on
 \qty{0.5}{\degree} and averaged. Descriptors (RONt, RONq, Ra and the Banach
 $L_1$, $L_2$, $L_\infty$, BV and $W^{1,2}$ functionals) are computed on the
-pooled sample sequence and on the revolution-averaged profile.
+pooled sample sequence and on the revolution-averaged profile. The
+roundness descriptors follow ISO~12181~\cite{iso12181}; the measurand is
+the descriptor set of the processed residual equatorial profile in the
+sense of the VIM~\cite{vim}, not unrestricted roundness or spherical-form
+assessments.
 
 \subsection{Experimental transfer operator}
 \label{sec:operator}
@@ -144,6 +167,40 @@ revolution-averaged descriptors:
 \label{eq:gain}
 \end{equation}
 which equals unity for an ideal all-pass filter at a single order.
+
+\subsection{Uncertainty model}
+\label{sec:unc}
+
+Uncertainties follow the GUM~\cite{jcgm100} with Monte Carlo propagation
+per its Supplement~1~\cite{jcgm101}. The Type A contribution is the
+standard uncertainty of the session descriptor from
+revolution-to-revolution scatter (leave-one-out jackknife; half-range
+heuristic for the two-revolution session). Type B inputs, propagated with
+$M=10\,000$ trials, are Gaussian: height scale \SI{5}{\percent} (assumed
+relative standard uncertainty), wavelength \SI{1}{nm} at \SI{532}{nm},
+stage-angle offset \SI{0.0003}{\degree}, per-frame jitter
+\SI{3e-4}{\degree} and residual closure drift \SI{100}{nm} per revolution;
+quadratic combination assumes independence. Table~\ref{tab:typeb} gives
+the per-input decomposition for session A4: the residual closure drift,
+not the height scale, dominates the Type B contribution. The
+between-session component is treated as intermediate
+precision~\cite{iso5725}.
+
+\begin{table}[!t]
+\caption{Per-input Type B contributions, session A4 (nm).}
+\label{tab:typeb}
+\begin{tabular}{lccc}
+\toprule
+Input alone & RONt & RONq & Ra \\
+\midrule
+height scale \SI{5}{\percent} & 7.9 & 1.4 & 1.2 \\
+wavelength \SI{1}{nm} & 0.3 & 0.05 & 0.04 \\
+angle offset / jitter & $<0.01$ & $<0.01$ & $<0.01$ \\
+closure drift \SI{100}{nm}/rev & 16.7 & 4.0 & 3.4 \\
+all combined & 17.6 & 4.0 & 3.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Ideal great-circle observability}
 \label{sec:ideal}
@@ -283,7 +340,81 @@ the total RMS spherical-form deviation without constraints on the
 unobservable low-order components: degrees 2--8 form a fundamental null
 space of the measurement operator, and only a weighted aggregate of
 spherical spectral energies is observable, not the individual degree
-energies.
+energies. Table~\ref{tab:weights} lists the observable weights with and
+without the circular-order filter.
+
+\begin{table}[!t]
+\caption{Ideal observability weights $w_\ell^{(K)}$ (Eq.~\eqref{eq:spectral}).}
+\label{tab:weights}
+\begin{tabular}{lcccc}
+\toprule
+$\ell$ & 2 & 3 & 4 & 5 \\
+\midrule
+$w_\ell^{(1)}$ & 0.750 & 0.625 & 0.859 & 0.766 \\
+$w_\ell^{(8)}$ & 0 & 0 & 0 & 0 \\
+\midrule
+$\ell$ & 6 & 7 & 8 & 9 \\
+\midrule
+$w_\ell^{(1)}$ & 0.902 & 0.829 & 0.925 & 0.865 \\
+$w_\ell^{(8)}$ & 0 & 0 & 0 & 0.371 \\
+\midrule
+$\ell$ & 10 & 11 & 12 & 13 \\
+\midrule
+$w_\ell^{(1)}$ & 0.939 & 0.889 & 0.949 & 0.905 \\
+$w_\ell^{(8)}$ & 0.352 & 0.513 & 0.490 & 0.597 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Session-level uncertainty and processing sensitivity}
+\label{sec:sensitivity}
+
+Table~\ref{tab:budgets} gives the within-session uncertainty budgets of
+the eight sessions; Table~\ref{tab:sensitivity} repeats the between-ball
+discrimination analysis under alternative processing configurations. The
+minimum detectable difference varies from \SIrange{7}{17}{nm} and the
+power calculation from \SIrange{8}{18}{nm} across configurations: the
+projected \SI{11}{nm} capability is conditional on the protocol, and
+processing-sensitivity ranges and variance-derived limits describe
+distinct effects.
+
+\begin{table}[!t]
+\caption{Within-session uncertainty budget of mean Ra (nm).}
+\label{tab:budgets}
+\begin{tabular}{lcccc}
+\toprule
+Session & $u_A$ & $u_B$ & $u_c$ & $U_{k=2}$ \\
+\midrule
+A2 & 11.1 & 6.5 & 12.9 & 25.7 \\
+A3 & 9.1 & 3.4 & 9.7 & 19.5 \\
+A4 & 3.9 & 3.6 & 5.3 & 10.5 \\
+A5 & 9.5 & 3.7 & 10.2 & 20.3 \\
+B1 & 26.1 & 3.8 & 26.4 & 52.8 \\
+B2 & 8.4 & 5.4 & 10.0 & 20.0 \\
+B3 & 52.8 & 3.2 & 52.9 & 105.8 \\
+B4 & 4.4 & 3.3 & 5.5 & 10.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Between-ball discrimination under processing variants (mean Ra,
+nm; $p$ from the two-sample $t$-test, $\nu=6$).}
+\label{tab:sensitivity}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & $\Delta$Ra & $p$ & $D_{80}$ (n=4) & $D_{80}$ (n=5) \\
+\midrule
+baseline (h8, closure, s) & 8.8 & 0.062 & 13.0 & 11.0 \\
+fringe threshold 30 & 17.4 & 0.034 & 21.5 & 18.3 \\
+fringe threshold 90 & 6.8 & 0.163 & 14.4 & 12.3 \\
+harmonics 1--4 & 12.2 & 0.090 & 20.4 & 17.3 \\
+harmonics 1--10 & 9.4 & 0.046 & 12.6 & 10.7 \\
+closure off & 7.0 & 0.275 & 19.7 & 16.8 \\
+smoothing $\times10$ & 7.8 & 0.032 & 9.4 & 8.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Discussion}
 \label{sec:disc}
@@ -301,6 +432,23 @@ identifiability analysis --- how many equators, at which orientations and
 with which prior constraints, are required to recover the observable
 spectrum --- and with independent white-light interferometric validation
 of equatorial descriptors.
+
+Related work supports this interpretation. Comparative studies of
+roundness evaluation algorithms show that descriptor conventions and
+association filters materially affect reported values~\cite{pt2018}, and
+reference-circle selection for bearing parts has been examined in
+the metrological literature~\cite{zakharov2022,lysenko2016}. Error
+separation by Fourier methods~\cite{togne2022} and by optimisation-based
+multi-probe approaches~\cite{huang2027} addresses spindle contributions
+that our per-sweep harmonic removal absorbs instead; microsphere
+measurements with run-out separation~\cite{zhao2022} and probe-tip-ball
+form measurement against a rotating reference sphere~\cite{ito2020}
+illustrate the same separation problem at smaller scales. Optimal
+measurement strategies for roundness nanometrology~\cite{ali2015} and
+spherical-harmonic representations of manufactured particle
+populations~\cite{laberge2026} motivate, respectively, the design of
+future equatorial sampling plans and the descriptor set for the
+three-dimensional analysis.
 
 \section{Conclusions}
 \label{sec:concl}
@@ -329,7 +477,7 @@ Eq.~\eqref{eq:spectral} are provided as supplementary material (release
 imeko2027-v1.5 of the associated reproducibility package, link withheld
 for double-blind review).
 
-\bibliographystyle{elsarticle-num}
+\bibliographystyle{cas-model2-names}
 \bibliography{journal}
 
 \end{document}
