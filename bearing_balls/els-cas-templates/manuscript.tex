@@ -119,18 +119,61 @@ orientations, including its fundamental limitations.
 \section{Measurement system and data}
 \label{sec:data}
 
+\subsection{Specimens}
+\label{sec:specimens}
+
 Two \qty{30}{mm} aluminium-oxide (Al$_2$O$_3$) bearing balls of
-manufacturer-declared grade G16, lot AO2601021, certified to
-ISO~3290-2 and DIN~5401~\cite{iso3290,din5401}, were measured on a
-stabilised \qty{532}{nm} Twyman--Green interferometer with a horizontal
-measurement axis at the equatorial plane. Each session comprises seven
-\qty{400}{\degree} sweeps (about \num{140000} frames, \SI{9.7}{h}); the
-final \qty{40}{\degree} re-measures the initial sector for closure control.
-Stage positions are logged per frame and interpolated to camera hardware
-timestamps. Eight sessions are retained (four per ball; one commissioning
-session excluded), with independent remounting selecting a different
-material equator in every session. Uniform specimen orientation across
-remounts is not verified and is treated as a modelling assumption.
+manufacturer-declared grade G16 (lot AO2601021), supplied by RGPBALLS
+S.r.l.~\cite{rgpballs} and certified to ISO~3290-2 and
+DIN~5401~\cite{iso3290,din5401}, were measured; conformity assessment of
+the declared grade is outside the scope of this study.
+
+\subsection{Measurement setup}
+\label{sec:setup}
+
+The ball is wax-mounted on a rotary stage so that it rotates with the
+stage about its own vertical axis, and is illuminated at the equatorial
+plane by a stabilised \qty{532}{nm} Twyman--Green interferometer with a
+horizontal measurement axis (Fig.~\ref{fig:setup}). The optical layout
+follows the radial excess-fraction (EFM) instrument of Kucharski and
+Wieczorowski~\cite{kucharski2025radial}, in which circular-interferogram
+phase is decoded into sub-micrometre displacement profiles, and the
+descriptor pipeline of Kucharski~\cite{kucharski2026gradient}; only the
+ball-bearing rotary stage is new in this campaign. A camera records
+\num{640}$\times$\num{480} \num{8}-bit interferograms at \qty{4}{fps}
+while the stage rotates at \qty{0.08}{\degree\per\second}. Each session
+comprises seven \qty{400}{\degree} sweeps (about \num{140000} frames,
+\SI{9.7}{h}); the final \qty{40}{\degree} re-measures the initial sector
+for closure control. Stage positions are logged per frame and interpolated
+to camera hardware timestamps, so every image carries a continuous
+rotation angle and no frame is assumed to be acquired at a uniform step
+(increment scatter \SI{4.4e-4}{\degree}; instantaneous deviation up to
+\SI{0.07}{\degree}).
+
+All measurements were performed at the same equatorial height and optical
+alignment. Within a session, revolutions nominally sample the same
+equatorial profile, whereas each independent re-mounting selects a
+different material equator; between-session variability therefore mixes
+procedure variability with genuine profile-to-profile differences. Eight
+sessions are retained (four per ball; one commissioning session
+excluded). Uniform specimen orientation across remounts is not verified
+and is treated as a modelling assumption.
+
+\begin{figure}[pos=!t]
+\centering
+\begin{minipage}{0.46\linewidth}\centering
+\includegraphics[height=3.1cm]{figs/setup_overview.jpeg}\\
+{\footnotesize (a)}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\includegraphics[height=3.1cm]{figs/setup_ball_closeup.jpeg}\\
+{\footnotesize (b)}
+\end{minipage}
+\caption{Measurement setup: (a)~Twyman--Green interferometer and camera on
+the optical table; (b)~wax-mounted \qty{30}{mm} ceramic ball on the rotary
+stage.}
+\label{fig:setup}
+\end{figure}
 
 \section{Methods}
 \label{sec:methods}
@@ -138,22 +181,49 @@ remounts is not verified and is treated as a modelling assumption.
 \subsection{Processing chain}
 \label{sec:chain}
 
-Each frame is decoded by radial EFM fringe analysis --- a ring-diameter fit
-initialises the phase period and a full-profile sinusoidal radial fit
-refines the wrapped excess fraction --- and converted to displacement
-$h=\varphi\lambda/4\pi$. Drift accumulated during one revolution is
-estimated in the \qtyrange{360}{400}{\degree} overlap and subtracted as a
-linear ramp. The least-squares circle and per-sweep harmonics of orders
-$2\dots8$ are removed, a cubic smoothing spline with data-driven smoothing
-($s=0.01N\sigma^2$, $\sigma$ the standard deviation of the $N$ residual
-samples) provides the low-pass stage, and kept revolutions are binned on
-\qty{0.5}{\degree} and averaged. Descriptors (RONt, RONq, Ra and the Banach
-$L_1$, $L_2$, $L_\infty$, BV and $W^{1,2}$ functionals) are computed on the
-pooled sample sequence and on the revolution-averaged profile. The
-roundness descriptors follow ISO~12181~\cite{iso12181}; the measurand is
-the descriptor set of the processed residual equatorial profile in the
-sense of the VIM~\cite{vim}, not unrestricted roundness or spherical-form
-assessments.
+The complete processing chain has six stages.
+
+\begin{enumerate}
+\item \emph{Per-frame phase decoding.} The wrapped excess fraction of the
+fringe order is decoded from each interferogram by radial EFM fringe
+analysis: a ring-diameter fit initialises the phase period and a
+full-profile sinusoidal radial fit refines the wrapped excess
+fraction~\cite{kucharski2025radial}. Displacement follows from
+$h=\varphi\lambda/4\pi$ (double pass). A continuity gate re-checks every
+suspicious phase jump against the raw images: one of 1.12 million frames
+failed, and every remaining jump was image-confirmed as a
+fringe-displacement event (physical slip was not independently
+established).
+\item \emph{Geometry.} Sweep and angle assignment uses the logged stage
+positions; correspondence with specimen rotation is conditional on
+mounting stability.
+\item \emph{Form removal.} The first harmonic (least-squares circle) and
+per-sweep harmonics of orders $2\dots8$ are removed, defining a residual
+equatorial-profile measurand with reduced sensitivity to low-order
+circumferential components, which may mix mounting-induced and genuine
+specimen deviations.
+\item \emph{Closure correction.} The drift accumulated during one
+revolution is measured in the \qtyrange{360}{400}{\degree} overlap and
+subtracted as a linear ramp; measured drifts range
+\SIrange{0.04}{40}{\micro\metre}.
+\item \emph{Sweep selection.} The settling revolution and any revolution
+with more than 60 image-confirmed fringe-displacement events are excluded
+by an objective rule.
+\item \emph{Revolution averaging.} Kept revolutions are binned on surface
+angle (\qty{0.5}{\degree}) and averaged.
+\end{enumerate}
+
+Descriptors are computed on the pooled samples (``pooled'') and on the
+revolution-averaged profile (``mean''), after a cubic smoothing spline
+with data-driven smoothing ($s=0.01N\sigma^2$, $\sigma$ the standard
+deviation of the $N$ residual samples)~\cite{kucharski2026gradient}.
+Roundness descriptors follow ISO~12181~\cite{iso12181} with the stated
+filtering; the Banach descriptors ($L_1$, $L_2$, $L_\infty$, the total
+variation BV and the $W^{1,2}$ seminorm) are computed on the
+\qty{0.5}{\degree}-binned revolution-averaged
+profile~\cite{kucharski2026gradient}. The measurand is the descriptor set
+of the processed residual equatorial profile in the sense of the
+VIM~\cite{vim}, not unrestricted roundness or spherical-form assessments.
 
 \subsection{Experimental transfer operator}
 \label{sec:operator}
@@ -186,7 +256,7 @@ not the height scale, dominates the Type B contribution. The
 between-session component is treated as intermediate
 precision~\cite{iso5725}.
 
-\begin{table}[!t]
+\begin{table}[pos=!t]
 \caption{Per-input Type B contributions, session A4 (nm).}
 \label{tab:typeb}
 \begin{tabular}{lccc}
@@ -238,7 +308,7 @@ harmonic with the per-sweep closure ramp and the LSC fit. The chain is
 therefore an approximately transparent high-pass operator with a sharp
 null space at orders 1--8 and no measurable attenuation up to order 40.
 
-\begin{figure}[!t]
+\begin{figure}[pos=!t]
 \centering
 \includegraphics[width=0.9\linewidth]{fig_transfer_function.pdf}
 \caption{Experimental transfer function of the complete processing chain
@@ -261,7 +331,7 @@ The minimum detectable between-ball Ra difference is \SI{13}{nm}
 (four sessions per ball) or \SI{11}{nm} (five sessions per ball) at
 80\,\% power.
 
-\begin{table}[!t]
+\begin{table}[pos=!t]
 \caption{Descriptors per session (mean-profile values).}
 \label{tab:sessions}
 \begin{tabular}{llccccc}
@@ -295,7 +365,7 @@ a uniquely established physical origin. Coherence diagnostics of this kind
 are direct probes of how much of the nominal ``same equatorial profile''
 is actually reproduced across revolutions.
 
-\begin{table}[!t]
+\begin{table}[pos=!t]
 \caption{Revolution-level coherence per session (smoothed profiles,
 \qty{0.5}{\degree} bins).}
 \label{tab:coherence}
@@ -343,7 +413,7 @@ spherical spectral energies is observable, not the individual degree
 energies. Table~\ref{tab:weights} lists the observable weights with and
 without the circular-order filter.
 
-\begin{table}[!t]
+\begin{table}[pos=!t]
 \caption{Ideal observability weights $w_\ell^{(K)}$ (Eq.~\eqref{eq:spectral}).}
 \label{tab:weights}
 \begin{tabular}{lcccc}
@@ -378,7 +448,7 @@ projected \SI{11}{nm} capability is conditional on the protocol, and
 processing-sensitivity ranges and variance-derived limits describe
 distinct effects.
 
-\begin{table}[!t]
+\begin{table}[pos=!t]
 \caption{Within-session uncertainty budget of mean Ra (nm).}
 \label{tab:budgets}
 \begin{tabular}{lcccc}
@@ -397,7 +467,7 @@ B4 & 4.4 & 3.3 & 5.5 & 10.9 \\
 \end{tabular}
 \end{table}
 
-\begin{table}[!t]
+\begin{table}[pos=!t]
 \caption{Between-ball discrimination under processing variants (mean Ra,
 nm; $p$ from the two-sample $t$-test, $\nu=6$).}
 \label{tab:sensitivity}
