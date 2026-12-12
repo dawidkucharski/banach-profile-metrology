@@ -1,7 +1,9 @@
 == SESSION-LEVEL REVOLUTION COHERENCE (0.5 deg bins, smoothed) ==
-  ball 1 session s4 (4 revs): mean r=+0.008 min r=-0.306 max|r|=0.537 | median best shift =-22.8 deg
-  ball 1 session s5 (4 revs): mean r=-0.163 min r=-0.422 max|r|=0.422 | median best shift =+16.5 deg
-  ball 1 session s3 (4 revs): mean r=+0.014 min r=-0.387 max|r|=0.583 | median best shift =-107.5 deg
-  ball 2 session s2 (3 revs): mean r=-0.241 min r=-0.754 max|r|=0.754 | median best shift =-16.5 deg
-  ball 2 session s3 (5 revs): mean r=-0.004 min r=-0.948 max|r|=0.948 | median best shift =-42.5 deg
-  ball 2 session s4 (5 revs): mean r=-0.110 min r=-0.802 max|r|=0.802 | median best shift =+35.0 deg
+  A2 (ball 1, 2 revs): mean r=-0.882 min r=-0.882 max|r|=0.882 | median best shift =+175.0 deg
+  A3 (ball 1, 4 revs): mean r=+0.014 min r=-0.387 max|r|=0.583 | median best shift =-107.5 deg
+  A4 (ball 1, 4 revs): mean r=+0.008 min r=-0.306 max|r|=0.537 | median best shift =-22.8 deg
+  A5 (ball 1, 4 revs): mean r=-0.163 min r=-0.422 max|r|=0.422 | median best shift =+16.5 deg
+  B1 (ball 2, 4 revs): mean r=-0.131 min r=-0.721 max|r|=0.721 | median best shift =-72.8 deg
+  B2 (ball 2, 3 revs): mean r=-0.241 min r=-0.754 max|r|=0.754 | median best shift =-16.5 deg
+  B3 (ball 2, 5 revs): mean r=-0.004 min r=-0.948 max|r|=0.948 | median best shift =-42.5 deg
+  B4 (ball 2, 5 revs): mean r=-0.110 min r=-0.802 max|r|=0.802 | median best shift =+35.0 deg

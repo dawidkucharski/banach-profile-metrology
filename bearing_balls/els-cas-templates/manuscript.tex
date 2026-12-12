@@ -37,10 +37,12 @@ injecting synthetic harmonics of orders 2--40: the chain suppresses orders
 observability relation is re-derived and verified for orthonormal
 spherical harmonics: degrees 2--8 form a fundamental null space, and
 ideally filtered equators alone cannot bound the total RMS spherical-form
-deviation. Session-level uncertainty, revolution coherence and
-closure-drift diagnostics identify registration and re-mounting effects
-as the limiting factors. The results provide the experimental and
-theoretical foundation for spherical-form inversion at unknown
+deviation. Session-level uncertainty, per-order spectral reproducibility,
+revolution coherence and closure-drift diagnostics identify registration
+and re-mounting effects as the limiting factors and calibrate the sample
+sizes required for rotation-averaged estimation. The results provide the
+experimental and theoretical foundation for estimating three-dimensional
+spherical form from two-dimensional equatorial profiles at unknown
 orientations.
 \end{abstract}
 
@@ -95,7 +97,11 @@ The present programme rests on a radial excess-fraction (EFM)
 interferometric pipeline for sub-micrometre displacement
 profiles~\cite{kucharski2025radial}. Banach-space descriptors
 complementing amplitude-averaging parameters were introduced in recent
-work~\cite{kucharski2026gradient}. A conference companion~\cite{anon2027}
+work~\cite{kucharski2026gradient}. Both studies were demonstrated on
+reference artefacts; to the authors' knowledge, the present campaign is
+the first application of the instrument to real machined components ---
+graded ceramic bearing balls --- rather than the reference objects of its
+previous demonstrations. A conference companion~\cite{anon2027}
 reports the metrological characterisation of the campaign (uncertainty,
 discrimination capability, sensitivity); the present article reports its
 information-theoretic analysis and the operational basis for inversion,
@@ -110,11 +116,14 @@ ensemble loses information. Third, the ideal great-circle observability
 relation is stated in a verified form and connected to the measured chain,
 framing the subsequent inversion and identifiability problem.
 
-The contribution is: (i) an empirically characterised measurement operator
-for equatorial interferometry; (ii) session-level uncertainty and
-revolution-coherence diagnostics for ceramic bearing balls; and (iii) a
-verified analytical basis for spherical-form inference at unknown
-orientations, including its fundamental limitations.
+The contribution is fourfold: (i) an empirically characterised measurement
+operator for equatorial interferometry; (ii) session-level uncertainty,
+revolution-coherence and per-order spectral reproducibility diagnostics
+for ceramic bearing balls; (iii) a verified analytical basis for
+spherical-form inference at unknown orientations, including its
+fundamental limitations; and (iv) the first evaluation of ISO and Banach
+descriptors on randomly oriented equators of real machined components
+with this instrument.
 
 \section{Measurement system and data}
 \label{sec:data}
@@ -317,6 +326,38 @@ removed by the harmonic filter.}
 \label{fig:transfer}
 \end{figure}
 
+\subsection{Per-order spectral content and revolution reproducibility}
+\label{sec:spectral}
+
+Fig.~\ref{fig:spectral} decomposes the revolution-averaged residual profile
+of every session into circular orders $2\dots160$; the order-summed RMS
+reproduces the mean-profile RONq of Table~\ref{tab:sessions} to within
+rounding, so the decomposition is consistent with the published
+descriptors. The harmonic filter's null space is confirmed empirically:
+orders $2\dots8$ contribute at most \SI{0.2}{nm} RMS in every session.
+Orders $9\dots40$ carry \SIrange{13}{53}{nm} RMS, but the profiles also
+contain substantial content beyond the characterised transfer range:
+orders $41\dots160$ contribute \SIrange{7}{22}{nm} RMS across sessions,
+motivating extension of the transfer-operator measurement beyond
+order 40. Per-order reproducibility
+$\rho_k=|\bar c_k|/\langle|c_k|\rangle$ separates phase-random revolution
+content from coherent content: medians over orders $9\dots40$ range
+\numrange{0.63}{0.94} across sessions, while individual orders fall as
+low as \num{0.02}, so phase registration, not amplitude repeatability, is
+the dominant per-order loss mechanism. This decomposition supplies the
+per-order noise model required by any rotation-averaged spherical-form
+estimator.
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_spectral_orders.pdf}
+\caption{Per-order spectral content of the revolution-averaged residual
+profiles. Top: coherent harmonic amplitude $2|\bar c_k|$; bottom:
+per-order reproducibility $\rho_k$ (coherent to per-revolution amplitude
+ratio). Shaded band: circular orders removed by the harmonic filter.}
+\label{fig:spectral}
+\end{figure}
+
 \subsection{Session-level descriptors and uncertainty}
 \label{sec:sessions}
 
@@ -356,14 +397,16 @@ Ball & Session & kept & RONt & RONq & Ra & pooled RONt \\
 
 Pairwise correlations of the revolution-averaged residual profiles within
 each session are generally weak and occasionally strongly negative
-(Table~\ref{tab:coherence}). The most striking case is session B3, where
-one revolution correlates at $r\approx-0.95$ with another and becomes
-positively correlated after a \SI{180}{\degree} shift; per-order complex
-phase differences do not follow a single angular-shift law, so the
-anomaly is attributed to angular misregistration or specimen slip without
-a uniquely established physical origin. Coherence diagnostics of this kind
-are direct probes of how much of the nominal ``same equatorial profile''
-is actually reproduced across revolutions.
+(Table~\ref{tab:coherence}). The most striking cases are sessions B3 and
+A2: in B3 one revolution correlates at $r\approx-0.95$ with another and
+becomes positively correlated after a \SI{180}{\degree} shift; the two
+kept revolutions of A2 correlate at $r=-0.88$ with a best shift of
+\SI{175}{\degree}, the same antipodal signature. Per-order complex phase
+differences do not follow a single angular-shift law, so the anomaly is
+attributed to angular misregistration or specimen slip without a uniquely
+established physical origin. Coherence diagnostics of this kind are direct
+probes of how much of the nominal ``same equatorial profile'' is actually
+reproduced across revolutions.
 
 \begin{table}[pos=!t]
 \caption{Revolution-level coherence per session (smoothed profiles,
@@ -373,9 +416,11 @@ is actually reproduced across revolutions.
 \toprule
 Session & revs & mean $r$ & min $r$ & median best shift (\si{\degree}) \\
 \midrule
+A2 & 2 & $-0.88$ & $-0.88$ & $+175.0$ \\
 A3 & 4 & $+0.01$ & $-0.39$ & $-107.5$ \\
 A4 & 4 & $+0.01$ & $-0.31$ & $-22.8$ \\
 A5 & 4 & $-0.16$ & $-0.42$ & $+16.5$ \\
+B1 & 4 & $-0.13$ & $-0.72$ & $-72.8$ \\
 B2 & 3 & $-0.24$ & $-0.75$ & $-16.5$ \\
 B3 & 5 & $-0.00$ & $-0.95$ & $-42.5$ \\
 B4 & 5 & $-0.11$ & $-0.80$ & $+35.0$ \\
@@ -497,7 +542,26 @@ current bottleneck. The transfer operator confirms that the chain is close
 to ideal above order 8, so the statistical problem of combining sessions
 with unknown mutual orientations reduces to rotation-group averaging of
 the retained spectral content, in which degrees 2--8 are structurally
-invisible. Subsequent work will combine this foundation with inversion and
+invisible.
+
+A quantitative planning statement follows from the session ensemble.
+Treating each session as one randomly oriented equator, the
+between-session coefficient of variation of the squared filtered
+roundness is \num{0.76} across the eight sessions (\num{0.37} within the
+four ball-2 sessions); estimating the rotation average
+$\mathbb{E}_R[\mathrm{RONq}^2]$ of Eq.~\eqref{eq:spectral} to
+\SI{10}{\percent} standard error would require of the order of
+58 equators (14 within ball 2), and \SI{5}{\percent} about 230 (55), at
+one equator per session. These sample sizes are not attainable with
+manual re-mounting, and they define the throughput target for the
+automated orientation stage of the next campaign. With the per-order
+reproducibility of Fig.~\ref{fig:spectral} as the noise model,
+rotation-averaged estimation of spherical-form content from randomly
+oriented equators is therefore feasible in principle but currently limited
+by equatorial dispersion and phase registration rather than by the
+chain's transfer characteristics.
+
+Subsequent work will combine this foundation with inversion and
 identifiability analysis --- how many equators, at which orientations and
 with which prior constraints, are required to recover the observable
 spectrum --- and with independent white-light interferometric validation
@@ -523,17 +587,22 @@ three-dimensional analysis.
 \section{Conclusions}
 \label{sec:concl}
 
-Eight interferometric equatorial sessions on two ceramic bearing balls
-were re-analysed to characterise the complete processing chain as a
+Eight interferometric equatorial sessions on two ceramic bearing balls ---
+the first application of this interferometer to real machined components
+--- were analysed to characterise the complete processing chain as a
 measurement operator and to connect it to a verified spherical-harmonic
 observability relation. The chain suppresses circular orders 1--8 and is
-transparent to orders 9--40; spherical degrees 2--8 are therefore
-unobservable in the ideal model, and no finite bound on total RMS
-spherical form follows from ideally filtered equators alone.
-Session-level uncertainties ($U_{k=2}(\mathrm{Ra})=\SIrange{11}{106}{nm}$)
-and revolution-coherence diagnostics identify registration and
-re-mounting as the limiting factors. These results provide the
-experimental and theoretical foundation for spherical-form inversion at
+transparent to orders 9--40; the per-order decomposition shows coherent
+content up to order 160 and identifies phase registration as the dominant
+per-order loss. ISO and Banach descriptors were evaluated on randomly
+oriented equators, and the session ensemble calibrates the sample sizes
+for rotation-averaged estimation of the observable spherical-form
+content: about 58 randomly oriented equators for \SI{10}{\percent}
+standard error at the present between-equator dispersion. Degrees 2--8
+remain structurally unobservable, so no finite bound on total RMS
+spherical form follows from ideally filtered equators alone. These results
+provide the experimental and theoretical foundation for estimating
+three-dimensional sphericity from two-dimensional equatorial profiles at
 unknown orientations, which is the subject of ongoing work.
 
 \section*{Acknowledgements}

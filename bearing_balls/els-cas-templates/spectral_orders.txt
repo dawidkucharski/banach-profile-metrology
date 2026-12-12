@@ -1,0 +1,65 @@
+== PER-ORDER SPECTRAL CONTENT ==
+  A2 (ball 1, 2 revs): RONq(mean)=44.5 nm; bands 2-8=0.07 9-40=38.86 41-160=18.20 nm
+    k= 9: amp(coh)= 14.17 nm  amp(rev)= 19.97 nm  s_k= 22.38 nm  rho=0.71
+    k=15: amp(coh)= 14.13 nm  amp(rev)= 14.13 nm  s_k= 13.91 nm  rho=1.00
+    k=20: amp(coh)=  9.84 nm  amp(rev)= 10.06 nm  s_k=  2.91 nm  rho=0.98
+    k=25: amp(coh)= 10.89 nm  amp(rev)= 11.02 nm  s_k=  8.22 nm  rho=0.99
+    k=30: amp(coh)=  3.07 nm  amp(rev)=  4.22 nm  s_k=  5.41 nm  rho=0.73
+    k=35: amp(coh)=  4.31 nm  amp(rev)=  5.55 nm  s_k=  7.52 nm  rho=0.78
+    k=40: amp(coh)=  3.82 nm  amp(rev)=  3.91 nm  s_k=  5.42 nm  rho=0.98
+  A3 (ball 1, 4 revs): RONq(mean)=57.8 nm; bands 2-8=0.03 9-40=53.08 41-160=21.86 nm
+    k= 9: amp(coh)= 23.84 nm  amp(rev)= 28.80 nm  s_k= 23.95 nm  rho=0.83
+    k=15: amp(coh)= 17.73 nm  amp(rev)= 18.47 nm  s_k= 10.16 nm  rho=0.96
+    k=20: amp(coh)= 17.88 nm  amp(rev)= 18.27 nm  s_k=  5.89 nm  rho=0.98
+    k=25: amp(coh)= 10.15 nm  amp(rev)= 11.79 nm  s_k=  8.59 nm  rho=0.86
+    k=30: amp(coh)= 10.04 nm  amp(rev)= 10.13 nm  s_k=  4.78 nm  rho=0.99
+    k=35: amp(coh)=  4.06 nm  amp(rev)=  5.91 nm  s_k=  6.84 nm  rho=0.69
+    k=40: amp(coh)=  6.24 nm  amp(rev)=  6.72 nm  s_k=  5.83 nm  rho=0.93
+  A4 (ball 1, 4 revs): RONq(mean)=29.2 nm; bands 2-8=0.02 9-40=25.19 41-160=13.42 nm
+    k= 9: amp(coh)=  3.45 nm  amp(rev)=  7.07 nm  s_k=  7.77 nm  rho=0.49
+    k=15: amp(coh)=  5.50 nm  amp(rev)=  6.85 nm  s_k=  5.63 nm  rho=0.80
+    k=20: amp(coh)= 12.22 nm  amp(rev)= 12.56 nm  s_k=  3.95 nm  rho=0.97
+    k=25: amp(coh)=  2.06 nm  amp(rev)=  4.00 nm  s_k=  4.40 nm  rho=0.52
+    k=30: amp(coh)=  3.31 nm  amp(rev)=  3.71 nm  s_k=  2.66 nm  rho=0.89
+    k=35: amp(coh)=  1.24 nm  amp(rev)=  4.19 nm  s_k=  5.01 nm  rho=0.29
+    k=40: amp(coh)=  3.97 nm  amp(rev)=  4.51 nm  s_k=  3.00 nm  rho=0.88
+  A5 (ball 1, 4 revs): RONq(mean)=30.9 nm; bands 2-8=0.02 9-40=26.20 41-160=14.71 nm
+    k= 9: amp(coh)=  3.34 nm  amp(rev)= 19.08 nm  s_k= 24.42 nm  rho=0.18
+    k=15: amp(coh)=  7.58 nm  amp(rev)= 12.95 nm  s_k= 13.65 nm  rho=0.59
+    k=20: amp(coh)= 14.62 nm  amp(rev)= 15.55 nm  s_k=  6.80 nm  rho=0.94
+    k=25: amp(coh)=  5.67 nm  amp(rev)=  5.93 nm  s_k=  5.48 nm  rho=0.96
+    k=30: amp(coh)=  6.85 nm  amp(rev)=  7.71 nm  s_k=  5.46 nm  rho=0.89
+    k=35: amp(coh)=  3.84 nm  amp(rev)=  5.47 nm  s_k=  5.30 nm  rho=0.70
+    k=40: amp(coh)=  3.55 nm  amp(rev)=  4.24 nm  s_k=  3.35 nm  rho=0.84
+  B1 (ball 2, 4 revs): RONq(mean)=30.1 nm; bands 2-8=0.04 9-40=24.06 41-160=17.06 nm
+    k= 9: amp(coh)=  9.77 nm  amp(rev)= 11.35 nm  s_k= 11.92 nm  rho=0.86
+    k=15: amp(coh)=  8.91 nm  amp(rev)=  9.70 nm  s_k=  8.88 nm  rho=0.92
+    k=20: amp(coh)=  5.67 nm  amp(rev)=  6.52 nm  s_k=  7.08 nm  rho=0.87
+    k=25: amp(coh)=  5.95 nm  amp(rev)=  6.41 nm  s_k=  3.06 nm  rho=0.93
+    k=30: amp(coh)=  5.22 nm  amp(rev)=  5.92 nm  s_k=  4.99 nm  rho=0.88
+    k=35: amp(coh)=  3.33 nm  amp(rev)=  3.73 nm  s_k=  3.38 nm  rho=0.89
+    k=40: amp(coh)=  4.11 nm  amp(rev)=  6.18 nm  s_k=  6.51 nm  rho=0.66
+  B2 (ball 2, 3 revs): RONq(mean)=20.5 nm; bands 2-8=0.01 9-40=13.14 41-160=14.21 nm
+    k= 9: amp(coh)=  0.30 nm  amp(rev)=  8.91 nm  s_k= 11.86 nm  rho=0.03
+    k=15: amp(coh)=  3.70 nm  amp(rev)=  4.86 nm  s_k=  4.99 nm  rho=0.76
+    k=20: amp(coh)=  4.17 nm  amp(rev)=  4.22 nm  s_k=  2.55 nm  rho=0.99
+    k=25: amp(coh)=  1.10 nm  amp(rev)=  2.78 nm  s_k=  3.46 nm  rho=0.40
+    k=30: amp(coh)=  2.32 nm  amp(rev)=  2.47 nm  s_k=  1.61 nm  rho=0.94
+    k=35: amp(coh)=  1.95 nm  amp(rev)=  3.78 nm  s_k=  4.14 nm  rho=0.52
+    k=40: amp(coh)=  2.05 nm  amp(rev)=  2.84 nm  s_k=  2.68 nm  rho=0.72
+  B3 (ball 2, 5 revs): RONq(mean)=32.0 nm; bands 2-8=0.19 9-40=31.24 41-160=6.67 nm
+    k= 9: amp(coh)= 26.78 nm  amp(rev)= 29.54 nm  s_k= 40.92 nm  rho=0.91
+    k=15: amp(coh)= 12.96 nm  amp(rev)= 14.09 nm  s_k= 19.50 nm  rho=0.92
+    k=20: amp(coh)=  2.87 nm  amp(rev)=  6.98 nm  s_k=  9.23 nm  rho=0.41
+    k=25: amp(coh)=  5.36 nm  amp(rev)=  8.49 nm  s_k= 12.93 nm  rho=0.63
+    k=30: amp(coh)=  3.33 nm  amp(rev)=  3.87 nm  s_k=  3.79 nm  rho=0.86
+    k=35: amp(coh)=  3.76 nm  amp(rev)=  4.25 nm  s_k=  4.95 nm  rho=0.88
+    k=40: amp(coh)=  2.89 nm  amp(rev)=  4.00 nm  s_k=  4.15 nm  rho=0.72
+  B4 (ball 2, 5 revs): RONq(mean)=24.6 nm; bands 2-8=0.02 9-40=19.16 41-160=13.90 nm
+    k= 9: amp(coh)=  9.84 nm  amp(rev)= 13.32 nm  s_k= 11.16 nm  rho=0.74
+    k=15: amp(coh)=  2.30 nm  amp(rev)=  6.53 nm  s_k=  7.11 nm  rho=0.35
+    k=20: amp(coh)=  3.23 nm  amp(rev)=  6.23 nm  s_k=  7.10 nm  rho=0.52
+    k=25: amp(coh)=  4.77 nm  amp(rev)=  5.51 nm  s_k=  4.55 nm  rho=0.87
+    k=30: amp(coh)=  3.40 nm  amp(rev)=  5.00 nm  s_k=  4.77 nm  rho=0.68
+    k=35: amp(coh)=  3.08 nm  amp(rev)=  4.47 nm  s_k=  4.39 nm  rho=0.69
+    k=40: amp(coh)=  3.33 nm  amp(rev)=  3.81 nm  s_k=  2.27 nm  rho=0.87

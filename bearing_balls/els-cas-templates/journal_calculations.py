@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROJECT = Path(__file__).resolve().parent.parent
+PROJECT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(PROJECT / "scripts"))
 import reconstruct_radial_profile_sequence as P  # noqa: E402
 import recompute_bearing_ball_subset as R  # noqa: E402
@@ -96,9 +96,17 @@ def transfer_function() -> None:
 def session_coherence() -> None:
     lines = ["== SESSION-LEVEL REVOLUTION COHERENCE (0.5 deg bins, smoothed) =="]
     summary = []
-    for session, ball in [("s4", 1), ("s5", 1), ("s2", 1), ("s3", 1),
-                          ("s1", 2), ("s2", 2), ("s3", 2), ("s4", 2)]:
-        folder = RES / f"bearing_ball_{ball}_waxed7_{session}_auto_h8_close"
+    for label, ball, folder_name in [
+        ("A2", 1, "bearing_ball_1_waxed7_repeat_auto_h8_close"),
+        ("A3", 1, "bearing_ball_1_waxed7_s3_auto_h8_close"),
+        ("A4", 1, "bearing_ball_1_waxed7_s4_auto_h8_close"),
+        ("A5", 1, "bearing_ball_1_waxed7_s5_auto_h8_close"),
+        ("B1", 2, "bearing_ball_2_waxed7_auto_h8_close"),
+        ("B2", 2, "bearing_ball_2_waxed7_s2_auto_h8_close"),
+        ("B3", 2, "bearing_ball_2_waxed7_s3_auto_h8_close"),
+        ("B4", 2, "bearing_ball_2_waxed7_s4_auto_h8_close"),
+    ]:
+        folder = RES / folder_name
         if not folder.exists():
             continue
         table = pd.read_csv(folder / "profile_analysis.csv")
@@ -124,12 +132,12 @@ def session_coherence() -> None:
                 corr = np.roll(corr, len(a) // 2)
                 shifts.append((int(np.argmax(corr)) - len(a) // 2) * 0.5)
         rs = np.array(rs)
-        label = f"ball {ball} session {session} ({len(sweeps)} revs)"
         summary.append({"session": label, "n_revs": len(sweeps),
                         "mean_r": float(rs.mean()), "min_r": float(rs.min()),
                         "max_abs_r": float(np.abs(rs).max()),
                         "best_shift_deg": float(np.median(shifts))})
-        lines.append(f"  {label}: mean r={rs.mean():+.3f} min r={rs.min():+.3f} "
+        lines.append(f"  {label} (ball {ball}, {len(sweeps)} revs): "
+                     f"mean r={rs.mean():+.3f} min r={rs.min():+.3f} "
                      f"max|r|={np.abs(rs).max():.3f} | median best shift "
                      f"={np.median(shifts):+.1f} deg")
     (OUT / "session_coherence.json").write_text(json.dumps(summary, indent=2))
