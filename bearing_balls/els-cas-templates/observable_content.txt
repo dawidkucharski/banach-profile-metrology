@@ -1,0 +1,4 @@
+== ROTATION-AVERAGED OBSERVABLE FORM CONTENT ==
+  ball 1: S2_hat=1784 nm^2  SE=579 nm^2  boot95CI=(904, 2747) nm^2  RMS proxy=42.2 nm (n=4)
+  ball 2: S2_hat=739 nm^2  SE=137 nm^2  boot95CI=(513, 965) nm^2  RMS proxy=27.2 nm (n=4)
+  Welch two-ball: t=1.76, p=0.168

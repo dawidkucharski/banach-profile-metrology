@@ -137,11 +137,14 @@ def main() -> None:
     axes[0].text(5.0, 0.96 * axes[0].get_ylim()[1],
                  "harmonic filter (orders 1\u20138 removed)",
                  fontsize=8, va="top", ha="left")
-    axes[0].legend(ncol=4, fontsize=7, frameon=True, loc="upper right")
     for ax in axes:
         ax.grid(alpha=0.3, lw=0.4)
         ax.set_xlim(2, K_MAX)
-    fig.tight_layout()
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center",
+               bbox_to_anchor=(0.5, 0.005), ncol=4, fontsize=7,
+               frameon=False)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(OUT / "fig_spectral_orders.pdf")
     plt.close(fig)
     print("\n".join(lines))
