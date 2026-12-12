@@ -649,6 +649,41 @@ Monte Carlo (zero-bias verification, supplementary material).}
 \label{fig:estimator}
 \end{figure}
 
+Fig.~\ref{fig:spheres} renders one feasible realisation of the spherical
+deviation map per ball, generated from the degree spectrum calibrated to
+the measured observable content (Gaussian coefficients, degrees $9\dots40$;
+the unobservable degrees $2\dots8$ and the absolute orientation are set to
+zero). Fig.~\ref{fig:spectrum_rec} closes the reconstruction loop: $N$
+random equators of the ball-1 model are reduced to per-order energies and
+the degree spectrum is recovered by regularised inversion --- the relative
+error falls from \SI{54}{\percent} at $N=8$ to \SI{24}{\percent} at
+$N=32$ and \SI{11}{\percent} at $N=128$, and the map built from the
+recovered spectrum reproduces the truth RMS to within \SI{1}{\percent}.
+The rotationally invariant content of the sphere is therefore recoverable
+from a modest number of randomly oriented equators; what remains
+unobservable is the absolute orientation and the degree content
+$2\dots8$.
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_sphere_maps.pdf}
+\caption{Feasible spherical deviation maps (degrees $9\dots40$) consistent
+with the measured observable content of each ball: one Gaussian
+realisation each (seeds in the reproducibility package); degrees $2\dots8$
+and the absolute orientation are unobservable and set to zero.}
+\label{fig:spheres}
+\end{figure}
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.62\linewidth]{fig_spectrum_recovery.pdf}
+\caption{Degree-spectrum recovery from $N$ random equators of the ball-1
+model (regularised inversion, supplementary material); relative error
+\SI{54}{\percent} ($N=8$), \SI{24}{\percent} ($N=32$), \SI{11}{\percent}
+($N=128$).}
+\label{fig:spectrum_rec}
+\end{figure}
+
 \section{Discussion}
 \label{sec:disc}
 
