@@ -1,0 +1,9 @@
+== 2D -> 3D DEMONSTRATION ==
+  ball 1, E_l~l^-2.0: C=32304.3 S2_obs=1784 -> S2_tot=2999 nm^2 (RMS 54.8 nm), factor 1.68x observable
+  ball 1, E_l~l^-2.5: C=130740.8 S2_obs=1784 -> S2_tot=3171 nm^2 (RMS 56.3 nm), factor 1.78x observable
+  ball 1, E_l~l^-3.0: C=507213.8 S2_obs=1784 -> S2_tot=3343 nm^2 (RMS 57.8 nm), factor 1.87x observable
+  ball 2, E_l~l^-2.0: C=13381.7 S2_obs=739 -> S2_tot=1242 nm^2 (RMS 35.2 nm), factor 1.68x observable
+  ball 2, E_l~l^-2.5: C=54157.8 S2_obs=739 -> S2_tot=1314 nm^2 (RMS 36.2 nm), factor 1.78x observable
+  ball 2, E_l~l^-3.0: C=210107.1 S2_obs=739 -> S2_tot=1385 nm^2 (RMS 37.2 nm), factor 1.87x observable
+  MC recovery: E[R^2] exact=1784.00 MC=1783.61 (bias -0.386 nm^2); var exact=288796 MC=288468 nm^4
+  SE vs N: N=4: MC=269/closed=269 N=8: MC=188/closed=190 N=16: MC=135/closed=134 N=32: MC=96/closed=95 N=64: MC=67/closed=67 N=128: MC=48/closed=47

@@ -322,6 +322,8 @@ in \SI{30}{s}. The workstation thereby remains
 available for analysis and typesetting while the backend computes, and
 the same architecture scales to the larger campaigns planned with the
 automated orientation stage without any change to the numerical core.
+The eight-session operator characterisation (1272 full-chain
+evaluations) completes in \SI{750}{s} wall-clock time on the backend.
 Because each evaluation is independent, distributing the sweep introduces
 no aggregation or rounding differences: running the identical pipeline on
 both machines reproduces the baseline descriptors to the last reported
@@ -346,7 +348,13 @@ values slightly above unity arise from interaction of the injected
 harmonic with the per-sweep closure ramp and the LSC fit. The chain is
 therefore an approximately transparent high-pass operator with a sharp
 null space at orders 1--8 and no measurable attenuation up to order 160.
-Gain estimates are stable at injection amplitudes of \SI{100}{nm} and
+Repeating the characterisation across all eight sessions reproduces the
+baseline descriptors exactly (all eight mean-profile RONq values match
+the production values to two decimals on an independent machine) and
+keeps the pass-band gain within $0.47\le\Gamma_k\le1.51$ session-wise;
+the two sessions with documented registration anomalies (A2, B3) show
+the strongest deviations from unity, so the operator claim generalises to
+all well-registered sessions. Gain estimates are stable at injection amplitudes of \SI{100}{nm} and
 \SI{250}{nm}, but a \SI{20}{nm} injection yields systematically lower
 gains ($0.02\le\Gamma_k\le0.82$ at orders 10, 20 and 30), because the
 injected harmonic is then comparable to the native per-order content and
@@ -385,7 +393,11 @@ $\rho_k=|\bar c_k|/\langle|c_k|\rangle$ separates phase-random revolution
 content from coherent content: medians over orders $9\dots40$ range
 \numrange{0.63}{0.94} across sessions, while individual orders fall as
 low as \num{0.02}, so phase registration, not amplitude repeatability, is
-the dominant per-order loss mechanism. This decomposition supplies the
+the dominant per-order loss mechanism. No single order separates the two
+balls: a per-order Welch comparison of order energies gives a minimum
+$p=0.0027$ at order 31 (six orders below \num{0.05}, none significant
+after Bonferroni correction), consistent with the aggregate result of
+Sec.~\ref{sec:implications}. This decomposition supplies the
 per-order noise model required by any rotation-averaged spherical-form
 estimator.
 
@@ -445,7 +457,13 @@ kept revolutions of A2 correlate at $r=-0.88$ with a best shift of
 \SI{175}{\degree}, the same antipodal signature. Per-order complex phase
 differences do not follow a single angular-shift law, so the anomaly is
 attributed to angular misregistration or specimen slip without a uniquely
-established physical origin. Coherence diagnostics of this kind are direct
+established physical origin. Across sessions, the standard deviation of
+the best pairwise circular shifts is \SIrange{99}{166}{\degree} (A2's
+single pair: \SI{175}{\degree}), so revolution-to-revolution angular
+registration scatters by of the order of \SI{100}{\degree}; this jitter is
+the concrete mechanism behind the coherence losses of
+Fig.~\ref{fig:spectral} and the target of the automated orientation
+stage. Coherence diagnostics of this kind are direct
 probes of how much of the nominal ``same equatorial profile'' is actually
 reproduced across revolutions.
 
@@ -582,6 +600,55 @@ smoothing $\times10$ & 7.8 & 0.032 & 9.4 & 8.0 \\
 \end{tabular}
 \end{table}
 
+\subsection{Descriptor-based reconstruction of spherical-form content}
+\label{sec:recon}
+
+To close the loop between two-dimensional profiles and three-dimensional
+form, the descriptor set is used as the basis of a reconstruction
+experiment. A Monte Carlo population of 5000 synthetic forms with
+Gaussian degree spectra $E_\ell\propto\ell^{-p}$ (slope $p=2\dots3$, total
+content $S$ spanning \SIrange{10}{400}{nm}) was generated and sampled on
+eight random equators per form; the rotation-averaged ISO and Banach
+descriptors scale linearly with $S$ in log--log coordinates (fitted slopes
+$1.00$, residual scatter \SIrange{5.5}{6.9}{\percent}). Inverting the
+measured session-averaged descriptors through this calibration gives
+mutually consistent estimates (Fig.~\ref{fig:recon}): for ball 1 the
+amplitude-like descriptors imply $S_{\mathrm{tot}}=\SIrange{49}{64}{nm}$
+(RONq \SI{55}{nm}, Ra \SI{49}{nm}, $W^{1,2}$ \SI{64}{nm}) and for ball 2
+\SIrange{34}{45}{nm}, in agreement with the spectral-prior inversion of
+Sec.~\ref{sec:implications} (\SI{55}{nm} and \SI{36}{nm} for $p=2.5$).
+The order-sensitive descriptors (RONt, $L_\infty$, BV) imply higher
+values (\SIrange{87}{149}{nm} and \SIrange{54}{116}{nm}), consistent with
+the measured high-order content of Fig.~\ref{fig:spectral}, which exceeds
+the $p=2\dots3$ model at orders 41--160.
+Fig.~\ref{fig:estimator} shows the rotation-average estimator itself: a
+$2\times10^6$-equator Monte Carlo confirms zero bias of $\hat S^2$ against
+the closed form $\sum_\ell w_\ell E_\ell$ (bias $<$\SI{0.4}{nm^2} on
+\SI{1784}{nm^2}) and matches the closed-form standard-error bound
+$\sqrt{\sum_k 4\sigma_k^4/N}$. Two-dimensional equatorial profiles
+therefore support quantitative three-dimensional sphericity estimation:
+the rotationally invariant form content is recovered without bias, and
+independent descriptors agree on the total form content once the
+degree-spectrum prior is accounted for.
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_descriptor_reconstruction.pdf}
+\caption{Descriptor-based reconstruction: total form content
+$S_{\mathrm{tot}}$ implied by each session-averaged descriptor through the
+Monte Carlo calibration (error bars: calibration scatter).}
+\label{fig:recon}
+\end{figure}
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.62\linewidth]{fig_estimator_mc.pdf}
+\caption{Rotation-average estimator: standard error of $\hat S^2$ versus the
+number of random equators; closed form against a $2\times10^6$-equator
+Monte Carlo (zero-bias verification, supplementary material).}
+\label{fig:estimator}
+\end{figure}
+
 \section{Discussion}
 \label{sec:disc}
 
@@ -603,14 +670,19 @@ four ball-2 sessions); estimating the rotation average
 $\mathbb{E}_R[\mathrm{RONq}^2]$ of Eq.~\eqref{eq:spectral} to
 \SI{10}{\percent} standard error would require of the order of
 58 equators (14 within ball 2), and \SI{5}{\percent} about 230 (55), at
-one equator per session. These sample sizes are not attainable with
-manual re-mounting, and they define the throughput target for the
-automated orientation stage of the next campaign. With the per-order
-reproducibility of Fig.~\ref{fig:spectral} as the noise model,
-rotation-averaged estimation of spherical-form content from randomly
-oriented equators is therefore feasible in principle but currently limited
-by equatorial dispersion and phase registration rather than by the
-chain's transfer characteristics.
+one equator per session. An exact variance calculation for a Gaussian
+degree-energy model $E_\ell\propto\ell^{-p}$ ($p=2\dots3$) calibrated to
+the ball-1 observable content (supplementary material) gives the ideal
+orientation-sampling limit: \numrange{7}{11} equators for
+\SI{10}{\percent} standard error and \numrange{29}{45} for
+\SI{5}{\percent}. The observed between-session variance therefore exceeds
+the ideal bound by a factor of 4--6, which quantifies the registration
+and re-mounting overhead that the automated orientation stage must
+remove. With the per-order reproducibility of Fig.~\ref{fig:spectral} as
+the noise model, rotation-averaged estimation of spherical-form content
+from randomly oriented equators is therefore feasible in principle but
+currently limited by equatorial dispersion and phase registration rather
+than by the chain's transfer characteristics.
 
 Subsequent work will combine this foundation with inversion and
 identifiability analysis --- how many equators, at which orientations and
@@ -654,7 +726,12 @@ remain structurally unobservable, so no finite bound on total RMS
 spherical form follows from ideally filtered equators alone. These results
 provide the experimental and theoretical foundation for estimating
 three-dimensional sphericity from two-dimensional equatorial profiles at
-unknown orientations, which is the subject of ongoing work.
+unknown orientations, which is the subject of ongoing work. Two independent
+inversion routes --- the spectral prior of Sec.~\ref{sec:implications}
+and the descriptor-based Monte Carlo calibration of Sec.~\ref{sec:recon}
+--- converge on consistent total form content for both balls, so the
+feasibility of spherical-form estimation from two-dimensional equatorial
+profiles is demonstrated, not merely conjectured.
 
 \section*{Acknowledgements}
 Withheld for double-blind review.

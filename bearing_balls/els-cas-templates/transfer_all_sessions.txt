@@ -1,0 +1,9 @@
+== CAMPAIGN-WIDE TRANSFER OPERATOR ==
+  A2: n=159 pass 9-160 0.56..1.26 41-160 0.56..1.10 | base 44.54 vs expected 44.54
+  A3: n=159 pass 9-160 0.52..1.42 41-160 0.79..1.09 | base 57.83 vs expected 57.83
+  A4: n=159 pass 9-160 0.80..1.12 41-160 0.83..1.02 | base 29.23 vs expected 29.23
+  A5: n=159 pass 9-160 0.83..1.33 41-160 0.84..1.04 | base 30.88 vs expected 30.88
+  B1: n=159 pass 9-160 0.72..1.18 41-160 0.72..1.03 | base 30.14 vs expected 30.14
+  B2: n=159 pass 9-160 0.79..1.07 41-160 0.79..1.06 | base 20.54 vs expected 20.54
+  B3: n=159 pass 9-160 0.47..1.51 41-160 0.47..0.97 | base 31.95 vs expected 31.95
+  B4: n=159 pass 9-160 0.83..1.10 41-160 0.83..1.05 | base 24.58 vs expected 24.58

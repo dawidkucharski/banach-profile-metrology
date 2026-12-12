@@ -1,0 +1,21 @@
+== DESCRIPTOR-BASED 2D->3D RECONSTRUCTION ==
+  RONt : logD = 1.323 + 1.000 logS  (model scatter 6.3%)
+  RONq : logD = -0.303 + 1.000 logS  (model scatter 5.6%)
+  Ra   : logD = -0.518 + 1.001 logS  (model scatter 5.7%)
+  Linf : logD = 0.703 + 1.001 logS  (model scatter 6.8%)
+  BV   : logD = 4.076 + 0.999 logS  (model scatter 6.9%)
+  W12  : logD = -0.266 + 1.000 logS  (model scatter 5.5%)
+  ball 1 RONt : observed=336.7 -> S_tot=90 nm
+  ball 1 RONq : observed=40.6 -> S_tot=55 nm
+  ball 1 Ra   : observed=29.2 -> S_tot=49 nm
+  ball 1 Linf : observed=176.1 -> S_tot=87 nm
+  ball 1 BV   : observed=8756.5 -> S_tot=149 nm
+  ball 1 W12  : observed=49.4 -> S_tot=64 nm
+  ball 1: descriptor-implied S_tot median=76 nm, range 49-149 nm
+  ball 2 RONt : observed=204.0 -> S_tot=54 nm
+  ball 2 RONq : observed=26.8 -> S_tot=36 nm
+  ball 2 Ra   : observed=20.4 -> S_tot=34 nm
+  ball 2 Linf : observed=113.0 -> S_tot=56 nm
+  ball 2 BV   : observed=6798.5 -> S_tot=116 nm
+  ball 2 W12  : observed=34.7 -> S_tot=45 nm
+  ball 2: descriptor-implied S_tot median=50 nm, range 34-116 nm

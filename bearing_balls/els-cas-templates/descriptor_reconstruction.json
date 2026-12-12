@@ -1,0 +1,93 @@
+{
+  "calibration": {
+    "RONt": {
+      "intercept": 1.3233,
+      "slope": 1.0003,
+      "scatter_pct": 6.3
+    },
+    "RONq": {
+      "intercept": -0.3025,
+      "slope": 1.0005,
+      "scatter_pct": 5.6
+    },
+    "Ra": {
+      "intercept": -0.5177,
+      "slope": 1.0006,
+      "scatter_pct": 5.7
+    },
+    "Linf": {
+      "intercept": 0.7027,
+      "slope": 1.0008,
+      "scatter_pct": 6.8
+    },
+    "BV": {
+      "intercept": 4.0762,
+      "slope": 0.9995,
+      "scatter_pct": 6.9
+    },
+    "W12": {
+      "intercept": -0.2656,
+      "slope": 1.0004,
+      "scatter_pct": 5.5
+    }
+  },
+  "population": {
+    "M": 5000,
+    "N_eq": 8,
+    "wall_s": 2.0
+  },
+  "inversion": {
+    "1": {
+      "RONt": {
+        "observed": 336.65,
+        "S_implied_nm": 89.5
+      },
+      "RONq": {
+        "observed": 40.62,
+        "S_implied_nm": 54.9
+      },
+      "Ra": {
+        "observed": 29.21,
+        "S_implied_nm": 48.9
+      },
+      "Linf": {
+        "observed": 176.06,
+        "S_implied_nm": 86.9
+      },
+      "BV": {
+        "observed": 8756.49,
+        "S_implied_nm": 149.0
+      },
+      "W12": {
+        "observed": 49.36,
+        "S_implied_nm": 64.3
+      }
+    },
+    "2": {
+      "RONt": {
+        "observed": 204.05,
+        "S_implied_nm": 54.3
+      },
+      "RONq": {
+        "observed": 26.8,
+        "S_implied_nm": 36.2
+      },
+      "Ra": {
+        "observed": 20.37,
+        "S_implied_nm": 34.1
+      },
+      "Linf": {
+        "observed": 112.96,
+        "S_implied_nm": 55.8
+      },
+      "BV": {
+        "observed": 6798.51,
+        "S_implied_nm": 115.7
+      },
+      "W12": {
+        "observed": 34.65,
+        "S_implied_nm": 45.1
+      }
+    }
+  }
+}

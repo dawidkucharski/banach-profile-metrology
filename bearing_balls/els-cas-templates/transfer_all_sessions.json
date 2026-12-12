@@ -1,0 +1,74 @@
+{
+  "A2": {
+    "n_orders": 159,
+    "pass_min": 0.56,
+    "pass_max": 1.257,
+    "hi_min": 0.56,
+    "hi_max": 1.103,
+    "base_RONq": 44.5398,
+    "expected_RONq": 44.5398
+  },
+  "A3": {
+    "n_orders": 159,
+    "pass_min": 0.522,
+    "pass_max": 1.422,
+    "hi_min": 0.794,
+    "hi_max": 1.093,
+    "base_RONq": 57.8314,
+    "expected_RONq": 57.8314
+  },
+  "A4": {
+    "n_orders": 159,
+    "pass_min": 0.803,
+    "pass_max": 1.119,
+    "hi_min": 0.832,
+    "hi_max": 1.018,
+    "base_RONq": 29.2278,
+    "expected_RONq": 29.2278
+  },
+  "A5": {
+    "n_orders": 159,
+    "pass_min": 0.827,
+    "pass_max": 1.331,
+    "hi_min": 0.838,
+    "hi_max": 1.037,
+    "base_RONq": 30.8754,
+    "expected_RONq": 30.8754
+  },
+  "B1": {
+    "n_orders": 159,
+    "pass_min": 0.717,
+    "pass_max": 1.177,
+    "hi_min": 0.717,
+    "hi_max": 1.035,
+    "base_RONq": 30.1435,
+    "expected_RONq": 30.1435
+  },
+  "B2": {
+    "n_orders": 159,
+    "pass_min": 0.794,
+    "pass_max": 1.068,
+    "hi_min": 0.794,
+    "hi_max": 1.058,
+    "base_RONq": 20.5362,
+    "expected_RONq": 20.5362
+  },
+  "B3": {
+    "n_orders": 159,
+    "pass_min": 0.471,
+    "pass_max": 1.506,
+    "hi_min": 0.471,
+    "hi_max": 0.966,
+    "base_RONq": 31.9543,
+    "expected_RONq": 31.9543
+  },
+  "B4": {
+    "n_orders": 159,
+    "pass_min": 0.832,
+    "pass_max": 1.098,
+    "hi_min": 0.832,
+    "hi_max": 1.049,
+    "base_RONq": 24.5823,
+    "expected_RONq": 24.5823
+  }
+}

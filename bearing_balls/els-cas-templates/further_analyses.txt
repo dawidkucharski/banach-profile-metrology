@@ -1,0 +1,14 @@
+== FURTHER ANALYSES (journal-v1.0) ==
+per-order Welch (ball1 vs ball2 energy per order): min p=0.0027 at k=31, 6 orders below 0.05, Bonferroni-sig=False
+  registration jitter A2: sd=nan deg (1 pairs, range 175..175)
+  registration jitter A3: sd=98.7 deg (6 pairs, range -159..111)
+  registration jitter A4: sd=125.9 deg (6 pairs, range -138..147)
+  registration jitter A5: sd=98.7 deg (6 pairs, range -131..122)
+  registration jitter B1: sd=113.0 deg (6 pairs, range -161..144)
+  registration jitter B2: sd=165.5 deg (3 pairs, range -158..172)
+  registration jitter B3: sd=109.6 deg (10 pairs, range -176..146)
+  registration jitter B4: sd=120.4 deg (10 pairs, range -134..178)
+closure drift vs high-order RMS: Spearman r=0.64, p=0.086
+  E_l ~ l^-2.0: mean=1784 nm^2 var=233463 nm^4 SE(n=4)=242 nm^2 N(10%)=7 N(5%)=29
+  E_l ~ l^-2.5: mean=1784 nm^2 var=288796 nm^4 SE(n=4)=269 nm^2 N(10%)=9 N(5%)=36
+  E_l ~ l^-3.0: mean=1784 nm^2 var=354802 nm^4 SE(n=4)=298 nm^2 N(10%)=11 N(5%)=45
