@@ -654,11 +654,13 @@ deviation map per ball, generated from the degree spectrum calibrated to
 the measured observable content (Gaussian coefficients, degrees $9\dots40$;
 the unobservable degrees $2\dots8$ and the absolute orientation are set to
 zero). Fig.~\ref{fig:spectrum_rec} closes the reconstruction loop: $N$
-random equators of the ball-1 model are reduced to per-order energies and
-the degree spectrum is recovered by regularised inversion --- the relative
-error falls from \SI{54}{\percent} at $N=8$ to \SI{24}{\percent} at
-$N=32$ and \SI{11}{\percent} at $N=128$, and the map built from the
-recovered spectrum reproduces the truth RMS to within \SI{1}{\percent}.
+random equators are reduced to per-order energies and the degree
+spectrum is recovered by regularised inversion --- the relative error
+falls from \SI{54}{\percent} at $N=8$ to \SI{24}{\percent} at
+$N=32$ and \SI{11}{\percent} at $N=128$ for ball 1
+(\SI{72}{\percent}, \SI{21}{\percent}, \SI{12}{\percent} for
+ball 2), and the map built from the recovered spectrum reproduces the
+truth RMS to within \SI{6}{\percent}.
 The rotationally invariant content of the sphere is therefore recoverable
 from a modest number of randomly oriented equators; what remains
 unobservable is the absolute orientation and the degree content
@@ -677,10 +679,11 @@ and the absolute orientation are unobservable and set to zero.}
 \begin{figure}[pos=!t]
 \centering
 \includegraphics[width=0.62\linewidth]{fig_spectrum_recovery.pdf}
-\caption{Degree-spectrum recovery from $N$ random equators of the ball-1
-model (regularised inversion, supplementary material); relative error
-\SI{54}{\percent} ($N=8$), \SI{24}{\percent} ($N=32$), \SI{11}{\percent}
-($N=128$).}
+\caption{Degree-spectrum recovery from $N$ random equators (regularised
+inversion, supplementary material); relative error for ball 1 (ball 2):
+\SI{54}{\percent} (\SI{72}{\percent}) at $N=8$,
+\SI{24}{\percent} (\SI{21}{\percent}) at $N=32$,
+\SI{11}{\percent} (\SI{12}{\percent}) at $N=128$.}
 \label{fig:spectrum_rec}
 \end{figure}
 

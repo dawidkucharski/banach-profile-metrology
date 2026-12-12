@@ -122,37 +122,106 @@ def main() -> None:
     fig.savefig(OUT / "fig_sphere_maps.pdf")
     plt.close(fig)
 
-    # spectrum recovery
-    E_true = degree_energies(1784.0, K)
-    fig, ax = plt.subplots(figsize=(4.6, 3.2))
-    ax.plot(ls, [E_true[int(l)] for l in ls], "k-", lw=1.2, label="truth")
-    rec = {}
-    for N, style in [(8, "s"), (32, "^"), (128, "o")]:
-        E_rec = recover_spectrum(E_true, N, K)
-        err = float(np.linalg.norm(E_rec - np.array([E_true[int(l)]
-                                                    for l in ls]))
-                    / np.linalg.norm([E_true[int(l)] for l in ls]))
-        ax.plot(ls, E_rec, style, ms=4, label=f"N={N} (rel. err {err:.0%})")
-        rec[str(N)] = {"rel_err": round(err, 3),
-                       "E_rec": [round(float(v), 1) for v in E_rec]}
-        lines.append(f"  recovery N={N}: relative RMS error {err:.2%}")
-    ax.set_yscale("log")
-    ax.set_xlabel("degree $\\ell$")
-    ax.set_ylabel("degree energy $E_\\ell$ (nm$^2$)")
-    ax.grid(alpha=0.3, lw=0.4, which="both")
-    ax.legend(frameon=True, fontsize=8)
+    # spectrum recovery for both balls
+    fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.0), sharey=True)
+    res["recovery"] = {}
+    for ax, (name, s2) in zip(axes, [("ball 1", 1784.0), ("ball 2", 739.0)]):
+        E_true = degree_energies(s2, K)
+        ax.plot(ls, [E_true[int(l)] for l in ls], "k-", lw=1.2,
+                label="truth")
+        rec = {}
+        for N, style in [(8, "s"), (32, "^"), (128, "o")]:
+            E_rec = recover_spectrum(E_true, N, K)
+            err = float(np.linalg.norm(E_rec - np.array([E_true[int(l)]
+                                                        for l in ls]))
+                        / np.linalg.norm([E_true[int(l)] for l in ls]))
+            ax.plot(ls, E_rec, style, ms=4, label=f"N={N} ({err:.0%})")
+            rec[str(N)] = {"rel_err": round(err, 3),
+                           "E_rec": [round(float(v), 1) for v in E_rec]}
+            lines.append(f"  recovery {name} N={N}: relative RMS error "
+                         f"{err:.2%}")
+        ax.set_yscale("log")
+        ax.set_xlabel("degree $\\ell$")
+        ax.set_title(name)
+        ax.grid(alpha=0.3, lw=0.4, which="both")
+        res["recovery"][name] = rec
+    axes[0].set_ylabel("degree energy $E_\\ell$ (nm$^2$)")
+    axes[1].legend(frameon=True, fontsize=8)
     fig.tight_layout()
     fig.savefig(OUT / "fig_spectrum_recovery.pdf")
     plt.close(fig)
-    res["recovery"] = rec
 
     # map from the recovered spectrum (N=128)
+    # map from the recovered spectrum (N=128, ball 1)
+    E_true = degree_energies(1784.0, K)
     E_rec128 = {int(l): v for l, v in zip(ls, recover_spectrum(E_true, 128, K))}
     h_rec = realisation(E_rec128, 303)
     res["recovered_map_rms_nm"] = round(area_rms(h_rec), 1)
-    lines.append(f"  map from recovered spectrum (N=128): "
+    lines.append(f"  map from recovered spectrum (N=128, ball 1): "
                  f"RMS={res['recovered_map_rms_nm']:.1f} nm "
                  f"(truth {area_rms(realisation(E_true, 101)):.1f})")
+
+    # 3D rotating views (for further usage, not in the manuscript)
+    views = OUT / "3d_views"
+    views.mkdir(exist_ok=True)
+    from matplotlib import cm
+    from matplotlib.colors import Normalize
+    for name, s2, seed in [("ball 1", 1784.0, 101), ("ball 2", 739.0, 202)]:
+        E = degree_energies(s2, K)
+        h = realisation(E, seed)
+        vmax = float(np.percentile(np.abs(h), 99.5))
+        scale = 0.25 / max(vmax, 1e-9)       # display exaggeration (1/R)
+        R_MM = 15.0
+        X = (R_MM + R_MM * scale * h) * np.sin(TT) * np.cos(PP)
+        Y = (R_MM + R_MM * scale * h) * np.sin(TT) * np.sin(PP)
+        Z = (R_MM + R_MM * scale * h) * np.cos(TT)
+        exaggeration = R_MM * scale / 1.0 * 1e6   # mm per nm -> x
+        fig3 = plt.figure(figsize=(4.6, 4.6))
+        ax3 = fig3.add_subplot(111, projection="3d")
+        norm = Normalize(vmin=-vmax, vmax=vmax)
+        surf = ax3.plot_surface(X, Y, Z, rstride=2, cstride=2,
+                                facecolors=cm.RdBu_r(norm(h)),
+                                linewidth=0, antialiased=False)
+        ax3.set_box_aspect((1, 1, 1))
+        ax3.set_xlim(-R_MM, R_MM)
+        ax3.set_ylim(-R_MM, R_MM)
+        ax3.set_zlim(-R_MM, R_MM)
+        ax3.set_xticks([-15, 0, 15])
+        ax3.set_yticks([-15, 0, 15])
+        ax3.set_zticks([-15, 0, 15])
+        ax3.set_xlabel("x (mm)")
+        ax3.set_ylabel("y (mm)")
+        ax3.set_zlabel("z (mm)")
+        ax3.set_title(f"{name}: deviations exaggerated "
+                      f"$\\times${exaggeration / 1e3:.0f}k")
+        mappable = cm.ScalarMappable(norm=norm, cmap="RdBu_r")
+        fig3.colorbar(mappable, ax=ax3, label="deviation (nm)",
+                      shrink=0.6, pad=0.08)
+        ax3.view_init(elev=20.0, azim=0.0)
+        # vector PDF stills at fixed azimuths (crisp under magnification)
+        for az in (0, 90, 180, 270):
+            ax3.view_init(elev=20.0, azim=float(az))
+            fig3.savefig(
+                views / f"{name.replace(' ', '')}_sphere_3d_az{az:03d}.pdf",
+                format="pdf")
+        ax3.view_init(elev=20.0, azim=0.0)
+        frames = []
+        for az in range(0, 360, 4):
+            ax3.view_init(elev=20.0, azim=float(az))
+            fig3.canvas.draw()
+            frames.append(np.asarray(fig3.canvas.buffer_rgba()).copy())
+        still = frames[0]
+        from PIL import Image
+        Image.fromarray(still).save(
+            views / f"{name.replace(' ', '')}_sphere_3d.png")
+        ims = [Image.fromarray(fr).resize((360, 360)) for fr in frames]
+        ims[0].save(views / f"{name.replace(' ', '')}_sphere_rotating.gif",
+                    save_all=True, append_images=ims[1:], duration=40,
+                    loop=0)
+        plt.close(fig3)
+        lines.append(f"  3D rotating view saved for {name} "
+                     f"({len(frames)} frames, R=15 mm, exaggeration "
+                     f"{exaggeration/1e3:.0f}k)")
 
     (OUT / "sphere_visualisation.json").write_text(json.dumps(res, indent=2))
     (OUT / "sphere_visualisation.txt").write_text("\n".join(lines) + "\n")
