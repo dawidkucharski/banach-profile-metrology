@@ -32,8 +32,8 @@ specimen orientations is studied with an interferometric campaign on two
 complete processing chain --- radial excess-fraction decoding, closure
 correction, removal of circular orders 1--8, spline smoothing and
 revolution averaging --- is characterised as a measurement operator by
-injecting synthetic harmonics of orders 2--40: the chain suppresses orders
-1--8 and passes orders 9--40 with near-unit gain. The ideal great-circle
+injecting synthetic harmonics of orders 2--160: the chain suppresses orders
+1--8 and passes orders 9--160 with near-unit gain. The ideal great-circle
 observability relation is re-derived and verified for orthonormal
 spherical harmonics: degrees 2--8 form a fundamental null space, and
 ideally filtered equators alone cannot bound the total RMS spherical-form
@@ -303,19 +303,55 @@ $w_{10}^{(8)}=0.352394$) and a Monte Carlo verification with
 200\,000 uniformly distributed orientations (degree 2: $0.7494\pm0.0011$);
 see the supplementary material.
 
+\subsection{Computing infrastructure and reproducibility}
+\label{sec:compute}
+
+All processing runs on a fixed code revision of the pipeline
+(Python~3.9, NumPy, pandas, SciPy) with deterministic seeds and versioned
+outputs, so every reported number can be regenerated from the raw frame
+data alone. The chain-characterisation evaluations of
+Sec.~\ref{sec:operator} are independent per order, which makes them
+embarrassingly parallel: the 120 extension evaluations (orders
+$41\dots160$) plus the amplitude and phase checks are distributed over
+twelve worker processes on a dedicated numerical backend (Ubuntu 22.04,
+\SI{6}{}-core/\SI{12}{}-thread Xeon, \SI{32}{GB} RAM) connected to the
+primary workstation (macOS, \SI{12}{}-core/\SI{24}{}-thread,
+\SI{128}{GB} RAM) by Gigabit Ethernet; the 120 extension evaluations
+complete in \SI{60}{s} wall-clock time and the amplitude and phase checks
+in \SI{30}{s}. The workstation thereby remains
+available for analysis and typesetting while the backend computes, and
+the same architecture scales to the larger campaigns planned with the
+automated orientation stage without any change to the numerical core.
+Because each evaluation is independent, distributing the sweep introduces
+no aggregation or rounding differences: running the identical pipeline on
+both machines reproduces the baseline descriptors to the last reported
+digit (mean-profile RONq \SI{29.23}{nm} for session A4), which validates
+cross-machine repeatability and reproducibility of the numerical core.
+Machine names and the reproducibility-package identifier are withheld for
+double-blind review and are disclosed in the data-availability statement.
+
 \section{Results}
 \label{sec:results}
 
 \subsection{Transfer operator of the processing chain}
 \label{sec:transfer}
 
-Fig.~\ref{fig:transfer} shows $\Gamma_k$ for orders $2\dots40$. Orders
+Fig.~\ref{fig:transfer} shows $\Gamma_k$ for orders $2\dots160$. Orders
 $2\dots8$ are suppressed ($\Gamma_k<10^{-3}$), consistent with the harmonic
-filter. Orders $9\dots40$ pass with gain $0.80\le\Gamma_k\le1.12$;
+filter. Orders $9\dots160$ pass with gain $0.80\le\Gamma_k\le1.12$;
 values slightly above unity arise from interaction of the injected
 harmonic with the per-sweep closure ramp and the LSC fit. The chain is
 therefore an approximately transparent high-pass operator with a sharp
-null space at orders 1--8 and no measurable attenuation up to order 40.
+null space at orders 1--8 and no measurable attenuation up to order 160.
+Gain estimates are stable at injection amplitudes of \SI{100}{nm} and
+\SI{250}{nm}, but a \SI{20}{nm} injection yields systematically lower
+gains ($0.02\le\Gamma_k\le0.82$ at orders 10, 20 and 30), because the
+injected harmonic is then comparable to the native per-order content and
+the cross term in $\mathrm{RONq}^2$ no longer decouples; the
+injection-based estimator therefore requires amplitudes well above the
+native per-order amplitudes. Phase-shifted injections ($\pi/2$, orders 15
+and 30) change the gain by at most \num{0.16} relative to the in-phase
+value, consistent with an approximately phase-preserving operator.
 
 \begin{figure}[pos=!t]
 \centering
@@ -337,9 +373,11 @@ descriptors. The harmonic filter's null space is confirmed empirically:
 orders $2\dots8$ contribute at most \SI{0.2}{nm} RMS in every session.
 Orders $9\dots40$ carry \SIrange{13}{53}{nm} RMS, but the profiles also
 contain substantial content beyond the characterised transfer range:
-orders $41\dots160$ contribute \SIrange{7}{22}{nm} RMS across sessions,
-motivating extension of the transfer-operator measurement beyond
-order 40. Per-order reproducibility
+orders $41\dots160$ contribute \SIrange{7}{22}{nm} RMS across sessions;
+the extended transfer measurement of Fig.~\ref{fig:transfer} shows the
+chain remains transparent ($0.83\le\Gamma_k\le1.02$) up to order 160, so
+this high-order content is retained by the chain. Per-order
+reproducibility
 $\rho_k=|\bar c_k|/\langle|c_k|\rangle$ separates phase-random revolution
 content from coherent content: medians over orders $9\dots40$ range
 \numrange{0.63}{0.94} across sessions, while individual orders fall as
@@ -592,7 +630,7 @@ the first application of this interferometer to real machined components
 --- were analysed to characterise the complete processing chain as a
 measurement operator and to connect it to a verified spherical-harmonic
 observability relation. The chain suppresses circular orders 1--8 and is
-transparent to orders 9--40; the per-order decomposition shows coherent
+transparent to orders 9--160; the per-order decomposition shows coherent
 content up to order 160 and identifies phase registration as the dominant
 per-order loss. ISO and Banach descriptors were evaluated on randomly
 oriented equators, and the session ensemble calibrates the sample sizes

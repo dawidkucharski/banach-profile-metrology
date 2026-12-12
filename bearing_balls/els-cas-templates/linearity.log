@@ -1,0 +1,11 @@
+base: mean_RONq=29.23 nm
+linearity: 8 configurations, 12 workers
+  k020_a250_p0: gain=+0.9798 in 2s
+  k010_a250_p0: gain=+0.9177 in 3s
+  k030_a250_p0: gain=+0.9740 in 3s
+  k020_a100_p0: gain=+0.9617 in 4s
+  k010_a100_p0: gain=+0.8026 in 5s
+  k020_a20_p0: gain=+0.8196 in 24s
+  k030_a20_p0: gain=+0.7873 in 24s
+  k010_a20_p0: gain=+0.0159 in 30s
+finished in 30 s

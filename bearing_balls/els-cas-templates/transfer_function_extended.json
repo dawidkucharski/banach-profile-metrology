@@ -1,0 +1,1102 @@
+{
+  "base": {
+    "pooled_RONq": 63.91410267782657,
+    "pooled_Ra": 51.81613746212548,
+    "mean_RONq": 29.227838468867873,
+    "mean_Ra": 23.903860459488982
+  },
+  "amplitude_nm": 100.0,
+  "orders": [
+    {
+      "order": 2,
+      "gain_RONq": 0.0001,
+      "d_mean_Ra_nm": 0.01,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.02
+    },
+    {
+      "order": 3,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.02
+    },
+    {
+      "order": 4,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.01
+    },
+    {
+      "order": 5,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.01
+    },
+    {
+      "order": 6,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.01
+    },
+    {
+      "order": 7,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.0
+    },
+    {
+      "order": 8,
+      "gain_RONq": 0.0,
+      "d_mean_Ra_nm": 0.0,
+      "d_mean_RONq_nm": 0.0,
+      "d_pooled_RONq_nm": 0.0
+    },
+    {
+      "order": 9,
+      "gain_RONq": 0.9468,
+      "d_mean_Ra_nm": 41.22,
+      "d_mean_RONq_nm": 45.53,
+      "d_pooled_RONq_nm": 30.01
+    },
+    {
+      "order": 10,
+      "gain_RONq": 0.8026,
+      "d_mean_Ra_nm": 36.02,
+      "d_mean_RONq_nm": 40.54,
+      "d_pooled_RONq_nm": 26.1,
+      "gain_a100_p0": 0.8026,
+      "wall_s": 3.1,
+      "gain_a20_p0": 0.0159,
+      "gain_a250_p0": 0.9177
+    },
+    {
+      "order": 11,
+      "gain_RONq": 0.9384,
+      "d_mean_Ra_nm": 40.29,
+      "d_mean_RONq_nm": 45.25,
+      "d_pooled_RONq_nm": 29.8
+    },
+    {
+      "order": 12,
+      "gain_RONq": 1.0022,
+      "d_mean_Ra_nm": 43.53,
+      "d_mean_RONq_nm": 47.36,
+      "d_pooled_RONq_nm": 31.5
+    },
+    {
+      "order": 13,
+      "gain_RONq": 1.1192,
+      "d_mean_Ra_nm": 46.0,
+      "d_mean_RONq_nm": 51.08,
+      "d_pooled_RONq_nm": 34.53
+    },
+    {
+      "order": 14,
+      "gain_RONq": 1.0844,
+      "d_mean_Ra_nm": 44.7,
+      "d_mean_RONq_nm": 49.99,
+      "d_pooled_RONq_nm": 33.64
+    },
+    {
+      "order": 15,
+      "gain_RONq": 1.0826,
+      "d_mean_Ra_nm": 46.33,
+      "d_mean_RONq_nm": 49.94,
+      "d_pooled_RONq_nm": 33.6,
+      "gain_a100_p0": 1.0826,
+      "wall_s": 2.5,
+      "gain_a100_p90": 0.9282
+    },
+    {
+      "order": 16,
+      "gain_RONq": 0.8639,
+      "d_mean_Ra_nm": 38.57,
+      "d_mean_RONq_nm": 42.7,
+      "d_pooled_RONq_nm": 27.82
+    },
+    {
+      "order": 17,
+      "gain_RONq": 0.9657,
+      "d_mean_Ra_nm": 42.23,
+      "d_mean_RONq_nm": 46.16,
+      "d_pooled_RONq_nm": 30.56
+    },
+    {
+      "order": 18,
+      "gain_RONq": 0.9158,
+      "d_mean_Ra_nm": 40.25,
+      "d_mean_RONq_nm": 44.48,
+      "d_pooled_RONq_nm": 29.22
+    },
+    {
+      "order": 19,
+      "gain_RONq": 0.9312,
+      "d_mean_Ra_nm": 40.17,
+      "d_mean_RONq_nm": 45.0,
+      "d_pooled_RONq_nm": 29.65
+    },
+    {
+      "order": 20,
+      "gain_RONq": 0.9617,
+      "d_mean_Ra_nm": 41.24,
+      "d_mean_RONq_nm": 46.02,
+      "d_pooled_RONq_nm": 30.46,
+      "gain_a100_p0": 0.9617,
+      "wall_s": 2.2,
+      "gain_a20_p0": 0.8196,
+      "gain_a250_p0": 0.9798
+    },
+    {
+      "order": 21,
+      "gain_RONq": 0.9865,
+      "d_mean_Ra_nm": 42.64,
+      "d_mean_RONq_nm": 46.84,
+      "d_pooled_RONq_nm": 31.13
+    },
+    {
+      "order": 22,
+      "gain_RONq": 0.9463,
+      "d_mean_Ra_nm": 41.06,
+      "d_mean_RONq_nm": 45.51,
+      "d_pooled_RONq_nm": 30.06
+    },
+    {
+      "order": 23,
+      "gain_RONq": 1.0532,
+      "d_mean_Ra_nm": 44.48,
+      "d_mean_RONq_nm": 49.0,
+      "d_pooled_RONq_nm": 32.89
+    },
+    {
+      "order": 24,
+      "gain_RONq": 0.8967,
+      "d_mean_Ra_nm": 39.58,
+      "d_mean_RONq_nm": 43.83,
+      "d_pooled_RONq_nm": 28.75
+    },
+    {
+      "order": 25,
+      "gain_RONq": 0.9566,
+      "d_mean_Ra_nm": 41.13,
+      "d_mean_RONq_nm": 45.85,
+      "d_pooled_RONq_nm": 30.36
+    },
+    {
+      "order": 26,
+      "gain_RONq": 0.997,
+      "d_mean_Ra_nm": 42.79,
+      "d_mean_RONq_nm": 47.19,
+      "d_pooled_RONq_nm": 31.43
+    },
+    {
+      "order": 27,
+      "gain_RONq": 1.05,
+      "d_mean_Ra_nm": 44.13,
+      "d_mean_RONq_nm": 48.9,
+      "d_pooled_RONq_nm": 32.84
+    },
+    {
+      "order": 28,
+      "gain_RONq": 1.0002,
+      "d_mean_Ra_nm": 42.5,
+      "d_mean_RONq_nm": 47.29,
+      "d_pooled_RONq_nm": 31.55
+    },
+    {
+      "order": 29,
+      "gain_RONq": 0.9492,
+      "d_mean_Ra_nm": 40.92,
+      "d_mean_RONq_nm": 45.61,
+      "d_pooled_RONq_nm": 30.19
+    },
+    {
+      "order": 30,
+      "gain_RONq": 0.9526,
+      "d_mean_Ra_nm": 41.03,
+      "d_mean_RONq_nm": 45.72,
+      "d_pooled_RONq_nm": 30.3,
+      "gain_a100_p0": 0.9526,
+      "wall_s": 3.3,
+      "gain_a100_p90": 1.045,
+      "gain_a20_p0": 0.7873,
+      "gain_a250_p0": 0.974
+    },
+    {
+      "order": 31,
+      "gain_RONq": 0.9702,
+      "d_mean_Ra_nm": 41.67,
+      "d_mean_RONq_nm": 46.31,
+      "d_pooled_RONq_nm": 30.78
+    },
+    {
+      "order": 32,
+      "gain_RONq": 0.9622,
+      "d_mean_Ra_nm": 41.46,
+      "d_mean_RONq_nm": 46.04,
+      "d_pooled_RONq_nm": 30.57
+    },
+    {
+      "order": 33,
+      "gain_RONq": 0.9327,
+      "d_mean_Ra_nm": 40.4,
+      "d_mean_RONq_nm": 45.05,
+      "d_pooled_RONq_nm": 29.81
+    },
+    {
+      "order": 34,
+      "gain_RONq": 1.0281,
+      "d_mean_Ra_nm": 43.94,
+      "d_mean_RONq_nm": 48.2,
+      "d_pooled_RONq_nm": 32.36
+    },
+    {
+      "order": 35,
+      "gain_RONq": 0.9879,
+      "d_mean_Ra_nm": 42.01,
+      "d_mean_RONq_nm": 46.89,
+      "d_pooled_RONq_nm": 31.29
+    },
+    {
+      "order": 36,
+      "gain_RONq": 1.0447,
+      "d_mean_Ra_nm": 43.79,
+      "d_mean_RONq_nm": 48.73,
+      "d_pooled_RONq_nm": 32.79
+    },
+    {
+      "order": 37,
+      "gain_RONq": 0.983,
+      "d_mean_Ra_nm": 42.18,
+      "d_mean_RONq_nm": 46.73,
+      "d_pooled_RONq_nm": 31.18
+    },
+    {
+      "order": 38,
+      "gain_RONq": 0.9551,
+      "d_mean_Ra_nm": 40.93,
+      "d_mean_RONq_nm": 45.8,
+      "d_pooled_RONq_nm": 30.46
+    },
+    {
+      "order": 39,
+      "gain_RONq": 0.9624,
+      "d_mean_Ra_nm": 40.97,
+      "d_mean_RONq_nm": 46.05,
+      "d_pooled_RONq_nm": 30.67
+    },
+    {
+      "order": 40,
+      "gain_RONq": 1.0661,
+      "d_mean_Ra_nm": 44.59,
+      "d_mean_RONq_nm": 49.42,
+      "d_pooled_RONq_nm": 33.41
+    },
+    {
+      "order": 41,
+      "gain_a100_p0": 0.9853,
+      "wall_s": 6.2,
+      "gain_RONq": 0.9853
+    },
+    {
+      "order": 42,
+      "gain_a100_p0": 1.0077,
+      "wall_s": 6.6,
+      "gain_RONq": 1.0077
+    },
+    {
+      "order": 43,
+      "gain_a100_p0": 1.018,
+      "wall_s": 6.1,
+      "gain_RONq": 1.018
+    },
+    {
+      "order": 44,
+      "gain_a100_p0": 0.9762,
+      "wall_s": 6.2,
+      "gain_RONq": 0.9762
+    },
+    {
+      "order": 45,
+      "gain_a100_p0": 0.9862,
+      "wall_s": 6.1,
+      "gain_RONq": 0.9862
+    },
+    {
+      "order": 46,
+      "gain_a100_p0": 0.9801,
+      "wall_s": 4.7,
+      "gain_RONq": 0.9801
+    },
+    {
+      "order": 47,
+      "gain_a100_p0": 0.9593,
+      "wall_s": 6.4,
+      "gain_RONq": 0.9593
+    },
+    {
+      "order": 48,
+      "gain_a100_p0": 0.9864,
+      "wall_s": 6.2,
+      "gain_RONq": 0.9864
+    },
+    {
+      "order": 49,
+      "gain_a100_p0": 0.9683,
+      "wall_s": 6.1,
+      "gain_RONq": 0.9683
+    },
+    {
+      "order": 50,
+      "gain_a100_p0": 0.9276,
+      "wall_s": 6.5,
+      "gain_RONq": 0.9276
+    },
+    {
+      "order": 51,
+      "gain_a100_p0": 0.998,
+      "wall_s": 6.1,
+      "gain_RONq": 0.998
+    },
+    {
+      "order": 52,
+      "gain_a100_p0": 0.981,
+      "wall_s": 6.5,
+      "gain_RONq": 0.981
+    },
+    {
+      "order": 53,
+      "gain_a100_p0": 0.9768,
+      "wall_s": 6.0,
+      "gain_RONq": 0.9768
+    },
+    {
+      "order": 54,
+      "gain_a100_p0": 0.9651,
+      "wall_s": 5.5,
+      "gain_RONq": 0.9651
+    },
+    {
+      "order": 55,
+      "gain_a100_p0": 0.9667,
+      "wall_s": 5.6,
+      "gain_RONq": 0.9667
+    },
+    {
+      "order": 56,
+      "gain_a100_p0": 0.9411,
+      "wall_s": 5.6,
+      "gain_RONq": 0.9411
+    },
+    {
+      "order": 57,
+      "gain_a100_p0": 0.9929,
+      "wall_s": 6.1,
+      "gain_RONq": 0.9929
+    },
+    {
+      "order": 58,
+      "gain_a100_p0": 0.9804,
+      "wall_s": 5.6,
+      "gain_RONq": 0.9804
+    },
+    {
+      "order": 59,
+      "gain_a100_p0": 0.9799,
+      "wall_s": 7.0,
+      "gain_RONq": 0.9799
+    },
+    {
+      "order": 60,
+      "gain_a100_p0": 1.0023,
+      "wall_s": 6.2,
+      "gain_RONq": 1.0023
+    },
+    {
+      "order": 61,
+      "gain_a100_p0": 0.9519,
+      "wall_s": 5.8,
+      "gain_RONq": 0.9519
+    },
+    {
+      "order": 62,
+      "gain_a100_p0": 0.9671,
+      "wall_s": 5.8,
+      "gain_RONq": 0.9671
+    },
+    {
+      "order": 63,
+      "gain_a100_p0": 0.972,
+      "wall_s": 6.5,
+      "gain_RONq": 0.972
+    },
+    {
+      "order": 64,
+      "gain_a100_p0": 1.0122,
+      "wall_s": 5.8,
+      "gain_RONq": 1.0122
+    },
+    {
+      "order": 65,
+      "gain_a100_p0": 0.9851,
+      "wall_s": 5.6,
+      "gain_RONq": 0.9851
+    },
+    {
+      "order": 66,
+      "gain_a100_p0": 0.9973,
+      "wall_s": 5.6,
+      "gain_RONq": 0.9973
+    },
+    {
+      "order": 67,
+      "gain_a100_p0": 0.9598,
+      "wall_s": 5.4,
+      "gain_RONq": 0.9598
+    },
+    {
+      "order": 68,
+      "gain_a100_p0": 0.9974,
+      "wall_s": 6.0,
+      "gain_RONq": 0.9974
+    },
+    {
+      "order": 69,
+      "gain_a100_p0": 0.9368,
+      "wall_s": 6.1,
+      "gain_RONq": 0.9368
+    },
+    {
+      "order": 70,
+      "gain_a100_p0": 0.9472,
+      "wall_s": 5.4,
+      "gain_RONq": 0.9472
+    },
+    {
+      "order": 71,
+      "gain_a100_p0": 0.9307,
+      "wall_s": 5.5,
+      "gain_RONq": 0.9307
+    },
+    {
+      "order": 72,
+      "gain_a100_p0": 1.0135,
+      "wall_s": 5.1,
+      "gain_RONq": 1.0135
+    },
+    {
+      "order": 73,
+      "gain_a100_p0": 0.9756,
+      "wall_s": 6.1,
+      "gain_RONq": 0.9756
+    },
+    {
+      "order": 74,
+      "gain_a100_p0": 0.9589,
+      "wall_s": 5.7,
+      "gain_RONq": 0.9589
+    },
+    {
+      "order": 75,
+      "gain_a100_p0": 0.9854,
+      "wall_s": 5.5,
+      "gain_RONq": 0.9854
+    },
+    {
+      "order": 76,
+      "gain_a100_p0": 0.9511,
+      "wall_s": 6.2,
+      "gain_RONq": 0.9511
+    },
+    {
+      "order": 77,
+      "gain_a100_p0": 0.9784,
+      "wall_s": 5.1,
+      "gain_RONq": 0.9784
+    },
+    {
+      "order": 78,
+      "gain_a100_p0": 0.9688,
+      "wall_s": 6.1,
+      "gain_RONq": 0.9688
+    },
+    {
+      "order": 79,
+      "gain_a100_p0": 0.9448,
+      "wall_s": 5.5,
+      "gain_RONq": 0.9448
+    },
+    {
+      "order": 80,
+      "gain_a100_p0": 0.9853,
+      "wall_s": 5.7,
+      "gain_RONq": 0.9853
+    },
+    {
+      "order": 81,
+      "gain_a100_p0": 0.9732,
+      "wall_s": 5.7,
+      "gain_RONq": 0.9732
+    },
+    {
+      "order": 82,
+      "gain_a100_p0": 0.9457,
+      "wall_s": 6.5,
+      "gain_RONq": 0.9457
+    },
+    {
+      "order": 83,
+      "gain_a100_p0": 0.9629,
+      "wall_s": 5.4,
+      "gain_RONq": 0.9629
+    },
+    {
+      "order": 84,
+      "gain_a100_p0": 0.9488,
+      "wall_s": 5.3,
+      "gain_RONq": 0.9488
+    },
+    {
+      "order": 85,
+      "gain_a100_p0": 0.928,
+      "wall_s": 4.8,
+      "gain_RONq": 0.928
+    },
+    {
+      "order": 86,
+      "gain_a100_p0": 0.9685,
+      "wall_s": 5.5,
+      "gain_RONq": 0.9685
+    },
+    {
+      "order": 87,
+      "gain_a100_p0": 0.9416,
+      "wall_s": 5.9,
+      "gain_RONq": 0.9416
+    },
+    {
+      "order": 88,
+      "gain_a100_p0": 0.9372,
+      "wall_s": 6.0,
+      "gain_RONq": 0.9372
+    },
+    {
+      "order": 89,
+      "gain_a100_p0": 0.9043,
+      "wall_s": 3.1,
+      "gain_RONq": 0.9043
+    },
+    {
+      "order": 90,
+      "gain_a100_p0": 0.8855,
+      "wall_s": 5.7,
+      "gain_RONq": 0.8855
+    },
+    {
+      "order": 91,
+      "gain_a100_p0": 0.9592,
+      "wall_s": 5.4,
+      "gain_RONq": 0.9592
+    },
+    {
+      "order": 92,
+      "gain_a100_p0": 0.933,
+      "wall_s": 6.2,
+      "gain_RONq": 0.933
+    },
+    {
+      "order": 93,
+      "gain_a100_p0": 0.9344,
+      "wall_s": 6.3,
+      "gain_RONq": 0.9344
+    },
+    {
+      "order": 94,
+      "gain_a100_p0": 0.9657,
+      "wall_s": 3.7,
+      "gain_RONq": 0.9657
+    },
+    {
+      "order": 95,
+      "gain_a100_p0": 0.9557,
+      "wall_s": 4.2,
+      "gain_RONq": 0.9557
+    },
+    {
+      "order": 96,
+      "gain_a100_p0": 0.9434,
+      "wall_s": 6.0,
+      "gain_RONq": 0.9434
+    },
+    {
+      "order": 97,
+      "gain_a100_p0": 0.9599,
+      "wall_s": 6.2,
+      "gain_RONq": 0.9599
+    },
+    {
+      "order": 98,
+      "gain_a100_p0": 0.9456,
+      "wall_s": 5.8,
+      "gain_RONq": 0.9456
+    },
+    {
+      "order": 99,
+      "gain_a100_p0": 0.9351,
+      "wall_s": 5.7,
+      "gain_RONq": 0.9351
+    },
+    {
+      "order": 100,
+      "gain_a100_p0": 0.9427,
+      "wall_s": 5.9,
+      "gain_RONq": 0.9427
+    },
+    {
+      "order": 101,
+      "gain_a100_p0": 0.9272,
+      "wall_s": 6.6,
+      "gain_RONq": 0.9272
+    },
+    {
+      "order": 102,
+      "gain_a100_p0": 0.9345,
+      "wall_s": 5.5,
+      "gain_RONq": 0.9345
+    },
+    {
+      "order": 103,
+      "gain_a100_p0": 0.946,
+      "wall_s": 6.6,
+      "gain_RONq": 0.946
+    },
+    {
+      "order": 104,
+      "gain_a100_p0": 0.9156,
+      "wall_s": 5.8,
+      "gain_RONq": 0.9156
+    },
+    {
+      "order": 105,
+      "gain_a100_p0": 0.9275,
+      "wall_s": 5.7,
+      "gain_RONq": 0.9275
+    },
+    {
+      "order": 106,
+      "gain_a100_p0": 0.9575,
+      "wall_s": 5.9,
+      "gain_RONq": 0.9575
+    },
+    {
+      "order": 107,
+      "gain_a100_p0": 1.017,
+      "wall_s": 5.8,
+      "gain_RONq": 1.017
+    },
+    {
+      "order": 108,
+      "gain_a100_p0": 0.8895,
+      "wall_s": 5.7,
+      "gain_RONq": 0.8895
+    },
+    {
+      "order": 109,
+      "gain_a100_p0": 0.9336,
+      "wall_s": 5.3,
+      "gain_RONq": 0.9336
+    },
+    {
+      "order": 110,
+      "gain_a100_p0": 0.911,
+      "wall_s": 5.5,
+      "gain_RONq": 0.911
+    },
+    {
+      "order": 111,
+      "gain_a100_p0": 0.9464,
+      "wall_s": 5.8,
+      "gain_RONq": 0.9464
+    },
+    {
+      "order": 112,
+      "gain_a100_p0": 0.94,
+      "wall_s": 5.0,
+      "gain_RONq": 0.94
+    },
+    {
+      "order": 113,
+      "gain_a100_p0": 0.9063,
+      "wall_s": 5.2,
+      "gain_RONq": 0.9063
+    },
+    {
+      "order": 114,
+      "gain_a100_p0": 0.9091,
+      "wall_s": 6.4,
+      "gain_RONq": 0.9091
+    },
+    {
+      "order": 115,
+      "gain_a100_p0": 0.9101,
+      "wall_s": 5.7,
+      "gain_RONq": 0.9101
+    },
+    {
+      "order": 116,
+      "gain_a100_p0": 0.9274,
+      "wall_s": 6.6,
+      "gain_RONq": 0.9274
+    },
+    {
+      "order": 117,
+      "gain_a100_p0": 0.8866,
+      "wall_s": 6.0,
+      "gain_RONq": 0.8866
+    },
+    {
+      "order": 118,
+      "gain_a100_p0": 0.9291,
+      "wall_s": 5.4,
+      "gain_RONq": 0.9291
+    },
+    {
+      "order": 119,
+      "gain_a100_p0": 0.9013,
+      "wall_s": 5.9,
+      "gain_RONq": 0.9013
+    },
+    {
+      "order": 120,
+      "gain_a100_p0": 0.9153,
+      "wall_s": 3.9,
+      "gain_RONq": 0.9153
+    },
+    {
+      "order": 121,
+      "gain_a100_p0": 0.8965,
+      "wall_s": 5.7,
+      "gain_RONq": 0.8965
+    },
+    {
+      "order": 122,
+      "gain_a100_p0": 0.967,
+      "wall_s": 6.3,
+      "gain_RONq": 0.967
+    },
+    {
+      "order": 123,
+      "gain_a100_p0": 0.9197,
+      "wall_s": 6.7,
+      "gain_RONq": 0.9197
+    },
+    {
+      "order": 124,
+      "gain_a100_p0": 0.9101,
+      "wall_s": 3.9,
+      "gain_RONq": 0.9101
+    },
+    {
+      "order": 125,
+      "gain_a100_p0": 0.9137,
+      "wall_s": 5.9,
+      "gain_RONq": 0.9137
+    },
+    {
+      "order": 126,
+      "gain_a100_p0": 0.9193,
+      "wall_s": 6.8,
+      "gain_RONq": 0.9193
+    },
+    {
+      "order": 127,
+      "gain_a100_p0": 0.9208,
+      "wall_s": 5.6,
+      "gain_RONq": 0.9208
+    },
+    {
+      "order": 128,
+      "gain_a100_p0": 0.9143,
+      "wall_s": 3.9,
+      "gain_RONq": 0.9143
+    },
+    {
+      "order": 129,
+      "gain_a100_p0": 0.8862,
+      "wall_s": 6.0,
+      "gain_RONq": 0.8862
+    },
+    {
+      "order": 130,
+      "gain_a100_p0": 0.9132,
+      "wall_s": 4.4,
+      "gain_RONq": 0.9132
+    },
+    {
+      "order": 131,
+      "gain_a100_p0": 0.9084,
+      "wall_s": 4.0,
+      "gain_RONq": 0.9084
+    },
+    {
+      "order": 132,
+      "gain_a100_p0": 0.8893,
+      "wall_s": 6.5,
+      "gain_RONq": 0.8893
+    },
+    {
+      "order": 133,
+      "gain_a100_p0": 0.8916,
+      "wall_s": 7.1,
+      "gain_RONq": 0.8916
+    },
+    {
+      "order": 134,
+      "gain_a100_p0": 0.8944,
+      "wall_s": 7.0,
+      "gain_RONq": 0.8944
+    },
+    {
+      "order": 135,
+      "gain_a100_p0": 0.8922,
+      "wall_s": 5.0,
+      "gain_RONq": 0.8922
+    },
+    {
+      "order": 136,
+      "gain_a100_p0": 0.8997,
+      "wall_s": 7.5,
+      "gain_RONq": 0.8997
+    },
+    {
+      "order": 137,
+      "gain_a100_p0": 0.8873,
+      "wall_s": 6.3,
+      "gain_RONq": 0.8873
+    },
+    {
+      "order": 138,
+      "gain_a100_p0": 0.8653,
+      "wall_s": 6.3,
+      "gain_RONq": 0.8653
+    },
+    {
+      "order": 139,
+      "gain_a100_p0": 0.8868,
+      "wall_s": 6.7,
+      "gain_RONq": 0.8868
+    },
+    {
+      "order": 140,
+      "gain_a100_p0": 0.9064,
+      "wall_s": 6.9,
+      "gain_RONq": 0.9064
+    },
+    {
+      "order": 141,
+      "gain_a100_p0": 0.8608,
+      "wall_s": 7.5,
+      "gain_RONq": 0.8608
+    },
+    {
+      "order": 142,
+      "gain_a100_p0": 0.8834,
+      "wall_s": 6.9,
+      "gain_RONq": 0.8834
+    },
+    {
+      "order": 143,
+      "gain_a100_p0": 0.8838,
+      "wall_s": 6.7,
+      "gain_RONq": 0.8838
+    },
+    {
+      "order": 144,
+      "gain_a100_p0": 0.8468,
+      "wall_s": 4.8,
+      "gain_RONq": 0.8468
+    },
+    {
+      "order": 145,
+      "gain_a100_p0": 0.8505,
+      "wall_s": 4.9,
+      "gain_RONq": 0.8505
+    },
+    {
+      "order": 146,
+      "gain_a100_p0": 0.8657,
+      "wall_s": 6.7,
+      "gain_RONq": 0.8657
+    },
+    {
+      "order": 147,
+      "gain_a100_p0": 0.8603,
+      "wall_s": 4.3,
+      "gain_RONq": 0.8603
+    },
+    {
+      "order": 148,
+      "gain_a100_p0": 0.8525,
+      "wall_s": 6.3,
+      "gain_RONq": 0.8525
+    },
+    {
+      "order": 149,
+      "gain_a100_p0": 0.8648,
+      "wall_s": 7.2,
+      "gain_RONq": 0.8648
+    },
+    {
+      "order": 150,
+      "gain_a100_p0": 0.8586,
+      "wall_s": 4.1,
+      "gain_RONq": 0.8586
+    },
+    {
+      "order": 151,
+      "gain_a100_p0": 0.8564,
+      "wall_s": 6.8,
+      "gain_RONq": 0.8564
+    },
+    {
+      "order": 152,
+      "gain_a100_p0": 0.8666,
+      "wall_s": 6.8,
+      "gain_RONq": 0.8666
+    },
+    {
+      "order": 153,
+      "gain_a100_p0": 0.8622,
+      "wall_s": 6.0,
+      "gain_RONq": 0.8622
+    },
+    {
+      "order": 154,
+      "gain_a100_p0": 0.8603,
+      "wall_s": 6.6,
+      "gain_RONq": 0.8603
+    },
+    {
+      "order": 155,
+      "gain_a100_p0": 0.8316,
+      "wall_s": 4.4,
+      "gain_RONq": 0.8316
+    },
+    {
+      "order": 156,
+      "gain_a100_p0": 0.8488,
+      "wall_s": 6.4,
+      "gain_RONq": 0.8488
+    },
+    {
+      "order": 157,
+      "gain_a100_p0": 0.85,
+      "wall_s": 6.5,
+      "gain_RONq": 0.85
+    },
+    {
+      "order": 158,
+      "gain_a100_p0": 0.8347,
+      "wall_s": 6.7,
+      "gain_RONq": 0.8347
+    },
+    {
+      "order": 159,
+      "gain_a100_p0": 0.8392,
+      "wall_s": 6.0,
+      "gain_RONq": 0.8392
+    },
+    {
+      "order": 160,
+      "gain_a100_p0": 0.8541,
+      "wall_s": 5.4,
+      "gain_RONq": 0.8541
+    }
+  ],
+  "linearity_phase": [
+    {
+      "order": 10,
+      "amp_nm": 20.0,
+      "phase_deg": 0.0,
+      "gain_RONq": 0.0159,
+      "d_mean_Ra_nm": -0.37,
+      "d_mean_RONq_nm": 0.05,
+      "d_pooled_RONq_nm": 0.03,
+      "wall_s": 30.0
+    },
+    {
+      "order": 10,
+      "amp_nm": 250.0,
+      "phase_deg": 0.0,
+      "gain_RONq": 0.9177,
+      "d_mean_Ra_nm": 128.82,
+      "d_mean_RONq_nm": 142.63,
+      "d_pooled_RONq_nm": 117.41,
+      "wall_s": 3.1
+    },
+    {
+      "order": 15,
+      "amp_nm": 100.0,
+      "phase_deg": 90.0,
+      "gain_RONq": 0.9282,
+      "d_mean_Ra_nm": 39.81,
+      "d_mean_RONq_nm": 44.9,
+      "d_pooled_RONq_nm": 29.54,
+      "wall_s": 2.5
+    },
+    {
+      "order": 20,
+      "amp_nm": 20.0,
+      "phase_deg": 0.0,
+      "gain_RONq": 0.8196,
+      "d_mean_Ra_nm": 1.62,
+      "d_mean_RONq_nm": 2.68,
+      "d_pooled_RONq_nm": 1.27,
+      "wall_s": 23.7
+    },
+    {
+      "order": 20,
+      "amp_nm": 250.0,
+      "phase_deg": 0.0,
+      "gain_RONq": 0.9798,
+      "d_mean_Ra_nm": 134.84,
+      "d_mean_RONq_nm": 148.18,
+      "d_pooled_RONq_nm": 122.88,
+      "wall_s": 2.2
+    },
+    {
+      "order": 30,
+      "amp_nm": 100.0,
+      "phase_deg": 90.0,
+      "gain_RONq": 1.045,
+      "d_mean_Ra_nm": 43.02,
+      "d_mean_RONq_nm": 48.74,
+      "d_pooled_RONq_nm": 32.75,
+      "wall_s": 2.6
+    },
+    {
+      "order": 30,
+      "amp_nm": 20.0,
+      "phase_deg": 0.0,
+      "gain_RONq": 0.7873,
+      "d_mean_Ra_nm": 1.87,
+      "d_mean_RONq_nm": 2.58,
+      "d_pooled_RONq_nm": 1.23,
+      "wall_s": 24.0
+    },
+    {
+      "order": 30,
+      "amp_nm": 250.0,
+      "phase_deg": 0.0,
+      "gain_RONq": 0.974,
+      "d_mean_Ra_nm": 133.98,
+      "d_mean_RONq_nm": 147.67,
+      "d_pooled_RONq_nm": 122.67,
+      "wall_s": 3.3
+    }
+  ]
+}
