@@ -1,0 +1,10 @@
+== INDEPENDENT VALIDATION POPULATIONS ==
+  PL20: Q_true=1784 nm^2 (observable 100%); rel_err@N=128 15.15%; Q bias@N=128 2.3 nm^2
+  PL35: Q_true=1784 nm^2 (observable 100%); rel_err@N=128 12.00%; Q bias@N=128 -3.8 nm^2
+  BRK: Q_true=1784 nm^2 (observable 100%); rel_err@N=128 13.91%; Q bias@N=128 6.5 nm^2
+  LOW: Q_true=1784 nm^2 (observable 100%); rel_err@N=128 11.55%; Q bias@N=128 -18.3 nm^2
+  HIGH: Q_true=1784 nm^2 (observable 100%); rel_err@N=128 19.36%; Q bias@N=128 2.9 nm^2
+  SD20: Q_true=1268 nm^2 (observable 71%); rel_err@N=128 32.54%; Q bias@N=128 -1.6 nm^2
+  PEAK: Q_true=1372 nm^2 (observable 77%); rel_err@N=128 36.34%; Q bias@N=128 -0.7 nm^2
+  CAP: Q_true=1784 nm^2 (observable 100%); rel_err@N=128 16.86%; Q bias@N=128 -3.3 nm^2
+  ANISO: Q_true=0 nm^2 (observable 0%); rel_err@N=128 100.00%; Q bias@N=128 0.0 nm^2
