@@ -1,0 +1,26 @@
+{
+  "A2": {
+    "pass_min": 0.788,
+    "pass_max": 1.0,
+    "mean_phase_deg": 21.6,
+    "phase_sd_deg": 23.3,
+    "mean_leakage": 13037806.793,
+    "max_leakage": 1000145678.098
+  },
+  "A4": {
+    "pass_min": 0.92,
+    "pass_max": 1.0,
+    "mean_phase_deg": 18.4,
+    "phase_sd_deg": 28.9,
+    "mean_leakage": 70263.396,
+    "max_leakage": 9014212.306
+  },
+  "B4": {
+    "pass_min": 0.918,
+    "pass_max": 1.0,
+    "mean_phase_deg": 19.2,
+    "phase_sd_deg": 27.5,
+    "mean_leakage": 6970.885,
+    "max_leakage": 882083.583
+  }
+}

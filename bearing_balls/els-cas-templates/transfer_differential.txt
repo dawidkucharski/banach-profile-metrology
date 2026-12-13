@@ -1,0 +1,22 @@
+== DIFFERENTIAL TRANSFER OPERATOR ==
+  A2: pass gain 0.79..1.00; phase 21.6+-23.3 deg; leakage mean 13037806.793 max 1000145678.098
+    k=10 a=20: gain=1.016 phase=2.4 leak=0.018
+    k=10 a=250: gain=0.999 phase=2.4 leak=0.000
+    k=20 a=20: gain=1.004 phase=4.8 leak=0.007
+    k=20 a=250: gain=0.998 phase=4.8 leak=0.001
+    k=30 a=20: gain=1.008 phase=7.2 leak=0.014
+    k=30 a=250: gain=0.996 phase=7.1 leak=0.001
+  A4: pass gain 0.92..1.00; phase 18.4+-28.9 deg; leakage mean 70263.396 max 9014212.306
+    k=10 a=20: gain=1.000 phase=2.5 leak=0.000
+    k=10 a=250: gain=1.000 phase=2.5 leak=0.000
+    k=20 a=20: gain=0.999 phase=5.0 leak=0.000
+    k=20 a=250: gain=0.999 phase=5.0 leak=0.000
+    k=30 a=20: gain=0.997 phase=7.5 leak=0.000
+    k=30 a=250: gain=0.997 phase=7.5 leak=0.000
+  B4: pass gain 0.92..1.00; phase 19.2+-27.5 deg; leakage mean 6970.885 max 882083.583
+    k=10 a=20: gain=1.000 phase=2.5 leak=0.000
+    k=10 a=250: gain=1.000 phase=2.5 leak=0.000
+    k=20 a=20: gain=0.999 phase=5.0 leak=0.000
+    k=20 a=250: gain=0.999 phase=5.0 leak=0.000
+    k=30 a=20: gain=0.997 phase=7.5 leak=0.000
+    k=30 a=250: gain=0.997 phase=7.5 leak=0.000
