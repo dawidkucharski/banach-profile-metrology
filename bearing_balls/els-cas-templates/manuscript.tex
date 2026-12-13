@@ -616,7 +616,7 @@ mutually consistent estimates (Fig.~\ref{fig:recon}): for ball 1 the
 amplitude-like descriptors imply $S_{\mathrm{tot}}=\SIrange{49}{64}{nm}$
 (RONq \SI{55}{nm}, Ra \SI{49}{nm}, $W^{1,2}$ \SI{64}{nm}) and for ball 2
 \SIrange{34}{45}{nm}, in agreement with the spectral-prior inversion of
-Sec.~\ref{sec:implications} (\SI{55}{nm} and \SI{36}{nm} for $p=2.5$).
+Sec.~\ref{sec:implications} (\SI{55}{nm} and \SI{35}{nm} for $p=2.0$).
 The order-sensitive descriptors (RONt, $L_\infty$, BV) imply higher
 values (\SIrange{87}{149}{nm} and \SIrange{54}{116}{nm}), consistent with
 the measured high-order content of Fig.~\ref{fig:spectral}, which exceeds
@@ -653,14 +653,38 @@ Fig.~\ref{fig:spheres} renders one feasible realisation of the spherical
 deviation map per ball, generated from the degree spectrum calibrated to
 the measured observable content (Gaussian coefficients, degrees $9\dots40$;
 the unobservable degrees $2\dots8$ and the absolute orientation are set to
-zero). Fig.~\ref{fig:spectrum_rec} closes the reconstruction loop: $N$
+zero). The displayed texture is validated against the measurements: with
+the calibrated model (slope $p=2.0$), \SIrange{88}{89}{\percent} of the
+observed per-order energies of the eight sessions fall inside the model's
+90\,\% prediction intervals, and the real equators carry relatively more
+energy at orders $33\dots40$ than a $p=2.5$ prior predicts, so the
+displayed roughness is genuine rather than a visual artefact.
+
+The construction of Fig.~\ref{fig:spheres} uses the measured roundness
+profiles only through their rotationally invariant content. Each retained
+session contributes the per-order energies of its revolution-averaged
+residual profile (Sec.~\ref{sec:spectral}); the session average of the
+squared filtered roundness calibrates $\hat S^2$ in
+Eq.~\eqref{eq:spectral}, and a Gaussian degree spectrum
+$E_\ell=C\ell^{-2}$ (the validated slope) is scaled to reproduce it.
+Because the mutual rotations of the measured equators are unknown --- the
+re-mounting was manual --- no orientation information is available, so
+the spherical-harmonic coefficients $a_{\ell m}$ are drawn as
+independent zero-mean Gaussians with variance $4\pi E_\ell/(2\ell+1)$ per
+mode, which is equivalent to sampling equators over uniformly random
+orientations and reproduces the measured per-order statistics by
+construction (the coverage check above). Degrees $2\dots8$ are set to
+zero. The maps are therefore feasible realisations of the measured form
+content, not point estimates of the actual surface; with an automated
+orientation stage, the measured rotations would replace the random-phase
+assumption and the remaining phases would close. Fig.~\ref{fig:spectrum_rec} closes the reconstruction loop: $N$
 random equators are reduced to per-order energies and the degree
 spectrum is recovered by regularised inversion --- the relative error
-falls from \SI{54}{\percent} at $N=8$ to \SI{24}{\percent} at
-$N=32$ and \SI{11}{\percent} at $N=128$ for ball 1
-(\SI{72}{\percent}, \SI{21}{\percent}, \SI{12}{\percent} for
+falls from \SI{58}{\percent} at $N=8$ to \SI{27}{\percent} at
+$N=32$ and \SI{13}{\percent} at $N=128$ for ball 1
+(\SI{70}{\percent}, \SI{26}{\percent}, \SI{13}{\percent} for
 ball 2), and the map built from the recovered spectrum reproduces the
-truth RMS to within \SI{6}{\percent}.
+truth RMS to within \SI{7}{\percent}.
 The rotationally invariant content of the sphere is therefore recoverable
 from a modest number of randomly oriented equators; what remains
 unobservable is the absolute orientation and the degree content
@@ -681,9 +705,9 @@ and the absolute orientation are unobservable and set to zero.}
 \includegraphics[width=0.62\linewidth]{fig_spectrum_recovery.pdf}
 \caption{Degree-spectrum recovery from $N$ random equators (regularised
 inversion, supplementary material); relative error for ball 1 (ball 2):
-\SI{54}{\percent} (\SI{72}{\percent}) at $N=8$,
-\SI{24}{\percent} (\SI{21}{\percent}) at $N=32$,
-\SI{11}{\percent} (\SI{12}{\percent}) at $N=128$.}
+\SI{58}{\percent} (\SI{70}{\percent}) at $N=8$,
+\SI{27}{\percent} (\SI{26}{\percent}) at $N=32$,
+\SI{13}{\percent} (\SI{13}{\percent}) at $N=128$.}
 \label{fig:spectrum_rec}
 \end{figure}
 

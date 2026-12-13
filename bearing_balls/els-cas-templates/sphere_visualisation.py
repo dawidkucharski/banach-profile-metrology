@@ -33,7 +33,7 @@ matplotlib.rcParams.update({
 OUT = Path(__file__).resolve().parent
 RNG = np.random.default_rng(20261212)
 L_MIN, L_MAX, K_MIN = 9, 40, 9
-P = 2.5
+P = 2.0   # degree-spectrum slope validated against the measured equators
 NTH, NPHI = 180, 360
 TH = np.linspace(0.0, np.pi, NTH)
 PH = np.linspace(0.0, 2 * np.pi, NPHI, endpoint=False)
@@ -161,6 +161,31 @@ def main() -> None:
                  f"RMS={res['recovered_map_rms_nm']:.1f} nm "
                  f"(truth {area_rms(realisation(E_true, 101)):.1f})")
 
+    # coverage validation of the model against the measured equators
+    spec = json.loads((OUT / "spectral_orders.json").read_text())
+    nk = len(ls)
+    res["coverage"] = {}
+    for b, labs, s2 in [(1, ["A2", "A3", "A4", "A5"], 1784.0),
+                        (2, ["B1", "B2", "B3", "B4"], 739.0)]:
+        w = 2 * K.sum(axis=0)
+        Et = degree_energies(s2, K)
+        Et_arr = np.array([Et[int(l)] for l in ls])
+        sig2 = Et_arr @ K.T
+        c = (RNG.standard_normal((20000, nk))
+             + 1j * RNG.standard_normal((20000, nk)))
+        c *= np.sqrt(sig2[None, :] / 2.0)
+        E = 2 * np.abs(c) ** 2
+        lo = np.percentile(E, 5, axis=0)
+        hi = np.percentile(E, 95, axis=0)
+        real = np.array([[spec[l]["coherent_amp_nm"][k - 2] ** 2 / 2
+                          for k in ls] for l in labs])
+        cov = float(np.mean((real >= lo) & (real <= hi)))
+        res["coverage"][f"ball {b}"] = round(cov, 3)
+        lines.append(f"  coverage ball {b}: {cov:.2f} of real per-order "
+                     f"energies inside the model 90% intervals (p={P})")
+    (OUT / "map_validation.json").write_text(
+        json.dumps(res["coverage"], indent=2))
+
     # 3D rotating views (for further usage, not in the manuscript)
     views = OUT / "3d_views"
     views.mkdir(exist_ok=True)
@@ -189,9 +214,20 @@ def main() -> None:
         ax3.set_xticks([-15, 0, 15])
         ax3.set_yticks([-15, 0, 15])
         ax3.set_zticks([-15, 0, 15])
-        ax3.set_xlabel("x (mm)")
-        ax3.set_ylabel("y (mm)")
-        ax3.set_zlabel("z (mm)")
+        ax3.tick_params(axis="both", labelsize=8, pad=-2)
+        # keep the sphere fully visible: no clipping, transparent panes,
+        # no grid, no axis lines crossing the surface
+        ax3.set_xlim(-19, 19)
+        ax3.set_ylim(-19, 19)
+        ax3.set_zlim(-19, 19)
+        ax3.grid(False)
+        for axis in (ax3.xaxis, ax3.yaxis, ax3.zaxis):
+            axis.set_pane_color((1.0, 1.0, 1.0, 0.0))
+            axis.line.set_color("none")
+            axis.line.set_visible(False)
+        ax3.set_xlabel("x (mm)", labelpad=6)
+        ax3.set_ylabel("y (mm)", labelpad=6)
+        ax3.set_zlabel("z (mm)", labelpad=6)
         ax3.set_title(f"{name}: deviations exaggerated "
                       f"$\\times${exaggeration / 1e3:.0f}k")
         mappable = cm.ScalarMappable(norm=norm, cmap="RdBu_r")

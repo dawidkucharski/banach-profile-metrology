@@ -1,12 +1,14 @@
 == SPHERE VISUALISATION ==
-  ball 1: realisation RMS=59.0 nm (seeded 101, p=2.5)
-  ball 2: realisation RMS=37.4 nm (seeded 202, p=2.5)
-  recovery ball 1 N=8: relative RMS error 53.54%
-  recovery ball 1 N=32: relative RMS error 24.14%
-  recovery ball 1 N=128: relative RMS error 11.22%
-  recovery ball 2 N=8: relative RMS error 72.06%
-  recovery ball 2 N=32: relative RMS error 20.77%
-  recovery ball 2 N=128: relative RMS error 12.35%
-  map from recovered spectrum (N=128, ball 1): RMS=55.4 nm (truth 59.0)
-  3D rotating view saved for ball 1 (90 frames, R=15 mm, exaggeration 23k)
-  3D rotating view saved for ball 2 (90 frames, R=15 mm, exaggeration 36k)
+  ball 1: realisation RMS=57.1 nm (seeded 101, p=2.0)
+  ball 2: realisation RMS=36.3 nm (seeded 202, p=2.0)
+  recovery ball 1 N=8: relative RMS error 58.12%
+  recovery ball 1 N=32: relative RMS error 26.87%
+  recovery ball 1 N=128: relative RMS error 13.34%
+  recovery ball 2 N=8: relative RMS error 69.94%
+  recovery ball 2 N=32: relative RMS error 26.05%
+  recovery ball 2 N=128: relative RMS error 13.34%
+  map from recovered spectrum (N=128, ball 1): RMS=53.4 nm (truth 57.1)
+  coverage ball 1: 0.88 of real per-order energies inside the model 90% intervals (p=2.0)
+  coverage ball 2: 0.89 of real per-order energies inside the model 90% intervals (p=2.0)
+  3D rotating view saved for ball 1 (90 frames, R=15 mm, exaggeration 24k)
+  3D rotating view saved for ball 2 (90 frames, R=15 mm, exaggeration 37k)
