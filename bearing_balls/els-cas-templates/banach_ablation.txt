@@ -1,0 +1,11 @@
+== BANACH DESCRIPTOR ABLATION ==
+  clean M1: mean rel RMSE 5.44%
+  clean M2: mean rel RMSE 7.13%
+  clean M3: mean rel RMSE 13.92%
+  clean M4: mean rel RMSE 8.31%
+  clean M5: mean rel RMSE 20.68%
+  noisy M1: mean rel RMSE 14.88%
+  noisy M2: mean rel RMSE 15.77%
+  noisy M3: mean rel RMSE 22.49%
+  noisy M4: mean rel RMSE 17.74%
+  noisy M5: mean rel RMSE 44.45%

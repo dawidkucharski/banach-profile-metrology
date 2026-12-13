@@ -1,0 +1,20 @@
+{
+  "calibration": {
+    "M1": {
+      "intercept": -0.0128,
+      "slope": 1.0004
+    },
+    "M2": {
+      "intercept": 0.5932,
+      "slope": 1.0008
+    },
+    "M3": {
+      "intercept": 2.2085,
+      "slope": 1.0015
+    },
+    "M4": {
+      "intercept": 1.1316,
+      "slope": 1.0011
+    }
+  }
+}
