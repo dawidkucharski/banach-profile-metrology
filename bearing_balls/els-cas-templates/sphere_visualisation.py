@@ -223,8 +223,8 @@ def main() -> None:
         ax3.grid(False)
         for axis in (ax3.xaxis, ax3.yaxis, ax3.zaxis):
             axis.set_pane_color((1.0, 1.0, 1.0, 0.0))
-            axis.line.set_color("none")
-            axis.line.set_visible(False)
+            axis.line.set_color("#8a8a8a")
+            axis.line.set_visible(True)
         ax3.set_xlabel("x (mm)", labelpad=6)
         ax3.set_ylabel("y (mm)", labelpad=6)
         ax3.set_zlabel("z (mm)", labelpad=6)
