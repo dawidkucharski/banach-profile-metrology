@@ -1,0 +1,11 @@
+== REVIEW RESPONSE: OBSERVABILITY ==
+  w_l (l=9..40): min=0.3524 at l=10, w_40=0.8574
+  ball 1: Q=1784 nm^2 -> 42.2 <= S_obs <= 71.2 nm (w_min=0.3524, conservative w_max=1)
+  ball 2: Q=739 nm^2 -> 27.2 <= S_obs <= 45.8 nm (w_min=0.3524, conservative w_max=1)
+  ball 1: CV(R^2)=0.65 (boot 95% CI 0.02-1.28), N(10%)=42, N(5%)=169
+  ball 2: CV(R^2)=0.37 (boot 95% CI 0.07-0.54), N(10%)=14, N(5%)=55
+  L=20: rank=12, cond=3.3e+00
+  L=30: rank=22, cond=4.8e+00
+  L=40: rank=32, cond=6.2e+00
+  L=60: rank=52, cond=8.4e+00
+  L=80: rank=72, cond=1.0e+01
