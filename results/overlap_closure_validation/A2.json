@@ -1,0 +1,26 @@
+{
+  "session": "A2",
+  "n_sweeps": 2,
+  "per_sweep": [
+    {
+      "sweep": 3,
+      "median_abs_nm": 59.34,
+      "mean_abs_nm": 138.71,
+      "rms_nm": 206.71,
+      "bias_nm": 111.87,
+      "n_bins": 40
+    },
+    {
+      "sweep": 5,
+      "median_abs_nm": 63.97,
+      "mean_abs_nm": 62.88,
+      "rms_nm": 67.68,
+      "bias_nm": 62.01,
+      "n_bins": 40
+    }
+  ],
+  "rms_mean_nm": 137.2,
+  "rms_median_nm": 137.2,
+  "rms_p90_nm": 192.8,
+  "rms_max_nm": 206.7
+}

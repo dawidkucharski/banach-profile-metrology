@@ -1,0 +1,88 @@
+{
+  "A2": {
+    "session": "A2",
+    "ball": 1,
+    "circular": {
+      "n": 1,
+      "R": 1.0,
+      "circular_mean_deg": 175.0,
+      "circular_sd_deg": -0.0
+    }
+  },
+  "A3": {
+    "session": "A3",
+    "ball": 1,
+    "circular": {
+      "n": 6,
+      "R": 0.513,
+      "circular_mean_deg": -122.5,
+      "circular_sd_deg": 66.2
+    }
+  },
+  "A4": {
+    "session": "A4",
+    "ball": 1,
+    "circular": {
+      "n": 6,
+      "R": 0.302,
+      "circular_mean_deg": -147.2,
+      "circular_sd_deg": 88.6
+    }
+  },
+  "A5": {
+    "session": "A5",
+    "ball": 1,
+    "circular": {
+      "n": 6,
+      "R": 0.176,
+      "circular_mean_deg": 17.6,
+      "circular_sd_deg": 106.8
+    }
+  },
+  "B1": {
+    "session": "B1",
+    "ball": 2,
+    "circular": {
+      "n": 6,
+      "R": 0.321,
+      "circular_mean_deg": -117.3,
+      "circular_sd_deg": 86.3
+    }
+  },
+  "B2": {
+    "session": "B2",
+    "ball": 2,
+    "circular": {
+      "n": 3,
+      "R": 0.361,
+      "circular_mean_deg": -152.4,
+      "circular_sd_deg": 81.7
+    }
+  },
+  "B3": {
+    "session": "B3",
+    "ball": 2,
+    "circular": {
+      "n": 10,
+      "R": 0.116,
+      "circular_mean_deg": -105.7,
+      "circular_sd_deg": 119.0
+    }
+  },
+  "B4": {
+    "session": "B4",
+    "ball": 2,
+    "circular": {
+      "n": 10,
+      "R": 0.27,
+      "circular_mean_deg": -146.1,
+      "circular_sd_deg": 92.7
+    }
+  },
+  "variance_components_Ra": {
+    "sd_total_nm": 6.9,
+    "sd_within_ball_nm": 5.5,
+    "var_between_ball_nm2": 18.1,
+    "note": "between-session sd includes genuine equator variation and re-mounting effects, which this design cannot separate"
+  }
+}

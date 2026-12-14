@@ -1,0 +1,42 @@
+{
+  "session": "A5",
+  "n_sweeps": 4,
+  "per_sweep": [
+    {
+      "sweep": 2,
+      "median_abs_nm": 66.87,
+      "mean_abs_nm": 105.65,
+      "rms_nm": 134.36,
+      "bias_nm": 40.91,
+      "n_bins": 40
+    },
+    {
+      "sweep": 3,
+      "median_abs_nm": 24.03,
+      "mean_abs_nm": 27.07,
+      "rms_nm": 32.02,
+      "bias_nm": 3.21,
+      "n_bins": 40
+    },
+    {
+      "sweep": 4,
+      "median_abs_nm": 25.9,
+      "mean_abs_nm": 26.44,
+      "rms_nm": 31.61,
+      "bias_nm": 1.65,
+      "n_bins": 40
+    },
+    {
+      "sweep": 5,
+      "median_abs_nm": 24.32,
+      "mean_abs_nm": 25.45,
+      "rms_nm": 31.41,
+      "bias_nm": 12.03,
+      "n_bins": 40
+    }
+  ],
+  "rms_mean_nm": 57.4,
+  "rms_median_nm": 31.8,
+  "rms_p90_nm": 103.7,
+  "rms_max_nm": 134.4
+}

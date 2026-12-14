@@ -1,0 +1,260 @@
+%% Supplementary material (single file) for the Measurement manuscript
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[british]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[numbers]{natbib}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\title[mode=title]{Supplementary material: Spherical form inference from
+equatorial profiles --- experimental transfer operators, observability
+limits and uncertainty-aware spectral inversion}
+\shorttitle{Supplementary material}
+\shortauthors{Anonymous}
+
+\maketitle
+
+\section{Computing infrastructure and execution log}
+\label{sec:compute}
+
+All processing runs on a fixed code revision of the pipeline
+(Python~3.9, NumPy, pandas, SciPy) with deterministic seeds and versioned
+outputs. The chain-characterisation evaluations are independent per
+order, which makes them embarrassingly parallel; they are distributed
+over worker processes on a dedicated numerical backend (Ubuntu 22.04,
+\SI{6}{}-core/\SI{12}{}-thread Xeon, \SI{32}{GB} RAM) connected to the
+primary workstation (macOS, \SI{12}{}-core/\SI{24}{}-thread,
+\SI{128}{GB} RAM) by Gigabit Ethernet. Execution records:
+
+\begin{itemize}
+\item Single-session transfer extension, orders 41--160 (120 evaluations):
+  \SI{60}{s} wall-clock; amplitude/phase checks: \SI{30}{s}.
+\item Eight-session operator characterisation (1272 evaluations):
+  \SI{750}{s} wall-clock.
+\item Differential paired-injection characterisation, three sessions
+  ($3\times165$ evaluations): \SI{596}{s} wall-clock.
+\item Closure-drift scenarios (eight sessions $\times$ six assumptions
+  $\times$ Monte Carlo): \SI{136}{s} wall-clock.
+\item Sphere visualisation and 3D renders: executed on the backend.
+\end{itemize}
+
+The identical pipeline on both machines reproduces the baseline
+descriptors to the last reported digit (mean-profile RONq
+\SI{29.23}{nm} for session A4). Machine names (``Aurora'', ``Fujitsu''),
+code revision, run logs and seed assignments are recorded in the public
+reproducibility package (release `journal-v1.0', not anonymised).
+
+\section{Three-dimensional renderings}
+\label{sec:render}
+
+Fig.~\ref{fig:spheres3d} renders the feasible spherical deviation
+realisations of Fig.~6 of the main manuscript in three dimensions
+(visual exaggeration $\times24\,000$ and $\times37\,000$, grey axes in
+mm, colour scale in nm). The pattern shown is one feasible realisation,
+not the actual surface orientation; degrees $2\dots8$ are unobservable
+and set to zero.
+
+\begin{figure}[pos=!t]
+\centering
+\begin{minipage}{0.46\linewidth}\centering
+\includegraphics[width=\linewidth]{3d_views/ball1_sphere_3d_az000.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\includegraphics[width=\linewidth]{3d_views/ball2_sphere_3d_az000.pdf}
+\end{minipage}
+\caption{Three-dimensional renderings of one feasible realisation per
+ball; visual exaggeration and scales declared in each panel.}
+\label{fig:spheres3d}
+\end{figure}
+
+\section{Session-specific transfer curves}
+\label{sec:transfercurves}
+
+Fig.~\ref{fig:alltransfer} shows the differential energy gain per session
+(paired injection, \SI{100}{nm}, orders 2--160). Well-registered
+sessions keep $0.92\le G_k\le1.00$ across the pass band; session A2
+shows six near-zero-response orders, consistent with its registration
+anomaly (Table 3 of the main manuscript).
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_transfer_differential.pdf}
+\caption{Differential response per session: gain (top), phase (middle),
+relative cross-order leakage (bottom).}
+\label{fig:alltransfer}
+\end{figure}
+
+\section{Closure-drift scenario tables}
+\label{sec:closurescen}
+
+Table~\ref{tab:closurescen} lists the Type B contribution of mean Ra for
+residual per-revolution drift standard uncertainties of 25, 50, 100,
+250, 500 and \SI{1000}{nm} (Monte Carlo, $M=2000$ per session and
+scenario). The \SI{100}{nm} baseline matches the published uncertainty
+budgets and is adopted as a nominal working value.
+
+\begin{table}[!t]
+\caption{Type B contribution of mean Ra (nm) per drift scenario.}
+\label{tab:closurescen}
+\begin{tabular}{lcccccc}
+\toprule
+Session & 25 & 50 & 100 & 250 & 500 & 1000 \\
+\midrule
+A2 & 2.1 & 3.0 & 6.8 & 20.3 & 48.6 & 102.5 \\
+A3 & 1.9 & 2.2 & 3.3 & 12.5 & 32.3 & 73.7 \\
+A4 & 1.3 & 1.6 & 3.7 & 13.8 & 32.1 & 72.6 \\
+A5 & 1.2 & 1.5 & 3.9 & 13.5 & 34.3 & 74.5 \\
+B1 & 1.1 & 1.5 & 4.0 & 14.4 & 32.7 & 74.3 \\
+B2 & 0.9 & 1.8 & 5.3 & 18.5 & 42.0 & 83.3 \\
+B3 & 1.2 & 1.6 & 3.1 & 11.1 & 29.6 & 62.2 \\
+B4 & 0.9 & 1.4 & 3.1 & 12.8 & 30.2 & 63.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent validation populations}
+\label{sec:populations}
+
+Nine synthetic families outside the calibration model: power-law Gaussian
+spectra (slopes 2.0, 3.5), a broken power law, low-degree-dominated and
+high-degree-rich forms, a single-degree harmonic, a spectral peak pair, a
+capped spectrum, and an axisymmetric family ($m\le2$ only). For each
+family, Table~\ref{tab:pops} gives the rotation-averaged observable
+content bias of $\hat Q_8$ and the degree-recovery error versus the
+number of equators.
+
+\begin{table}[!t]
+\caption{Observable-fraction and recovery errors of the validation
+families.}
+\label{tab:pops}
+\begin{tabular}{lcccc}
+\toprule
+Family & observable fraction & $|\mathrm{bias}|_{\max}$ (nm$^2$) &
+rel. error $N=4$ & rel. error $N=256$ \\
+\midrule
+PL20 & 1.00 & 14 & 0.79 & 0.11 \\
+PL35 & 1.00 & 25 & 0.60 & 0.10 \\
+BRK & 1.00 & 15 & 0.71 & 0.10 \\
+LOW & 1.00 & 30 & 0.58 & 0.09 \\
+HIGH & 1.00 & 16 & 0.97 & 0.14 \\
+SD20 & 0.71 & 30 & 0.69 & 0.32 \\
+PEAK & 0.77 & 28 & 0.84 & 0.35 \\
+CAP & 1.00 & 12 & 0.87 & 0.12 \\
+ANISO & 0.00 & 0 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Descriptor ablation}
+\label{sec:ablation}
+
+Table~\ref{tab:ablation} reports the descriptor-based estimation of the
+observable RMS across models M1--M5 (definitions in Sec.~4.9 of the main
+manuscript), with and without simulated measurement noise.
+
+\begin{table}[!t]
+\caption{Mean relative RMSE (\%) of the ablation models.}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+Model & clean & noisy \\
+\midrule
+M1 RONq & 5.4 & 14.9 \\
+M2 amplitude descriptors & 7.1 & 15.8 \\
+M3 Banach gradient descriptors & 13.9 & 22.5 \\
+M4 combined & 8.3 & 17.7 \\
+M5 full order spectrum & 20.7 & 44.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Estimator variance: population vs fixed surface}
+\label{sec:variance}
+
+For an ensemble of Gaussian random surfaces the variance of
+$q=\sum_{k\ge9}2|c_k|^2$ is $4\sum_k\sigma_k^4$; for random orientations
+of one fixed surface, Monte Carlo over 5000 great circles of the ball-1
+calibration gives a \num{1.48}-fold larger variance
+(\SI{346290}{nm^4} vs \SI{233463}{nm^4}); both experiments are
+distinguished in the planning statement of the main manuscript
+(\texttt{fixed\_surface\_variance.json}).
+
+\section{Registration, closure and variance-component diagnostics}
+\label{sec:diagnostics}
+
+Table~\ref{tab:circular} reports circular statistics (mean direction,
+resultant length $R$, circular standard deviation) of the best pairwise
+angular shifts per session that register its revolutions onto the
+reference. A resultant length $R\le0.5$ for seven of the eight sessions
+shows that a single best shift explains little of the per-order phase
+structure; the circular standard deviations of
+\SIrange{66}{119}{\degree} quantify the revolution-to-revolution
+registration scatter. Session A2 retains only one retained-revolution
+pair, so its statistics are trivially concentrated.
+
+\begin{table}[!t]
+\caption{Circular statistics of the best pairwise registration shifts.}
+\label{tab:circular}
+\begin{tabular}{lccc}
+\toprule
+Session & mean direction (\si{\degree}) & $R$ & circular sd (\si{\degree}) \\
+\midrule
+A2 & 175 & 1.00 & 0 \\
+A3 & $-122$ & 0.51 & 66 \\
+A4 & $-147$ & 0.30 & 89 \\
+A5 & 18 & 0.18 & 107 \\
+B1 & $-117$ & 0.32 & 86 \\
+B2 & $-152$ & 0.36 & 82 \\
+B3 & $-106$ & 0.12 & 119 \\
+B4 & $-146$ & 0.27 & 93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:overlap} gives the empirical closure-residual check from
+the \SI{40}{\degree} sector that every revolution re-measures within
+itself: after the linear closure correction, the two passes are compared
+in \SI{1}{\degree} bins and the median absolute per-bin height
+difference (median over bins, median over sweeps) and the RMS of the
+per-bin differences (mean over sweeps, maximum) are reported. The
+largest values coincide with warm-up revolutions that also carry the
+largest closure drifts.
+
+\begin{table}[!t]
+\caption{Empirical overlap-sector agreement after closure correction.}
+\label{tab:overlap}
+\begin{tabular}{lcccc}
+\toprule
+Session & sweeps & median abs. (nm) & RMS mean (nm) & RMS max (nm) \\
+\midrule
+A2 & 2 & 61.7 & 137.2 & 206.7 \\
+A3 & 4 & 27.1 & 88.6 & 137.1 \\
+A4 & 4 & 19.4 & 42.2 & 63.7 \\
+A5 & 4 & 25.1 & 57.4 & 134.4 \\
+B1 & 4 & 26.3 & 68.9 & 165.8 \\
+B2 & 3 & 28.2 & 39.5 & 50.9 \\
+B3 & 5 & 27.9 & 75.5 & 144.8 \\
+B4 & 5 & 21.1 & 76.0 & 167.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A variance-component decomposition of mean-profile Ra across the eight
+sessions gives a total between-session standard deviation of
+\SI{6.9}{nm}, a within-ball (four sessions per ball) standard
+deviation of \SI{5.5}{nm} and a between-ball variance of
+\SI{18}{nm^2}; because each session selects a different material
+equator, the within-ball component confounds genuine equator-to-equator
+variation with re-mounting effects and cannot be separated with the
+present design.
+
+\end{document}

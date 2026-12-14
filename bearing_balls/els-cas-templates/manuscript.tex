@@ -282,11 +282,28 @@ drift term is a conditional modelling assumption, not an empirically
 validated bound: repeating the Monte Carlo with per-revolution residual
 drift standard uncertainties of 25, 50, 100, 250, 500 and
 \SI{1000}{nm} scales the Type B contribution of mean Ra from
-\SIrange{1.1}{2.1}{nm} to \SIrange{62}{102}{nm} across sessions
+\SIrange{0.9}{2.1}{nm} to \SIrange{62}{102}{nm} across sessions
 (supplementary material); the \SI{100}{nm} baseline is adopted as a
-nominal working value. The between-session component is treated as
+nominal working value. An independent empirical check is provided by
+the \SI{40}{\degree} sector of every revolution that is re-measured
+within the same revolution: after the linear closure correction, the
+two passes of that sector agree to a median absolute per-bin
+(\SI{1}{\degree}) height difference of \SI{25.9}{nm} across the 31
+retained revolutions (interquartile range
+\SIrange{21.8}{42.8}{nm}; maximum \SI{127}{nm} in the warm-up
+revolutions, which also carry the largest closure drifts), with a mean
+per-sweep bias of \SI{4.6}{nm}. The empirical residual scale therefore
+supports the \SI{100}{nm} baseline as conservative for thermally
+settled revolutions. The between-session component is treated as
 intermediate
-precision~\cite{iso5725}.
+precision~\cite{iso5725}. However, because each session selects a
+different material equator, between-session variability confounds
+genuine equator-to-equator variation with re-mounting effects: a
+decomposition of mean-profile Ra gives a total between-session standard
+deviation of \SI{6.9}{nm}, a within-ball standard deviation of
+\SI{5.5}{nm} and a between-ball variance of \SI{18}{nm^2}, and the first
+two components cannot be separated with the present experimental
+design.
 
 \begin{table}[pos=!t]
 \caption{Per-input Type B contributions, session A4 (nm).}
@@ -329,34 +346,16 @@ see the supplementary material.
 \subsection{Computing infrastructure and reproducibility}
 \label{sec:compute}
 
-All processing runs on a fixed code revision of the pipeline
-(Python~3.9, NumPy, pandas, SciPy) with deterministic seeds and versioned
-outputs, so every reported number can be regenerated from the raw frame
-data alone. The chain-characterisation evaluations of
-Sec.~\ref{sec:operator} are independent per order, which makes them
-embarrassingly parallel: the 120 extension evaluations (orders
-$41\dots160$) plus the amplitude and phase checks are distributed over
-twelve worker processes on a dedicated numerical backend (Ubuntu 22.04,
-\SI{6}{}-core/\SI{12}{}-thread Xeon, \SI{32}{GB} RAM) connected to the
-primary workstation (macOS, \SI{12}{}-core/\SI{24}{}-thread,
-\SI{128}{GB} RAM) by Gigabit Ethernet; the 120 extension evaluations
-complete in \SI{60}{s} wall-clock time and the amplitude and phase checks
-in \SI{30}{s}. The workstation thereby remains
-available for analysis and typesetting while the backend computes, and
-the same architecture scales to the larger campaigns planned with the
-automated orientation stage without any change to the numerical core.
-The eight-session operator characterisation (1272 full-chain
-evaluations) completes in \SI{750}{s} wall-clock time on the backend.
-Because each evaluation is independent, distributing the sweep introduces
-no aggregation or rounding differences: running the identical pipeline on
-both machines reproduces the baseline descriptors to the last reported
-digit (mean-profile RONq \SI{29.23}{nm} for session A4), which validates
-cross-machine repeatability and reproducibility of the numerical core.
-The machines are the workstation ``Aurora'' (macOS) and the numerical
-backend ``Fujitsu'' (Ubuntu 22.04); their full configuration, the code
-revision, run logs and seed assignments are recorded in the public
-reproducibility package accompanying this article (release
-`journal-v1.0', not anonymised).
+All processing runs on a fixed, deterministic code revision, and every
+reported number can be regenerated from the raw frame data. The
+chain-characterisation evaluations are independent per order and are
+distributed over a dedicated numerical backend so that the primary
+workstation remains free for analysis and typesetting; the identical
+pipeline on two independent machines reproduces the baseline descriptors
+to the last reported digit (mean-profile RONq \SI{29.23}{nm}, session
+A4). Hardware configuration, execution timings, run logs and seed
+assignments are documented in the supplementary material and in the
+public reproducibility package (release `journal-v1.0', not anonymised).
 
 \section{Results}
 \label{sec:results}
@@ -482,8 +481,11 @@ attributed to angular misregistration or specimen slip without a uniquely
 established physical origin. Across sessions, the standard deviation of
 the best pairwise circular shifts is \SIrange{99}{166}{\degree} (A2's
 single pair: \SI{175}{\degree}), so revolution-to-revolution angular
-registration scatters by of the order of \SI{100}{\degree}; this jitter is
-the concrete mechanism behind the coherence losses of
+registration scatters by of the order of \SI{100}{\degree}. Circular
+statistics of the best shifts quantify this further: the resultant length
+is $R\le0.5$ for seven of the eight sessions and the circular standard
+deviation is \SIrange{66}{119}{\degree}, so a single best shift explains
+little of the per-order phase structure. This jitter is the concrete mechanism behind the coherence losses of
 Fig.~\ref{fig:spectral} and the target of the automated orientation
 stage. Coherence diagnostics of this kind are direct
 probes of how much of the nominal ``same equatorial profile'' is actually
@@ -690,9 +692,7 @@ Monte Carlo (zero-bias verification, supplementary material).}
 \end{figure}
 
 Fig.~\ref{fig:spheres} renders one feasible realisation of the spherical
-deviation map per ball, together with a three-dimensional rendering of
-the same realisation (the visual exaggeration of the renderings is
-declared in the caption), generated from the degree spectrum calibrated to
+deviation map per ball, generated from the degree spectrum calibrated to
 the measured observable content (Gaussian coefficients, degrees $9\dots40$;
 the unobservable degrees $2\dots8$ and the absolute orientation are set to
 zero). The displayed texture is validated against the measurements: with
@@ -734,21 +734,14 @@ $2\dots8$.
 
 \begin{figure}[pos=!t]
 \centering
-\includegraphics[width=0.95\linewidth]{fig_sphere_maps.pdf}\\[4pt]
-\begin{minipage}{0.46\linewidth}\centering
-\includegraphics[width=\linewidth]{3d_views/ball1_sphere_3d_az000.pdf}
-\end{minipage}\hfill
-\begin{minipage}{0.46\linewidth}\centering
-\includegraphics[width=\linewidth]{3d_views/ball2_sphere_3d_az000.pdf}
-\end{minipage}
+\includegraphics[width=0.95\linewidth]{fig_sphere_maps.pdf}
 \caption{Feasible spherical deviation maps (degrees $9\dots40$) consistent
-with the measured observable content of each ball: latitudinal deviation
-maps (top) and three-dimensional renderings of the same realisations
-(bottom; visual exaggeration $\times24\,000$ and $\times37\,000$, grey
-axes in mm). One Gaussian realisation each (seeds in the reproducibility
-package); the pattern shown is one feasible realisation, not the actual
-surface orientation, and degrees $2\dots8$ are unobservable and set to
-zero.}
+with the measured observable content of each ball: one Gaussian
+realisation each (seeds in the reproducibility package); the pattern
+shown is one feasible realisation, not the actual surface orientation,
+and degrees $2\dots8$ are unobservable and set to zero.
+Three-dimensional renderings of the same realisations are provided in
+the supplementary material.}
 \label{fig:spheres}
 \end{figure}
 
@@ -773,8 +766,8 @@ and high-degree-rich forms, a single-degree harmonic, a spectral peak
 pair, a capped spectrum, and an axisymmetric family whose energy is
 confined to orders $m\le2$. In every family the rotation-averaged
 observable content $\hat Q_8$ is recovered without meaningful bias
-(bias $\le\SI{18}{nm^2}$ against $Q_8$ values of
-\SIrange{1268}{1784}{nm^2}) across equators counts $N=4\dots256$. The
+(bias $\le\SI{30}{nm^2}$ against $Q_8$ values up to
+\SI{1784}{nm^2}) across equators counts $N=4\dots256$. The
 axisymmetric family demonstrates the null space concretely: none of its
 energy reaches circular orders $9\dots40$ (observable fraction 0), so
 identical filtered equatorial statistics coexist with arbitrarily

@@ -1,0 +1,10 @@
+== REMAINING REVIEW ANALYSES (circular registration + variance components) ==
+  A2 (ball 1): circular shift R=1.0, mean 175.0 deg, sd -0.0 deg (1 pairs)
+  A3 (ball 1): circular shift R=0.513, mean -122.5 deg, sd 66.2 deg (6 pairs)
+  A4 (ball 1): circular shift R=0.302, mean -147.2 deg, sd 88.6 deg (6 pairs)
+  A5 (ball 1): circular shift R=0.176, mean 17.6 deg, sd 106.8 deg (6 pairs)
+  B1 (ball 2): circular shift R=0.321, mean -117.3 deg, sd 86.3 deg (6 pairs)
+  B2 (ball 2): circular shift R=0.361, mean -152.4 deg, sd 81.7 deg (3 pairs)
+  B3 (ball 2): circular shift R=0.116, mean -105.7 deg, sd 119.0 deg (10 pairs)
+  B4 (ball 2): circular shift R=0.27, mean -146.1 deg, sd 92.7 deg (10 pairs)
+  mean-profile Ra variance components: total sd 6.9 nm, within-ball sd 5.5 nm, between-ball var 18 nm^2 (equator/remount confounded)

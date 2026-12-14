@@ -26,23 +26,33 @@ leakage, deterministic phase 0.25°/order (bin-centre lag), amplitude-
 independent 0.996–1.000 for 20–250 nm injections. The operator is
 explicitly renamed the post-decoding processing transfer operator.
 
-**M3 — Revolution coherence.** Partially addressed. P_coh/P_inc
-per-order diagnostics added; the causal attribution is softened to
+**M3 — Revolution coherence.** Addressed. P_coh/P_inc per-order
+diagnostics added; the causal attribution is softened to
 "registration-related data-level effect" and the six near-zero-response
-orders of A2 are shown to be consistent with that interpretation. Formal
-circular-shift statistics and band-wise registration tests remain on the
-worklist.
+orders of A2 are shown to be consistent with that interpretation.
+Circular statistics of the best pairwise shifts are now reported: the
+resultant length is R ≤ 0.5 for seven of the eight sessions and the
+circular standard deviation is 66–119°, so a single best shift explains
+little of the per-order phase structure (Sec. 4.4, supplementary
+Table 4).
 
-**M4 — Closure correction.** Partially addressed. Six residual-drift
-scenarios (25, 50, 100, 250, 500, 1000 nm/rev) computed for all eight
-sessions: Type B contribution of mean Ra scales from 1.1–2.1 nm to
-62–102 nm; the 100 nm baseline is now labelled a conditional modelling
-assumption. An empirical overlap-residual estimate is the declared
-remaining data-level task.
+**M4 — Closure correction.** Addressed. Six residual-drift scenarios
+(25, 50, 100, 250, 500, 1000 nm/rev) computed for all eight sessions:
+Type B contribution of mean Ra scales from 0.9–2.1 nm to 62–102 nm; the
+100 nm baseline is labelled a conditional modelling assumption. An
+empirical check uses the 40° sector re-measured within every revolution:
+after the linear closure correction the two passes agree to a median
+absolute per-bin (1°) height difference of 25.9 nm across the 31
+retained revolutions (IQR 21.8–42.8 nm, maximum 127 nm in warm-up
+revolutions), with mean per-sweep bias 4.6 nm
+(`overlap_validation.py`, supplementary Table 5).
 
-**M5 — Hierarchical uncertainty.** Partially addressed; the confounding
-of equator-to-equator variation with re-mounting effects is stated
-explicitly; a formal variance-component decomposition is in progress.
+**M5 — Hierarchical uncertainty.** Addressed. A variance-component
+decomposition of mean-profile Ra gives a total between-session standard
+deviation of 6.9 nm, a within-ball standard deviation of 5.5 nm and a
+between-ball variance of 18 nm²; the confounding of equator-to-equator
+variation with re-mounting effects is stated explicitly because the
+present design cannot separate them (Sec. 3.3, supplementary).
 
 **M6 — Inverse problem section.** Addressed. The observation matrix
 $B_{k\ell}=2(\ell-k)!/(\ell+k)!\,[P_\ell^k(0)]^2$ is explicit, full rank

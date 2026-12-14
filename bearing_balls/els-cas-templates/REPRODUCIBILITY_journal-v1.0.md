@@ -50,6 +50,21 @@ tmux new-session -d -s transfer-ext \
 - Remote logs: `extension.log`, `linearity.log` (retrieved to Aurora as
   `bearing_balls/els-cas-templates/{extension,linearity}.log`).
 
+### Sphere visualisation and reconstruction figures (Fujitsu)
+
+The 3D rendering pipeline (heavy matplotlib CPU load) runs on the backend
+so Aurora stays free:
+
+```bash
+ssh dawid@192.168.2.2
+cd ~/research/interfero-journal/runs/visualisation-20261213
+tmux new-session -d -s vis "MPLBACKEND=Agg python3 sphere_visualisation.py"
+# inputs: sphere_visualisation.py, spectral_orders.json
+# outputs retrieved to bearing_balls/els-cas-templates/:
+#   fig_sphere_maps.pdf, fig_spectrum_recovery.pdf,
+#   sphere_visualisation.{json,txt}, map_validation.json, 3d_views/
+```
+
 ## Local scripts
 
 ```bash
