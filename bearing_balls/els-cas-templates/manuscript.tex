@@ -15,11 +15,12 @@
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
 
-\shorttitle{Spherical form from equatorial profiles}
+\shorttitle{Spherical form inference from equatorial profiles}
 \shortauthors{Anonymous}
 
-\title[mode=title]{Spherical form from equatorial profiles: uncertainty,
-observability limits and an experimental transfer operator}
+\title[mode=title]{Spherical form inference from equatorial profiles:
+experimental transfer operators, observability limits and
+uncertainty-aware spectral inversion}
 
 % Author block withheld for double-blind review.
 % \author[1]{...}
@@ -29,21 +30,27 @@ observability limits and an experimental transfer operator}
 Spherical-form inference from equatorial profiles measured at unknown
 specimen orientations is studied with an interferometric campaign on two
 \qty{30}{mm} alumina bearing balls (eight sessions, four per ball). The
-complete processing chain --- radial excess-fraction decoding, closure
-correction, removal of circular orders 1--8, spline smoothing and
-revolution averaging --- is characterised as a measurement operator by
-injecting synthetic harmonics of orders 2--160: the chain suppresses orders
-1--8 and passes orders 9--160 with near-unit gain. The ideal great-circle
-observability relation is re-derived and verified for orthonormal
-spherical harmonics: degrees 2--8 form a fundamental null space, and
-ideally filtered equators alone cannot bound the total RMS spherical-form
-deviation. Session-level uncertainty, per-order spectral reproducibility,
-revolution coherence and closure-drift diagnostics identify registration
-and re-mounting effects as the limiting factors and calibrate the sample
-sizes required for rotation-averaged estimation. The results provide the
-experimental and theoretical foundation for estimating three-dimensional
-spherical form from two-dimensional equatorial profiles at unknown
-orientations.
+post-decoding processing chain --- radial excess-fraction decoding,
+closure correction, removal of circular orders 1--8, spline smoothing and
+revolution averaging --- is characterised by paired positive--negative
+harmonic injection: the differential estimator gives gains 0.92--1.00
+across orders 9--160 for the well-registered sessions, with no measurable
+cross-order leakage and a deterministic phase advance of
+\SI{0.25}{\degree} per order. The great-circle observability relation is
+re-derived and verified: degrees 2--8 form a fundamental null space, and
+a prior-free bound confines the observable-band spherical RMS to
+\SIrange{42}{71}{nm} (ball 1) and \SIrange{27}{46}{nm} (ball 2).
+Revolution-coherence diagnostics, closure-drift scenarios and a
+hierarchical uncertainty treatment identify registration as the limiting
+factor and classify the residual-drift term as a conditional modelling
+assumption. Independent simulation populations and a descriptor ablation
+validate the inference: the rotation-averaged observable content is
+recovered without bias across nine spherical-form families, and amplitude
+descriptors alone suffice for its estimation. The results establish a
+three-level inference hierarchy --- prior-free bounds, regularised
+spectral inversion and conditional surface modelling --- as the
+operational basis for estimating spherical form from two-dimensional
+equatorial profiles.
 \end{abstract}
 
 \begin{keywords}
@@ -234,18 +241,27 @@ profile~\cite{kucharski2026gradient}. The measurand is the descriptor set
 of the processed residual equatorial profile in the sense of the
 VIM~\cite{vim}, not unrestricted roundness or spherical-form assessments.
 
-\subsection{Experimental transfer operator}
+\subsection{Post-decoding processing transfer operator}
 \label{sec:operator}
 
-The complete chain is characterised by injecting a synthetic circular
-harmonic of order $k$ and amplitude $A=\SI{100}{nm}$ into the decoded
-height sequence before processing and measuring the induced change in the
-revolution-averaged descriptors:
+The operator is characterised by paired positive--negative harmonic
+injection into the decoded height sequence (downstream of EFM phase
+decoding, so optical acquisition and decoding are outside the
+characterised stage). With $F$ the complete implemented pipeline, the
+differential profile response to the injected harmonic
+$s_k=A\sin(k\theta)$ is
 \begin{equation}
-\Gamma_k = \frac{2}{A^2}\left(\mathrm{RONq}_k^2 - \mathrm{RONq}_0^2\right),
+\Delta y_k=\frac{F(x+s_k)-F(x-s_k)}{2},
+\qquad
+G_k^2=\frac{\mathrm{RMS}(\Delta y_k)^2}{A^2/2},
 \label{eq:gain}
 \end{equation}
-which equals unity for an ideal all-pass filter at a single order.
+and the complex Fourier response is $H_{jk}=\widehat{\Delta y_k}(j)/\widehat{s_k}(k)$;
+the diagonal $H_{kk}$ characterises same-order transmission (amplitude
+and phase), the off-diagonal terms cross-order leakage, and $G_k$ the
+energy gain. For a linear operator the paired construction cancels the
+baseline cross term that contaminates the difference-of-squared-RMS
+estimator used in earlier drafts.
 
 \subsection{Uncertainty model}
 \label{sec:unc}
@@ -261,8 +277,15 @@ stage-angle offset \SI{0.0003}{\degree}, per-frame jitter
 \SI{3e-4}{\degree} and residual closure drift \SI{100}{nm} per revolution;
 quadratic combination assumes independence. Table~\ref{tab:typeb} gives
 the per-input decomposition for session A4: the residual closure drift,
-not the height scale, dominates the Type B contribution. The
-between-session component is treated as intermediate
+not the height scale, dominates the Type B contribution. The residual
+drift term is a conditional modelling assumption, not an empirically
+validated bound: repeating the Monte Carlo with per-revolution residual
+drift standard uncertainties of 25, 50, 100, 250, 500 and
+\SI{1000}{nm} scales the Type B contribution of mean Ra from
+\SIrange{1.1}{2.1}{nm} to \SIrange{62}{102}{nm} across sessions
+(supplementary material); the \SI{100}{nm} baseline is adopted as a
+nominal working value. The between-session component is treated as
+intermediate
 precision~\cite{iso5725}.
 
 \begin{table}[pos=!t]
@@ -341,35 +364,34 @@ reproducibility package accompanying this article (release
 \subsection{Transfer operator of the processing chain}
 \label{sec:transfer}
 
-Fig.~\ref{fig:transfer} shows $\Gamma_k$ for orders $2\dots160$. Orders
-$2\dots8$ are suppressed ($\Gamma_k<10^{-3}$), consistent with the harmonic
-filter. Orders $9\dots160$ pass with gain $0.80\le\Gamma_k\le1.12$;
-values slightly above unity arise from interaction of the injected
-harmonic with the per-sweep closure ramp and the LSC fit. The chain is
-therefore an approximately transparent high-pass operator with a sharp
-null space at orders 1--8 and no measurable attenuation up to order 160.
-Repeating the characterisation across all eight sessions reproduces the
-baseline descriptors exactly (all eight mean-profile RONq values match
-the production values to two decimals on an independent machine) and
-keeps the pass-band gain within $0.47\le\Gamma_k\le1.51$ session-wise;
-the two sessions with documented registration anomalies (A2, B3) show
-the strongest deviations from unity, so the operator claim generalises to
-all well-registered sessions. Gain estimates are stable at injection amplitudes of \SI{100}{nm} and
-\SI{250}{nm}, but a \SI{20}{nm} injection yields systematically lower
-gains ($0.02\le\Gamma_k\le0.82$ at orders 10, 20 and 30), because the
-injected harmonic is then comparable to the native per-order content and
-the cross term in $\mathrm{RONq}^2$ no longer decouples; the
-injection-based estimator therefore requires amplitudes well above the
-native per-order amplitudes. Phase-shifted injections ($\pi/2$, orders 15
-and 30) change the gain by at most \num{0.16} relative to the in-phase
-value, consistent with an approximately phase-preserving operator.
+Fig.~\ref{fig:transfer} shows the differential response
+$G_k$ and $H_{jk}$ for orders $2\dots160$ and three sessions. Orders
+$2\dots8$ are suppressed ($G_k<10^{-3}$), consistent with the harmonic
+filter. Across the pass band, the well-registered sessions A4 and B4 give
+$0.92\le G_k\le1.00$ with no measurable cross-order leakage
+(off-diagonal energy below \SI{0.2}{\percent} of the diagonal) and a
+deterministic phase advance of \SI{0.25}{\degree} per order --- exactly
+the half-bin offset of the \qty{0.5}{\degree} profile grid, confirming a
+phase-preserving operator. The response is amplitude-independent from
+\SI{20}{nm} to \SI{250}{nm} (gains 0.996--1.000 at orders 10, 20, 30),
+in contrast to the contaminated single-sided estimator, whose
+cross-term produced apparent attenuation at low amplitudes. Session A2
+(documented registration anomaly) retains unit gain where its retained
+revolutions agree, but six pass-band orders show near-zero response;
+per-order phase differences confirm that this is a data-level registration
+effect rather than an operator defect. The post-decoding chain is
+therefore an essentially transparent, phase-preserving high-pass operator
+with a sharp null space at orders 1--8 and no measurable attenuation up
+to order 160.
 
 \begin{figure}[pos=!t]
 \centering
-\includegraphics[width=0.9\linewidth]{fig_transfer_function.pdf}
-\caption{Experimental transfer function of the complete processing chain
-(session A4, injection amplitude \SI{100}{nm}). Shaded band: circular orders
-removed by the harmonic filter.}
+\includegraphics[width=0.95\linewidth]{fig_transfer_differential.pdf}
+\caption{Differential (paired-injection) response of the post-decoding
+processing chain for sessions A4, A2 and B4: energy gain $G_k$ (top),
+complex-response phase (middle) and relative cross-order leakage
+(bottom); injection amplitude \SI{100}{nm}, orders 2--160. Shaded band:
+circular orders removed by the harmonic filter.}
 \label{fig:transfer}
 \end{figure}
 
@@ -515,7 +537,25 @@ unobservable low-order components: degrees 2--8 form a fundamental null
 space of the measurement operator, and only a weighted aggregate of
 spherical spectral energies is observable, not the individual degree
 energies. Table~\ref{tab:weights} lists the observable weights with and
-without the circular-order filter. Treating the eight retained sessions as
+without the circular-order filter. For the retained band
+$9\le\ell\le40$ the weights satisfy $0.3524\le w_\ell\le0.86$, so the
+observable-band RMS $S_{\mathrm{obs}}^2=\sum_{\ell=9}^{40}E_\ell$ obeys
+the prior-free bound
+\begin{equation}
+\sqrt{Q_8/w_{\max}}\le S_{\mathrm{obs}}\le\sqrt{Q_8/w_{\min}},
+\qquad Q_8=\sum_{\ell=9}^{40}w_\ell E_\ell.
+\end{equation}
+With the conservative $w_{\max}=1$ the measured aggregates give
+$S_{\mathrm{obs}}\in\SIrange{42}{71}{nm}$ (ball 1) and
+$\SIrange{27}{46}{nm}$ (ball 2); the total RMS $S_{\mathrm{tot}}$
+admits no such bound because degrees 2--8 are structurally invisible. The
+finite-band observation matrix
+$B_{k\ell}=2(\ell-k)!/(\ell+k)!\,[P_\ell^k(0)]^2$ mapping degree
+energies to rotation-averaged circular-order energies is full rank for
+every truncation (rank 32 at $\ell\le40$) with condition number
+$\approx6$, growing slowly with the bandwidth, so the retained degree
+energies are structurally identifiable, although noise-driven inversion
+still requires regularisation. Treating the eight retained sessions as
 independent random equators, the rotation-averaged observable
 $\hat{S}^2=\mathbb{E}_R[\mathrm{RONq}^2]$ of Eq.~\eqref{eq:spectral} is
 estimated as \SI{1784}{nm^2} for ball 1 (standard error
@@ -723,6 +763,40 @@ inversion, supplementary material); relative error for ball 1 (ball 2):
 \label{fig:spectrum_rec}
 \end{figure}
 
+\subsection{Independent validation and descriptor ablation}
+\label{sec:validation}
+
+The inference machinery is validated on synthetic form families outside
+the calibration model (supplementary material): power-law Gaussian
+spectra with slopes 2.0 and 3.5, a broken power law, low-degree-dominated
+and high-degree-rich forms, a single-degree harmonic, a spectral peak
+pair, a capped spectrum, and an axisymmetric family whose energy is
+confined to orders $m\le2$. In every family the rotation-averaged
+observable content $\hat Q_8$ is recovered without meaningful bias
+(bias $\le\SI{18}{nm^2}$ against $Q_8$ values of
+\SIrange{1268}{1784}{nm^2}) across equators counts $N=4\dots256$. The
+axisymmetric family demonstrates the null space concretely: none of its
+energy reaches circular orders $9\dots40$ (observable fraction 0), so
+identical filtered equatorial statistics coexist with arbitrarily
+different spherical forms. Degree-spectrum recovery improves with $N$ in
+every family (relative error \SI{79}{\percent} at $N=4$ to
+\SI{11}{\percent} at $N=256$ for the slope-2.0 family); these errors
+are simulation-internal, since no validation family is calibrated to the
+physical specimens.
+
+A controlled ablation compares descriptor-based models for estimating the
+observable RMS of synthetic forms: M1 (RONq alone), M2 (amplitude
+descriptors), M3 (gradient-sensitive Banach descriptors), M4 (combined),
+M5 (full circular-order energy spectrum). RONq alone attains the best
+accuracy (\SI{5.4}{\percent} mean relative RMSE clean; \SI{14.9}{\percent}
+noisy), while the gradient-sensitive descriptors add no scalar
+information for this measurand (M3: \SI{13.9}{\percent} clean) and the
+unregularised full-spectrum input performs worst (\SI{20.7}{\percent}
+clean, \SI{44.5}{\percent} noisy). The Banach set therefore contributes
+spectral weighting options rather than additional scalar-inference power;
+this negative result is reported as required rather than forced into a
+positive conclusion.
+
 \section{Discussion}
 \label{sec:disc}
 
@@ -736,27 +810,32 @@ with unknown mutual orientations reduces to rotation-group averaging of
 the retained spectral content, in which degrees 2--8 are structurally
 invisible.
 
-A quantitative planning statement follows from the session ensemble.
-Treating each session as one randomly oriented equator, the
-between-session coefficient of variation of the squared filtered
-roundness is \num{0.76} across the eight sessions (\num{0.37} within the
-four ball-2 sessions); estimating the rotation average
-$\mathbb{E}_R[\mathrm{RONq}^2]$ of Eq.~\eqref{eq:spectral} to
-\SI{10}{\percent} standard error would require of the order of
-58 equators (14 within ball 2), and \SI{5}{\percent} about 230 (55), at
-one equator per session. An exact variance calculation for a Gaussian
-degree-energy model $E_\ell\propto\ell^{-p}$ ($p=2\dots3$) calibrated to
-the ball-1 observable content (supplementary material) gives the ideal
-orientation-sampling limit: \numrange{7}{11} equators for
-\SI{10}{\percent} standard error and \numrange{29}{45} for
-\SI{5}{\percent}. The observed between-session variance therefore exceeds
-the ideal bound by a factor of 4--6, which quantifies the registration
-and re-mounting overhead that the automated orientation stage must
-remove. With the per-order reproducibility of Fig.~\ref{fig:spectral} as
-the noise model, rotation-averaged estimation of spherical-form content
-from randomly oriented equators is therefore feasible in principle but
-currently limited by equatorial dispersion and phase registration rather
-than by the chain's transfer characteristics.
+A quantitative planning statement follows from the session ensemble and
+is presented per specimen, because between-ball dispersion must not be
+pooled into a single coefficient of variation. Treating each session as
+one randomly oriented equator, the squared filtered roundness has CV 0.65
+for ball 1 and 0.37 for ball 2, so \SI{10}{\percent} standard error on
+the rotation average would require about 42 (ball 1) and 14 (ball 2)
+equators, and \SI{5}{\percent} about 169 and 55. These are preliminary:
+each CV is estimated from four sessions and its bootstrap 95\,\%
+interval is wide (\numrange{0.02}{1.28} and \numrange{0.07}{0.54}).
+Two distinct ideal-model variances are distinguished. For an ensemble of
+Gaussian random surfaces the variance of
+$q=\sum_{k\ge9}2|c_k|^2$ is $4\sum_k\sigma_k^4$; for random
+orientations of one fixed surface the cross-order covariances do not
+vanish, and a Monte Carlo over 5000 great circles of the ball-1
+calibration gives a \num{1.48}-fold larger variance, corresponding to
+about 10 equators for \SI{10}{\percent} standard error. The observed
+between-session dispersion exceeds this fixed-surface ideal by a factor
+of about 4 in variance; the excess cannot be attributed to registration
+alone --- nonuniform orientation sampling, re-mounting effects and
+specimen differences also contribute --- and it defines the improvement
+target for the automated orientation stage. With the per-order
+reproducibility of Fig.~\ref{fig:spectral} as the noise model,
+rotation-averaged estimation of spherical-form content from randomly
+oriented equators is feasible in principle but currently limited by
+equatorial dispersion and phase registration rather than by the chain's
+transfer characteristics.
 
 Subsequent work will combine this foundation with inversion and
 identifiability analysis --- how many equators, at which orientations and
@@ -786,26 +865,32 @@ three-dimensional analysis.
 
 Eight interferometric equatorial sessions on two ceramic bearing balls ---
 the first application of this interferometer to real machined components
---- were analysed to characterise the complete processing chain as a
-measurement operator and to connect it to a verified spherical-harmonic
-observability relation. The chain suppresses circular orders 1--8 and is
-transparent to orders 9--160; the per-order decomposition shows coherent
-content up to order 160 and identifies phase registration as the dominant
-per-order loss. ISO and Banach descriptors were evaluated on randomly
-oriented equators, and the session ensemble calibrates the sample sizes
-for rotation-averaged estimation of the observable spherical-form
-content: about 58 randomly oriented equators for \SI{10}{\percent}
-standard error at the present between-equator dispersion. Degrees 2--8
-remain structurally unobservable, so no finite bound on total RMS
-spherical form follows from ideally filtered equators alone. These results
-provide the experimental and theoretical foundation for estimating
-three-dimensional sphericity from two-dimensional equatorial profiles at
-unknown orientations, which is the subject of ongoing work. Two independent
-inversion routes --- the spectral prior of Sec.~\ref{sec:implications}
-and the descriptor-based Monte Carlo calibration of Sec.~\ref{sec:recon}
---- converge on consistent total form content for both balls, so the
-feasibility of spherical-form estimation from two-dimensional equatorial
-profiles is demonstrated, not merely conjectured.
+--- were analysed with a paired-injection characterisation of the
+post-decoding processing chain and a verified spherical-harmonic
+observability framework. The chain suppresses circular orders 1--8 and
+transmits orders 9--160 with differential gains 0.92--1.00, no measurable
+cross-order leakage and a deterministic \SI{0.25}{\degree}-per-order
+phase; revolution-coherence diagnostics identify phase registration as
+the dominant loss. A three-level inference hierarchy is established.
+Level I (bounds): a prior-free bound confines the observable-band
+spherical RMS to \SIrange{42}{71}{nm} (ball 1) and
+\SIrange{27}{46}{nm} (ball 2), while the total RMS admits no finite
+bound because degrees 2--8 are structurally invisible. Level II (spectral
+inversion): the full-rank, mildly conditioned observation matrix supports
+regularised degree-energy recovery, with reconstruction error decreasing
+from \SI{79}{\percent} ($N=4$) to \SI{11}{\percent} ($N=256$) in
+independent validation families and no bias in the rotation-averaged
+observable content. Level III (conditional modelling): prior-dependent
+total-form estimates (\SI{55}{nm} and \SI{35}{nm} for $p=2.0$) and
+stochastic surface realisations are feasible descriptions of the measured
+content, not reconstructions of the actual surfaces. Sample-size planning
+is specimen-specific and preliminary: about 42 (ball 1) and 14 (ball 2)
+randomly oriented equators for \SI{10}{\percent} standard error at the
+present dispersion, versus about 10 in the fixed-surface ideal model.
+The work therefore demonstrates what is observable, what is fundamentally
+unobservable and what can be estimated conditionally from
+two-dimensional equatorial profiles --- the operational basis for
+spherical-form inference.
 
 \section*{Acknowledgements}
 Withheld for double-blind review.

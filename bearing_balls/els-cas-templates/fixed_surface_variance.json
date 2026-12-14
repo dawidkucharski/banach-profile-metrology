@@ -1,0 +1,16 @@
+{
+  "fixed_surface": {
+    "n_circles": 5000,
+    "mean_q_nm2": 1885.4,
+    "var_q_nm4": 346290.0,
+    "SE_n4_nm2": 294.0,
+    "N_10pct": 9.7,
+    "N_5pct": 39.0
+  },
+  "gaussian_population": {
+    "var_nm4": 233463.0,
+    "SE_n4_nm2": 242.0,
+    "N_10pct": 6.6
+  },
+  "ratio_var": 1.48
+}
