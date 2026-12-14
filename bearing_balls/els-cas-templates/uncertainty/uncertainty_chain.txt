@@ -1,0 +1,14 @@
+== UNCERTAINTY CHAIN MC ==
+  A2 (all): Q_coh 1860.44 +/- 173.18; Q_corr 836.86 +/- 77.02; RONq 44.74 +/- 2.11; Ra 32.23 +/- 1.52
+  A3 (all): Q_coh 3337.67 +/- 314.96; Q_corr 2854.28 +/- 269.05; RONq 58.14 +/- 2.77; Ra 38.02 +/- 1.81
+  A4 (all): Q_coh 824.5 +/- 80.09; Q_corr 685.84 +/- 66.32; RONq 29.37 +/- 1.44; Ra 24.02 +/- 1.18
+  A5 (all): Q_coh 914.25 +/- 86.56; Q_corr 587.19 +/- 55.74; RONq 31.03 +/- 1.49; Ra 23.15 +/- 1.11
+  B1 (all): Q_coh 854.02 +/- 83.75; Q_corr 616.64 +/- 61.05; RONq 29.82 +/- 1.48; Ra 22.24 +/- 1.1
+  B2 (all): Q_coh 366.56 +/- 35.27; Q_corr 243.01 +/- 23.25; RONq 20.28 +/- 0.99; Ra 15.96 +/- 0.78
+  B3 (all): Q_coh 1009.13 +/- 98.36; Q_corr 445.11 +/- 46.03; RONq 31.74 +/- 1.58; Ra 22.92 +/- 1.14
+  B4 (all): Q_coh 548.81 +/- 53.39; Q_corr 405.21 +/- 39.49; RONq 24.29 +/- 1.2; Ra 19.52 +/- 0.96
+  A4 one-at-a-time scale: RONq sd 1.4 nm; Q_coh sd 77.75
+  A4 one-at-a-time offset: RONq sd 0.01 nm; Q_coh sd 0.41
+  A4 one-at-a-time jitter: RONq sd 0.01 nm; Q_coh sd 0.35
+  A4 one-at-a-time drift: RONq sd 0.09 nm; Q_coh sd 5.17
+  A4 one-at-a-time baseline: RONq sd 0.0 nm; Q_coh sd 0.0

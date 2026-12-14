@@ -9,7 +9,17 @@ Populations:
   SD20   single-degree l=20 (axisymmetric, exact orientation sampling)
   PEAK   isolated spectral peaks at l=15,25,35 (axisymmetric)
   CAP    localised polar cap 10 deg (axisymmetric)
-  ANISO  anisotropic Gaussian (energy concentrated in |m|<=2)
+  ANISO  axisymmetric (m=0) high-degree power law l^-2: tests that
+         azimuthal symmetry does NOT hide spherical degrees l>=9 from
+         the filtered circular orders 9..40
+  NULL   all energy in degrees 2..8: the structural null space; the
+         filtered observation is identically zero regardless of the
+         null-space amplitude (Proposition II demonstration)
+
+Observable fraction (supplementary Table): q_true/S2_TARGET, the
+fraction of the family's nominal observable-energy target
+S2_TARGET = 1784 nm^2 that the ideal K=8 filter retains under uniform
+orientation sampling, q_true = sum_l w_l E_l.
 
 For each population and N in {4,8,16,32,64,128,256}:
   - rotation-average S2_hat: bias and relative SE,
@@ -95,8 +105,18 @@ def spectrum(name: str) -> dict:
         C = S2_TARGET / np.sum(W * e)
         return {int(l): C * e[i] for i, l in enumerate(LS)}, "axisym"
     if name == "ANISO":
+        # axisymmetric (m=0 only) power-law surface: rotation-averaged
+        # circular spectrum depends on degree energy only, so this family
+        # is observable exactly like PL20 (audit: sh_audit.py T2/T4)
         C = S2_TARGET / np.sum(W * LS ** (-2.0))
-        return {int(l): C * l ** (-2.0) for l in LS}, "aniso"
+        return {int(l): C * l ** (-2.0) for l in LS}, "axisym"
+    if name == "NULL":
+        # structural null space: all energy in degrees 2..8 (removed by
+        # the circular-order filter 1..8 for every orientation)
+        d = {int(l): 0.0 for l in LS}
+        d[4] = S2_TARGET * 2.0
+        d[6] = S2_TARGET * 1.0
+        return d, "null"
     raise KeyError(name)
 
 
@@ -105,17 +125,10 @@ def sigma_k2_isotropic(E: dict) -> np.ndarray:
     return Et @ K.T
 
 
-def sigma_k2_aniso(E: dict) -> np.ndarray:
-    out = []
-    for i, k in enumerate(LS):
-        s = 0.0
-        for j, l in enumerate(LS):
-            if l < k:
-                continue
-            share = 0.5 if abs(k) <= 2 else 0.0
-            s += 2 * share * E[l] * K[i, j]      # modes m=+-k share
-        out.append(s)
-    return np.array(out)
+def draw_null_equators(n: int) -> np.ndarray:
+    """Null-space family: filtered circular orders 9..40 are identically
+    zero for every orientation (degrees <=8 are removed by the filter)."""
+    return np.zeros((n, NK), dtype=complex)
 
 
 def draw_axisym_equators(E: dict, n: int, rng) -> np.ndarray:
@@ -149,18 +162,19 @@ def recover(e_obs: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
-    res, lines = {}, ["== INDEPENDENT VALIDATION POPULATIONS =="]
-    pops = ["PL20", "PL35", "BRK", "LOW", "HIGH", "SD20", "PEAK", "CAP", "ANISO"]
+    res, lines = {}, ["== INDEPENDENT VALIDATION POPULATIONS ==",
+                      "observable fraction = q_true/S2_TARGET "
+                      "(ideal K=8 filter, uniform orientation sampling); "
+                      "recovery error = ||Erec-E_true||/||E_true|| over "
+                      "degrees 9..40 ('n/a' where the band is empty)"]
+    pops = ["PL20", "PL35", "BRK", "LOW", "HIGH", "SD20", "PEAK", "CAP",
+            "ANISO", "NULL"]
     fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.0))
     colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     for p_i, name in enumerate(pops):
         E, mode = spectrum(name)
         Et = np.array([E[int(l)] for l in LS])
-        # true observable aggregate for this population
-        if mode == "aniso":
-            q_true = 0.0      # energy in m<=2 never reaches circular orders >=9
-        else:
-            q_true = float(np.sum(W * Et))
+        q_true = float(np.sum(W * Et))
         obs_frac = q_true / S2_TARGET
         errs, se_errs, s2_bias, s2_se = [], [], [], []
         for N in NS:
@@ -168,30 +182,38 @@ def main() -> None:
             for rep in range(R):
                 if mode == "axisym":
                     c = draw_axisym_equators(E, N, RNG)
+                elif mode == "null":
+                    c = draw_null_equators(N)
                 else:
-                    sig2 = (sigma_k2_aniso(E) if mode == "aniso"
-                            else sigma_k2_isotropic(E))
+                    sig2 = sigma_k2_isotropic(E)
                     c = (RNG.standard_normal((N, NK))
                          + 1j * RNG.standard_normal((N, NK)))
                     c *= np.sqrt(sig2[None, :] / 2.0)
                 e = (2 * np.abs(c) ** 2).mean(axis=0) / 2.0
                 Erec = recover(e)
-                rel.append(np.linalg.norm(Erec - Et) / np.linalg.norm(Et))
+                if np.linalg.norm(Et) > 0:
+                    rel.append(np.linalg.norm(Erec - Et) / np.linalg.norm(Et))
+                else:
+                    rel.append(np.nan)          # empty observable band
                 r2 = (2 * np.abs(c) ** 2).sum(axis=1)
                 rel_s2.append(r2.mean())
             rel = np.array(rel)
-            errs.append(float(rel.mean()))
-            se_errs.append(float(rel.std() / math.sqrt(R)))
+            errs.append(round(float(np.nanmean(rel)), 3)
+                        if np.isfinite(rel).any() else float("nan"))
+            se_errs.append(float(np.nanstd(rel) / math.sqrt(R)))
             s2b = float(np.mean(rel_s2) - q_true)
             s2_bias.append(s2b)
             s2_se.append(float(np.std(rel_s2) / math.sqrt(R)))
-        res[name] = {"N": NS, "rel_err": [round(v, 3) for v in errs],
+        res[name] = {"N": NS,
+                     "rel_err": errs,
                      "rel_err_se": [round(v, 4) for v in se_errs],
                      "Q_bias_nm2": [round(v, 1) for v in s2_bias],
                      "Q_true_nm2": round(q_true, 1),
                      "observable_fraction": round(obs_frac, 3)}
+        label = (f"{name} ({obs_frac:.2f})" if np.isfinite(errs[0])
+                 else f"{name} (null)")
         axes[0].loglog(NS, errs, "o-", ms=3, lw=0.8, color=colors[p_i % 10],
-                       label=f"{name} ({obs_frac:.2f})")
+                       label=label)
         axes[1].semilogx(NS, s2_bias, "o-", ms=3, lw=0.8,
                          color=colors[p_i % 10])
         lines.append(f"  {name}: Q_true={q_true:.0f} nm^2 "

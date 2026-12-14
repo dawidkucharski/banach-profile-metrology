@@ -30,27 +30,41 @@ uncertainty-aware spectral inversion}
 Spherical-form inference from equatorial profiles measured at unknown
 specimen orientations is studied with an interferometric campaign on two
 \qty{30}{mm} alumina bearing balls (eight sessions, four per ball). The
-post-decoding processing chain --- radial excess-fraction decoding,
-closure correction, removal of circular orders 1--8, spline smoothing and
-revolution averaging --- is characterised by paired positive--negative
-harmonic injection: the differential estimator gives gains 0.92--1.00
-across orders 9--160 for the well-registered sessions, with no measurable
-cross-order leakage and a deterministic phase advance of
-\SI{0.25}{\degree} per order. The great-circle observability relation is
-re-derived and verified: degrees 2--8 form a fundamental null space, and
-a prior-free bound confines the observable-band spherical RMS to
-\SIrange{42}{71}{nm} (ball 1) and \SIrange{27}{46}{nm} (ball 2).
-Revolution-coherence diagnostics, closure-drift scenarios and a
-hierarchical uncertainty treatment identify registration as the limiting
-factor and classify the residual-drift term as a conditional modelling
-assumption. Independent simulation populations and a descriptor ablation
-validate the inference: the rotation-averaged observable content is
-recovered without bias across nine spherical-form families, and amplitude
-descriptors alone suffice for its estimation. The results establish a
-three-level inference hierarchy --- prior-free bounds, regularised
-spectral inversion and conditional surface modelling --- as the
-operational basis for estimating spherical form from two-dimensional
-equatorial profiles.
+post-decoding processing chain --- closure correction, eccentricity and
+harmonic removal, spline smoothing and revolution averaging --- is
+characterised for all eight sessions by paired positive--negative
+harmonic injection: the differential RMS-amplitude gain is
+0.92--1.00 across orders 9--160 for the thermally settled sessions
+(energy gain 0.85--1.00), with input-normalised cross-order leakage
+below \num{0.03} and a deterministic phase advance of
+\SI{0.25}{\degree} per order; optical acquisition and EFM phase decoding
+are outside the characterised stage. The great-circle observability
+relation is re-derived and independently verified by spherical-harmonic
+unit tests, which establish that the structural null space is set by
+spherical \emph{degree} ($\ell\le8$), not by azimuthal order: an
+axisymmetric degree-10 surface retains \SI{35.2}{\percent} of its energy
+under the ideal filter. Under the ideal-filter model the noise-corrected
+rotation-averaged energy $\tilde Q_8$ (\SI{1241}{nm^2} ball 1,
+\SI{428}{nm^2} ball 2, after subtracting the estimated noise-inflation
+bias of \SI{493}{nm^2} and \SI{267}{nm^2}) confines the spherical RMS
+above the null space to \SIrange{35}{59}{nm} (ball 1) and
+\SIrange{21}{35}{nm} (ball 2) as point estimates; combining the
+sampling and measurement uncertainty widens these to
+\SIrange{12}{82}{nm} and \SIrange{16}{41}{nm} as illustrative
+envelopes, and a finite lower bound on the degree 9--40 band alone
+requires an explicit bandwidth assumption. Registration
+experiments quantify coherent versus incoherent per-revolution power:
+shift-based registration does not raise coherent power, and the
+revolution-averaged profile retains \SIrange{26}{69}{\percent} of the
+mean per-revolution spectral energy, so the noise-corrected estimator is
+used throughout. A corrected
+axisymmetric validation family, a true null-space family, a fair
+three-target descriptor ablation and a held-out closure validation
+complete the evidence base. The results establish a three-level
+inference hierarchy --- prior-free bounds, regularised spectral inversion
+and conditional surface modelling --- as the operational basis for
+estimating spherical form from two-dimensional equatorial profiles, with
+its assumptions, bandwidth limits and uncertainties stated explicitly.
 \end{abstract}
 
 \begin{keywords}
@@ -113,36 +127,49 @@ reports the metrological characterisation of the campaign (uncertainty,
 discrimination capability, sensitivity); the present article reports its
 information-theoretic analysis and the operational basis for inversion,
 and the two publications present intentionally disjoint primary results.
-This article extends that study in three directions. First, the complete
-processing chain is characterised experimentally as a linear-ish operator
-by synthetic harmonic injection, quantifying its actual pass band and null
-space.
-Second, revolution-level coherence and registration diagnostics are
-computed for all retained revolutions, identifying where the equatorial
-ensemble loses information. Third, the ideal great-circle observability
-relation is stated in a verified form and connected to the measured chain,
-framing the subsequent inversion and identifiability problem.
+This article extends that study in three directions. First, the
+post-decoding processing stages are characterised experimentally as a
+near-linear operator by synthetic harmonic injection, quantifying the
+actual pass band, null space, phase response and leakage; optical
+acquisition and EFM decoding are outside this characterisation. Second,
+revolution-level coherence and registration diagnostics are computed for
+all retained revolutions, and the coherent versus incoherent power
+decomposition quantifies how much specimen information the
+revolution-averaged profile retains. Third, the ideal great-circle
+observability relation is stated as a verified proposition, connected to
+the measured chain, and used to state which bounds are unconditional and
+which require bandwidth assumptions.
 
-The contribution is fourfold: (i) an empirically characterised measurement
-operator for equatorial interferometry; (ii) session-level uncertainty,
-revolution-coherence and per-order spectral reproducibility diagnostics
-for ceramic bearing balls; (iii) a verified analytical basis for
-spherical-form inference at unknown orientations, including its
-fundamental limitations; and (iv) the first evaluation of ISO and Banach
-descriptors on randomly oriented equators of real machined components
-with this instrument.
+The contribution is fivefold: (i) an empirically characterised
+post-decoding measurement operator for equatorial interferometry;
+(ii) session-level uncertainty, revolution-coherence, registration and
+per-order spectral reproducibility diagnostics for ceramic bearing balls;
+(iii) a verified analytical basis for spherical-form inference at
+unknown orientations, including an independently tested null-space
+characterisation; (iv) bandwidth-correct prior-free bounds with explicit
+statistical and measurement uncertainty; and (v) a validated,
+regularisation-documented spectral inversion and a fair descriptor
+ablation across three inference targets.
 
 \section{Measurement system and data}
-\label{sec:data}
+\label{sec:system}
 
 \subsection{Specimens}
 \label{sec:specimens}
 
 Two \qty{30}{mm} aluminium-oxide (Al$_2$O$_3$) bearing balls of
 manufacturer-declared grade G16 (lot AO2601021), supplied by RGPBALLS
-S.r.l.~\cite{rgpballs} and certified to ISO~3290-2 and
-DIN~5401~\cite{iso3290,din5401}, were measured; conformity assessment of
-the declared grade is outside the scope of this study.
+S.r.l.~\cite{rgpballs} with manufacturer documentation of Type~2.2 scope
+referencing ISO~3290-2 and DIN~5401~\cite{iso3290,din5401}, were
+measured; the documentation declares the grade and dimensional
+tolerances of the batch and is \emph{not} an independently calibrated
+spherical-form reference. No absolute three-dimensional form values of
+these specimens are available, and conformity assessment of the declared
+grade is outside the scope of this study. All comparisons below are
+between these two particular specimens; they do not generalise to a
+population of G16 balls, and grade conformity is not inferred from the
+filtered RMS descriptors reported here. The between-ball comparison is a
+secondary, exploratory result of the campaign.
 
 \subsection{Measurement setup}
 \label{sec:setup}
@@ -172,8 +199,10 @@ equatorial profile, whereas each independent re-mounting selects a
 different material equator; between-session variability therefore mixes
 procedure variability with genuine profile-to-profile differences. Eight
 sessions are retained (four per ball; one commissioning session
-excluded). Uniform specimen orientation across remounts is not verified
-and is treated as a modelling assumption.
+excluded); revolutions are screened by an objective rule (Sec.~\ref{sec:chain})
+and the retained counts are listed in Table~\ref{tab:sessions}. Uniform
+specimen orientation across remounts is not verified and is treated as a
+modelling assumption.
 
 \begin{figure}[pos=!t]
 \centering
@@ -191,119 +220,353 @@ stage.}
 \label{fig:setup}
 \end{figure}
 
-\section{Methods}
-\label{sec:methods}
-
 \subsection{Processing chain}
 \label{sec:chain}
 
-The complete processing chain has six stages.
-
-\begin{enumerate}
-\item \emph{Per-frame phase decoding.} The wrapped excess fraction of the
-fringe order is decoded from each interferogram by radial EFM fringe
-analysis: a ring-diameter fit initialises the phase period and a
-full-profile sinusoidal radial fit refines the wrapped excess
-fraction~\cite{kucharski2025radial}. Displacement follows from
-$h=\varphi\lambda/4\pi$ (double pass). A continuity gate re-checks every
-suspicious phase jump against the raw images: one of 1.12 million frames
-failed, and every remaining jump was image-confirmed as a
-fringe-displacement event (physical slip was not independently
-established).
-\item \emph{Geometry.} Sweep and angle assignment uses the logged stage
-positions; correspondence with specimen rotation is conditional on
-mounting stability.
-\item \emph{Form removal.} The first harmonic (least-squares circle) and
-per-sweep harmonics of orders $2\dots8$ are removed, defining a residual
-equatorial-profile measurand with reduced sensitivity to low-order
-circumferential components, which may mix mounting-induced and genuine
-specimen deviations.
-\item \emph{Closure correction.} The drift accumulated during one
-revolution is measured in the \qtyrange{360}{400}{\degree} overlap and
-subtracted as a linear ramp; measured drifts range
-\SIrange{0.04}{40}{\micro\metre}.
-\item \emph{Sweep selection.} The settling revolution and any revolution
-with more than 60 image-confirmed fringe-displacement events are excluded
-by an objective rule.
-\item \emph{Revolution averaging.} Kept revolutions are binned on surface
-angle (\qty{0.5}{\degree}) and averaged.
-\end{enumerate}
-
-Descriptors are computed on the pooled samples (``pooled'') and on the
-revolution-averaged profile (``mean''), after a cubic smoothing spline
-with data-driven smoothing ($s=0.01N\sigma^2$, $\sigma$ the standard
-deviation of the $N$ residual samples)~\cite{kucharski2026gradient}.
-Roundness descriptors follow ISO~12181~\cite{iso12181} with the stated
-filtering; the Banach descriptors ($L_1$, $L_2$, $L_\infty$, the total
-variation BV and the $W^{1,2}$ seminorm) are computed on the
-\qty{0.5}{\degree}-binned revolution-averaged
+The processing chain applied to every decoded height sequence is, in the
+implemented order:
+(i) \emph{geometry}: sweep and angle assignment from the logged stage
+positions; (ii) \emph{closure correction}: the median height difference
+between the two measurements of the \qty{0}{--}{\qty{40}{\degree}} sector
+of each revolution is subtracted as a linear-in-angle ramp so the
+revolution closes on itself (measured drifts
+\SIrange{0.04}{40}{\micro\metre}); (iii) \emph{form removal}: per-sweep
+offsets, the least-squares circle and per-sweep harmonics of orders
+2--8 are removed (orbit-shape cleaning, defining a residual equatorial
+measurand with reduced sensitivity to low-order circumferential
+components, which may mix mounting-induced and genuine specimen
+deviations), followed by a global linear detrend; (iv) \emph{sweep
+selection}: the settling revolution and any revolution with more than 60
+image-confirmed fringe-displacement events are excluded by an objective
+rule; (v) \emph{revolution averaging}: kept revolutions are binned on
+surface angle (\qty{0.5}{\degree}) and averaged; (vi) \emph{smoothing}:
+a cubic smoothing spline with data-driven smoothing
+($s=0.01N\sigma^2$, $\sigma$ the standard deviation of the $N$ residual
+samples)~\cite{kucharski2026gradient}. The closure correction is applied
+to the raw heights \emph{before} harmonic removal, so no subsequent stage
+reintroduces removed orders; the filtered low-order content of the final
+profiles is re-checked after every stage (supplementary material). The
+chain is identical on the workstation and the numerical backend: the
+baseline mean-profile RONq of session A4 (\SI{29.23}{nm}) reproduces to
+the last reported digit on both machines. Descriptors follow
+ISO~12181~\cite{iso12181} with the stated filtering; the Banach
+descriptors ($L_1$, $L_2$, $L_\infty$, total variation BV and the
+$W^{1,2}$ seminorm) are computed on the binned revolution-averaged
 profile~\cite{kucharski2026gradient}. The measurand is the descriptor set
 of the processed residual equatorial profile in the sense of the
 VIM~\cite{vim}, not unrestricted roundness or spherical-form assessments.
 
-\subsection{Post-decoding processing transfer operator}
+\section{Post-decoding processing transfer operator}
 \label{sec:operator}
+
+\subsection{Differential estimation}
+\label{sec:diff}
 
 The operator is characterised by paired positive--negative harmonic
 injection into the decoded height sequence (downstream of EFM phase
 decoding, so optical acquisition and decoding are outside the
 characterised stage). With $F$ the complete implemented pipeline, the
 differential profile response to the injected harmonic
-$s_k=A\sin(k\theta)$ is
+$s_k=A\sin(k\theta+\varphi)$ is
 \begin{equation}
 \Delta y_k=\frac{F(x+s_k)-F(x-s_k)}{2},
 \qquad
 G_k^2=\frac{\mathrm{RMS}(\Delta y_k)^2}{A^2/2},
 \label{eq:gain}
 \end{equation}
-and the complex Fourier response is $H_{jk}=\widehat{\Delta y_k}(j)/\widehat{s_k}(k)$;
-the diagonal $H_{kk}$ characterises same-order transmission (amplitude
-and phase), the off-diagonal terms cross-order leakage, and $G_k$ the
-energy gain. For a linear operator the paired construction cancels the
-baseline cross term that contaminates the difference-of-squared-RMS
-estimator used in earlier drafts.
+where $G_k$ is the RMS-\emph{amplitude} gain and $G_k^2$ the
+\emph{energy} gain; an amplitude gain of 0.92 corresponds to an energy
+gain of 0.846, i.e.\ \SI{15.4}{\percent} energy attenuation, and the two
+must not be conflated. The complex Fourier response is
+$H_{jk}=\widehat{\Delta y_k}(j)/\widehat{s_k}(k)$: the diagonal $H_{kk}$
+characterises same-order transmission (amplitude and phase), and the
+off-diagonal terms cross-order leakage. Two leakage metrics are
+reported: the relative-to-diagonal ratio, used to assess pass-band
+purity, and the input-normalised absolute metric
+\begin{equation}
+L_k=\sum_{j\ne k}|H_{jk}|^2,
+\label{eq:leak}
+\end{equation}
+which remains well-conditioned where the diagonal response vanishes.
+For a linear operator the paired construction cancels the baseline cross
+term that contaminated the difference-of-squared-RMS estimator used in
+earlier drafts. Because the smoothing parameter depends on the residual
+statistics, the chain is not strictly linear and Eq.~\eqref{eq:gain}
+defines a finite-amplitude local response; its amplitude, phase and
+baseline dependence are therefore tested explicitly.
+
+\subsection{Experiments}
+\label{sec:diffexp}
+
+The differential characterisation covers all eight retained sessions:
+orders 2--160 at \SI{100}{nm} (1272 configurations); an amplitude sweep
+20/\num{250}{nm} and a phase sweep 0/45/\qty{90}{\degree} at orders 10,
+20, 30; and a \emph{misregistration experiment} in which the injected
+phase advances by \SI{20}{\degree} per revolution at orders 10, 20, 30,
+simulating a specimen-coordinate perturbation that is \emph{not} aligned
+with the stage-angle coordinate of every revolution. Coherent injections
+in the stage-angle coordinate cannot probe the registration loss
+suspected for the physical specimens; the misregistration experiment is
+the direct injection-side test of that mechanism, complementing the
+registration analysis of Sec.~\ref{sec:coherence}.
+
+\section{Mathematical observability and identifiability}
+\label{sec:math}
+
+Let $h(\theta,\phi)=\sum_{\ell\ge2}\sum_m a_{\ell m}Y_{\ell m}(\theta,\phi)$
+be the radial deviation expanded in orthonormal spherical harmonics with
+degree energy
+$E_\ell=\frac{1}{4\pi}\sum_m|a_{\ell m}|^2$,
+and let $c_k(R)$ be the circular Fourier coefficients of the great-circle
+profile obtained at orientation $R$; the profile mean is removed, so
+$c_0=0$.
+
+\subsection{Proposition I --- rotationally invariant great-circle energy}
+\label{sec:prop1}
+
+For an ideal great-circle observation with uniform orientations,
+\begin{equation}
+Q_K=\mathbb{E}_R\left[2\sum_{k>K}|c_k(R)|^2\right]
+=\sum_{\ell>K}w_\ell^{(K)}E_\ell,
+\qquad
+w_\ell^{(K)}=2\sum_{k=K+1}^{\ell}
+\frac{(\ell-k)!}{(\ell+k)!}P_\ell^k(0)^2,
+\label{eq:spectral}
+\end{equation}
+with $P_\ell^k(0)=0$ for odd $\ell-k$; the derivation follows from the
+addition theorem (supplementary material). The closed form reproduces
+the independently published reference values ($w_2^{(0)}=0.75$,
+$w_3^{(1)}=0.625$, $w_9^{(8)}=0.370941$, $w_{10}^{(8)}=0.352394$).
+Equation~\eqref{eq:spectral} depends on degree energies only, so its
+right-hand side is \emph{the same for any distribution of the
+coefficient norm among the azimuthal orders $m$ at fixed $E_\ell$}. This
+property was verified independently by explicit-surface unit tests
+(Sec.~\ref{sec:audit}), including a purely axisymmetric degree-10
+surface ($m=0$ only), whose rotation-averaged retained energy equals the
+fraction $w_{10}^{(8)}=\num{0.352394}$ of its degree energy:
+axisymmetry does \emph{not} imply invisibility for degrees $\ell\ge9$.
+
+\subsection{Proposition II --- fundamental low-degree null space}
+\label{sec:prop2}
+
+For ideal removal of circular orders $1\dots K$, every spherical
+deviation consisting exclusively of degrees $\ell\le K$ produces zero
+retained great-circle energy, because the kernel vanishes for $k>\ell$
+($w_\ell^{(K)}=0$ for $\ell\le K$). If
+$h_\alpha=h_{\mathrm{obs}}+\alpha h_{\mathrm{null}}$ with
+$h_{\mathrm{null}}$ confined to degrees $\ell\le K$, the ideal filtered
+observations are invariant with respect to $\alpha$ while the total
+spherical RMS
+\begin{equation}
+S_{\mathrm{tot}}^2=\sum_{\ell\ge2}E_\ell
+\end{equation}
+grows with $|\alpha|$. The null space is therefore a \emph{degree}
+property, not an azimuthal-order property; the numerical demonstration
+of Sec.~\ref{sec:audit} uses two surfaces with identical degree content
+$9\dots40$ and different null-space content, whose filtered equatorial
+statistics are indistinguishable while their total RMS differs.
+
+\subsection{Proposition III --- conditional finite-band identifiability}
+\label{sec:prop3}
+
+For an ideal band-limited surface with $E_\ell=0$ for $\ell>L$, the
+rotation-averaged circular-order energy vector
+$\mathbf e=(e_9,\dots,e_L)^\top$, $e_k=\mathbb{E}_R[2|c_k|^2]$, satisfies
+\begin{equation}
+\mathbf e=\mathbf B\mathbf E,
+\qquad
+B_{k\ell}=2\frac{(\ell-k)!}{(\ell+k)!}\left[P_\ell^k(0)\right]^2,
+\label{eq:matrix}
+\end{equation}
+with $\mathbf B$ lower-triangular and
+$B_{\ell\ell}=2\,[P_\ell^\ell(0)]^2/(2\ell)!>0$, so $\mathbf B$ has full
+rank for every truncation. The retained degree energies
+$E_{K+1},\dots,E_L$ are therefore structurally identifiable from the
+complete rotation-averaged circular spectrum; practical recoverability
+additionally depends on the number and distribution of orientations, the
+experimental transfer response, measurement noise and covariance,
+spectral truncation and numerical conditioning. Structural
+identifiability must be distinguished from the information in a single
+scalar aggregate $Q_K$, which identifies only the weighted sum
+$\sum_\ell w_\ell^{(K)}E_\ell$: degree energies alone never determine the
+spherical-harmonic coefficients or the surface topography, which require
+orientations and phases.
+
+\subsection{Finite-band weights and bandwidth-correct bounds}
+\label{sec:bounds}
+
+With a finite measurement bandwidth $M$ the weights of
+Eq.~\eqref{eq:spectral} are truncated:
+\begin{equation}
+w_\ell^{(K,M)}=2\sum_{k=K+1}^{\min(M,\ell)}
+\frac{(\ell-k)!}{(\ell+k)!}P_\ell^k(0)^2,
+\label{eq:wKM}
+\end{equation}
+which differ from the infinite-bandwidth weights whenever $\ell>M$. Two
+independent truncations must be kept separate: the circular-order cut-off
+$M$ of the measurement and the spherical-degree cut-off $D$ of the
+support. With $Q_{K,M}=\sum_{k=K+1}^{M}e_k$ and degree energies
+supported on $\ell\le D$, the band RMS
+$S_{K+1..D}^2=\sum_{\ell=K+1}^{D}E_\ell$ satisfies
+\begin{equation}
+\sqrt{\frac{Q_{K,M}}{w_{\max}^{(K,D)}}}
+\le S_{K+1..D}
+\le \sqrt{\frac{Q_{K,M}}{w_{\min}^{(K,D)}}},
+\label{eq:bound}
+\end{equation}
+with the extremal weights taken over $\ell\in[K+1,D]$. Degrees
+$\ell>D$ leak into the measured circular orders and invalidate the
+\emph{lower} inequality in general, while the \emph{upper} inequality
+$S_{K+1..D}\le\sqrt{Q_{K,M}/w_{\min}^{(K,D)}}$ remains valid with
+positive leakage. Over the unbounded support $\ell\ge K+1$ the weights
+satisfy $w_{\min}^{(K)}=w_{K+2}^{(K)}\le w_\ell^{(K)}\le1$, giving the
+unconditional pair
+\begin{equation}
+\sqrt{Q_K}\;\le\; S_{\ge K+1}\;\le\;\sqrt{\frac{Q_K}{w_{\min}^{(K)}}},
+\qquad
+S_{\ge K+1}^2=\sum_{\ell>K}E_\ell,
+\label{eq:uncond}
+\end{equation}
+valid for the total spherical RMS above the null space whenever the
+measured energy is conserved (ideal filter, no attenuation and no noise
+inflation). For $K=8$, $w_{\min}^{(8)}=w_{10}^{(8)}=0.352394$, and the
+noise-corrected measured aggregates (Sec.~\ref{sec:Q8}) give
+$S_{\ge9}\in\SIrange{35}{59}{nm}$ (ball 1,
+$\tilde Q_8=\SI{1241}{nm^2}$) and $\SIrange{21}{35}{nm}$ (ball 2,
+$\tilde Q_8=\SI{428}{nm^2}$) as point estimates under the
+ideal-filter model; the uncorrected coherent aggregates
+(\SI{1734}{nm^2} and \SI{695}{nm^2}) are upper-biased by the
+noise-inflation term and bound $S_{\ge9}$ more loosely
+(\SIrange{42}{71}{nm} and \SIrange{26}{44}{nm}).
+The same upper endpoint bounds the degree band $9\dots40$,
+$S_{9..40}\le\sqrt{Q_8/0.352394}$, while a finite \emph{lower} bound on
+$S_{9..40}$ requires an explicit degree truncation: the conditional
+$D=40$ and $D=160$ bounds and the high-degree leakage sensitivity are
+tabulated in the supplementary material.
+
+\subsection{Spectral inversion problem}
+\label{sec:inversion}
+
+The inversion used in the reconstruction and validation experiments is
+the non-negative regularised least-squares problem
+\begin{equation}
+\widehat{\mathbf E}
+=\underset{\mathbf E\ge0}{\arg\min}
+\left\{
+\left\|\mathbf W^{1/2}(\mathbf p-\mathbf B\mathbf E)\right\|_2^2
++\alpha\|\mathbf L\mathbf E\|_2^2
+\right\},
+\label{eq:inverse}
+\end{equation}
+where $\mathbf p$ is the measured circular-order energy vector,
+$\mathbf W=\mathrm{diag}(1/\mathrm{Var}(p_k))$ a statistical weighting
+(identity in the simulation experiments, where the estimator variance is
+known), $\mathbf L$ the second-difference operator penalising spectral
+roughness, and $\alpha$ the regularisation strength. For the reported
+experiments $\alpha=\num{1e-3}$ was selected to balance recovery error
+against inversion variance across the calibration families, and the
+sensitivity to $\alpha$ is reported in the supplementary material; the
+non-negativity constraint is enforced by projection. Condition numbers
+are the 2-norm (largest-to-smallest singular-value ratio) of the
+unweighted matrix $\mathbf B$: $\approx6.2$ at $L=40$ (rank 32), growing
+to $\approx10.4$ at $L=80$; singular values are tabulated in the
+supplementary material. Degrees outside the inversion bandwidth are
+treated by the leakage sensitivity of Sec.~\ref{sec:bounds} rather than
+estimated. Recovery errors are defined as the relative $\ell_2$ error of
+the degree-energy vector,
+$\|\widehat{\mathbf E}-\mathbf E_{\mathrm{true}}\|_2/\|\mathbf E_{\mathrm{true}}\|_2$
+over the retained band, and are reported separately from scalar
+$Q_8$ and $S_{\mathrm{obs}}$ errors.
+
+\section{Uncertainty framework}
+\label{sec:uncertainty}
 
 \subsection{Uncertainty model}
-\label{sec:unc}
+\label{sec:uncmodel}
 
 Uncertainties follow the GUM~\cite{jcgm100} with Monte Carlo propagation
 per its Supplement~1~\cite{jcgm101}. The Type A contribution is the
 standard uncertainty of the session descriptor from
-revolution-to-revolution scatter (leave-one-out jackknife; half-range
-heuristic for the two-revolution session). Type B inputs, propagated with
-$M=10\,000$ trials, are Gaussian: height scale \SI{5}{\percent} (assumed
-relative standard uncertainty), wavelength \SI{1}{nm} at \SI{532}{nm},
-stage-angle offset \SI{0.0003}{\degree}, per-frame jitter
-\SI{3e-4}{\degree} and residual closure drift \SI{100}{nm} per revolution;
-quadratic combination assumes independence. Table~\ref{tab:typeb} gives
-the per-input decomposition for session A4: the residual closure drift,
-not the height scale, dominates the Type B contribution. The residual
-drift term is a conditional modelling assumption, not an empirically
-validated bound: repeating the Monte Carlo with per-revolution residual
-drift standard uncertainties of 25, 50, 100, 250, 500 and
-\SI{1000}{nm} scales the Type B contribution of mean Ra from
-\SIrange{0.9}{2.1}{nm} to \SIrange{62}{102}{nm} across sessions
-(supplementary material); the \SI{100}{nm} baseline is adopted as a
-nominal working value. An independent empirical check is provided by
-the \SI{40}{\degree} sector of every revolution that is re-measured
-within the same revolution: after the linear closure correction, the
-two passes of that sector agree to a median absolute per-bin
-(\SI{1}{\degree}) height difference of \SI{25.9}{nm} across the 31
-retained revolutions (interquartile range
-\SIrange{21.8}{42.8}{nm}; maximum \SI{127}{nm} in the warm-up
-revolutions, which also carry the largest closure drifts), with a mean
-per-sweep bias of \SI{4.6}{nm}. The empirical residual scale therefore
-supports the \SI{100}{nm} baseline as conservative for thermally
-settled revolutions. The between-session component is treated as
-intermediate
-precision~\cite{iso5725}. However, because each session selects a
-different material equator, between-session variability confounds
-genuine equator-to-equator variation with re-mounting effects: a
-decomposition of mean-profile Ra gives a total between-session standard
-deviation of \SI{6.9}{nm}, a within-ball standard deviation of
-\SI{5.5}{nm} and a between-ball variance of \SI{18}{nm^2}, and the first
-two components cannot be separated with the present experimental
-design.
+revolution-to-revolution scatter. With two to five retained revolutions
+per session, both the leave-one-out jackknife (two to five replicates)
+and the half-range heuristic used for the two-revolution session are
+acknowledged weak estimators; they are retained as the best available
+statements of within-session scatter, not as validated coverage
+statements. The Type B inputs, propagated with $M=10\,000$ trials, are
+Gaussian: height scale \SI{5}{\percent} relative standard uncertainty,
+\emph{absorbing the wavelength conversion} (the height sequence is the
+calibrated output of the decoder, so a separate wavelength term would
+double-count the same physical effect; the separate \SI{1}{nm}
+wavelength term of the previous version has been removed), stage-angle
+offset \SI{0.0003}{\degree}, per-frame angle jitter
+\SI{3e-4}{\degree}, and residual closure drift \SI{100}{nm} per
+revolution as a \emph{conditional modelling assumption}. Quadratic
+combination assumes independence of the inputs. With these inputs
+Table~\ref{tab:typeb} gives the per-input Type B decomposition for
+session A4: the residual closure drift, not the height scale, dominates
+the Type B contribution.
+
+The between-session component is described as \emph{between-session
+variability}, not intermediate precision, because each session selects a
+different material equator and the design cannot separate
+equator-to-equator variation from re-mounting effects. A
+variance-component decomposition of mean-profile Ra gives a total
+between-session standard deviation of \SI{6.9}{nm}, a within-ball
+standard deviation of \SI{5.5}{nm} and a between-ball variance of
+\SI{18}{nm^2}; with the present design the within-ball component is
+confounded and is reported as such.
+
+\subsection{Propagation through the inference chain}
+\label{sec:uncchain}
+
+Measurement uncertainty is propagated through the actual inference
+quantities, not only through equatorial descriptors. A Monte Carlo over
+the full processing chain (per session, 400 trials, deterministic seeds)
+perturbs the Type B inputs and recomputes the revolution-averaged
+profiles, the coherent spectral energy
+$Q_8=\sum_{k=9}^{160}2|\bar c_k|^2$, the noise-corrected energy
+\begin{equation}
+\tilde Q_8=\sum_{k=9}^{160}
+\max\!\left(0,\;\frac{M P_k^{\mathrm{coh}}-P_k^{\mathrm{inc}}}{M-1}\right),
+\label{eq:qcorr}
+\end{equation}
+with $P_k^{\mathrm{coh}},P_k^{\mathrm{inc}}$ of Eq.~\eqref{eq:coh} and
+$M$ revolutions, and the descriptors; the resulting standard
+uncertainties are \SIrange{35}{315}{nm^2} in $Q_8$ across sessions
+(\SI{94.6}{nm^2} at the ball-1 level, \SI{36}{nm^2} at the ball-2
+level), dominated by the height-scale term, with the angle offset and
+jitter contributing below \SI{0.02}{nm} to RONq and the residual
+nonlinear drift contributing \SI{0.09}{nm} (session A4; a linear ramp
+would be absorbed by the closure correction, so only the nonlinear
+residual enters). Squaring noisy observations is
+biased upward in general
+($\mathbb{E}[(q+\varepsilon)^2]=q^2+\mathrm{Var}(\varepsilon)$), and in
+the spectral domain measurement noise inflates incoherent power while
+phase cancellation reduces coherent power; $\tilde Q_8$ estimates the
+noise-corrected counterpart, and the difference
+$Q_8-\tilde Q_8$ is reported as the estimated noise-inflation bias
+(\SIrange{124}{1024}{nm^2} across sessions; \SI{493}{nm^2} and
+\SI{267}{nm^2} at the ball level). Unbiasedness of the experimental $Q_8$ is not claimed
+until these competing biases are bounded.
+
+\subsection{Statistical uncertainty of the bounds}
+\label{sec:boundunc}
+
+The bounds of Sec.~\ref{sec:bounds} are deterministic inequalities and
+must be separated from statistical coverage. The experimental $\tilde Q_8$
+is a point estimate from four sessions per ball (standard errors
+\SI{540}{nm^2} and \SI{77}{nm^2}). An illustrative Student-$t$
+interval with three degrees of freedom gives \SIrange{0}{2960}{nm^2}
+and \SIrange{183}{672}{nm^2} for the two balls; mapping the interval
+endpoints through Eq.~\eqref{eq:uncond} (truncating the lower endpoint
+at zero) yields envelopes \SIrange{0}{92}{nm} and
+\SIrange{14}{44}{nm}. These are exploratory, not validated coverage
+intervals: normality, orientation independence, bandwidth and
+measurement validity remain assumptions. Combining the measurement
+uncertainty of Sec.~\ref{sec:uncchain} (\SI{95}{nm^2} and
+\SI{36}{nm^2} at the ball level) with the sampling uncertainty gives
+the total propagated envelopes \SIrange{12}{82}{nm} and
+\SIrange{16}{41}{nm} ($k=2$) reported in the abstract.
 
 \begin{table}[pos=!t]
 \caption{Per-input Type B contributions, session A4 (nm).}
@@ -312,184 +575,68 @@ design.
 \toprule
 Input alone & RONt & RONq & Ra \\
 \midrule
-height scale \SI{5}{\percent} & 7.9 & 1.4 & 1.2 \\
-wavelength \SI{1}{nm} & 0.3 & 0.05 & 0.04 \\
-angle offset / jitter & $<0.01$ & $<0.01$ & $<0.01$ \\
-closure drift \SI{100}{nm}/rev & 16.7 & 4.0 & 3.4 \\
-all combined & 17.6 & 4.0 & 3.4 \\
+height scale \SI{5}{\percent} & 7.7 & 1.4 & 1.1 \\
+angle offset / jitter & 0.2 & 0.01 & 0.01 \\
+closure drift \SI{100}{nm}/rev (nonlinear residual) & 0.7 & 0.09 & 0.07 \\
+all combined & 8.1 & 1.4 & 1.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Ideal great-circle observability}
-\label{sec:ideal}
-
-For a radial deviation
-$h(\theta,\phi)=\sum_{\ell\ge2}\sum_m a_{\ell m}Y_{\ell m}(\theta,\phi)$
-expanded in orthonormal spherical harmonics with degree energy
-$E_\ell=\frac{1}{4\pi}\sum_m|a_{\ell m}|^2$, the expected squared roundness
-of a great-circle section over uniformly distributed orientations $R$ is
-\begin{equation}
-\mathbb{E}_R[\mathrm{RONq}^2]=\sum_{\ell=2}^{\infty}w_\ell E_\ell,
-\qquad
-w_\ell=2\sum_{k=K+1}^{\ell}\frac{(\ell-k)!}{(\ell+k)!}P_\ell^k(0)^2,
-\label{eq:spectral}
-\end{equation}
-with circular orders $1\dots K$ removed; the factor 2 accounts for the
-$\pm k$ orders of a real profile and $P_\ell^k(0)=0$ for odd $\ell-k$. The
-closed form reproduces the independently published reference values
-($w_2^{(0)}=0.75$, $w_3^{(1)}=0.625$, $w_9^{(8)}=0.370941$,
-$w_{10}^{(8)}=0.352394$) and a Monte Carlo verification with
-200\,000 uniformly distributed orientations (degree 2: $0.7494\pm0.0011$);
-see the supplementary material.
-
-\subsection{Computing infrastructure and reproducibility}
-\label{sec:compute}
-
-All processing runs on a fixed, deterministic code revision, and every
-reported number can be regenerated from the raw frame data. The
-chain-characterisation evaluations are independent per order and are
-distributed over a dedicated numerical backend so that the primary
-workstation remains free for analysis and typesetting; the identical
-pipeline on two independent machines reproduces the baseline descriptors
-to the last reported digit (mean-profile RONq \SI{29.23}{nm}, session
-A4). Hardware configuration, execution timings, run logs and seed
-assignments are documented in the supplementary material and in the
-public reproducibility package (release `journal-v1.0', not anonymised).
-
-\section{Results}
-\label{sec:results}
-
-\subsection{Transfer operator of the processing chain}
-\label{sec:transfer}
-
-Fig.~\ref{fig:transfer} shows the differential response
-$G_k$ and $H_{jk}$ for orders $2\dots160$ and three sessions. Orders
-$2\dots8$ are suppressed ($G_k<10^{-3}$), consistent with the harmonic
-filter. Across the pass band, the well-registered sessions A4 and B4 give
-$0.92\le G_k\le1.00$ with no measurable cross-order leakage
-(off-diagonal energy below \SI{0.2}{\percent} of the diagonal) and a
-deterministic phase advance of \SI{0.25}{\degree} per order --- exactly
-the half-bin offset of the \qty{0.5}{\degree} profile grid, confirming a
-phase-preserving operator. The response is amplitude-independent from
-\SI{20}{nm} to \SI{250}{nm} (gains 0.996--1.000 at orders 10, 20, 30),
-in contrast to the contaminated single-sided estimator, whose
-cross-term produced apparent attenuation at low amplitudes. Session A2
-(documented registration anomaly) retains unit gain where its retained
-revolutions agree, but six pass-band orders show near-zero response;
-per-order phase differences confirm that this is a data-level registration
-effect rather than an operator defect. The post-decoding chain is
-therefore an essentially transparent, phase-preserving high-pass operator
-with a sharp null space at orders 1--8 and no measurable attenuation up
-to order 160.
-
-\begin{figure}[pos=!t]
-\centering
-\includegraphics[width=0.95\linewidth]{fig_transfer_differential.pdf}
-\caption{Differential (paired-injection) response of the post-decoding
-processing chain for sessions A4, A2 and B4: energy gain $G_k$ (top),
-complex-response phase (middle) and relative cross-order leakage
-(bottom); injection amplitude \SI{100}{nm}, orders 2--160. Shaded band:
-circular orders removed by the harmonic filter.}
-\label{fig:transfer}
-\end{figure}
-
-\subsection{Per-order spectral content and revolution reproducibility}
-\label{sec:spectral}
-
-Fig.~\ref{fig:spectral} decomposes the revolution-averaged residual profile
-of every session into circular orders $2\dots160$; the order-summed RMS
-reproduces the mean-profile RONq of Table~\ref{tab:sessions} to within
-rounding, so the decomposition is consistent with the published
-descriptors. The harmonic filter's null space is confirmed empirically:
-orders $2\dots8$ contribute at most \SI{0.2}{nm} RMS in every session.
-Orders $9\dots40$ carry \SIrange{13}{53}{nm} RMS, but the profiles also
-contain substantial content beyond the characterised transfer range:
-orders $41\dots160$ contribute \SIrange{7}{22}{nm} RMS across sessions;
-the extended transfer measurement of Fig.~\ref{fig:transfer} shows the
-chain remains transparent ($0.83\le\Gamma_k\le1.02$) up to order 160, so
-this high-order content is retained by the chain. Per-order
-reproducibility
-$\rho_k=|\bar c_k|/\langle|c_k|\rangle$ separates phase-random revolution
-content from coherent content: medians over orders $9\dots40$ range
-\numrange{0.63}{0.94} across sessions, while individual orders fall as
-low as \num{0.02}, so phase registration, not amplitude repeatability, is
-the dominant per-order loss mechanism. No single order separates the two
-balls: a per-order Welch comparison of order energies gives a minimum
-$p=0.0027$ at order 31 (six orders below \num{0.05}, none significant
-after Bonferroni correction), consistent with the aggregate result of
-Sec.~\ref{sec:implications}. This decomposition supplies the
-per-order noise model required by any rotation-averaged spherical-form
-estimator.
-
-\begin{figure}[pos=!t]
-\centering
-\includegraphics[width=0.9\linewidth]{fig_spectral_orders.pdf}
-\caption{Per-order spectral content of the revolution-averaged residual
-profiles. Top: coherent harmonic amplitude $2|\bar c_k|$; bottom:
-per-order reproducibility $\rho_k$ (coherent to per-revolution amplitude
-ratio). Shaded band: circular orders removed by the harmonic filter.}
-\label{fig:spectral}
-\end{figure}
-
-\subsection{Session-level descriptors and uncertainty}
-\label{sec:sessions}
-
-Table~\ref{tab:sessions} summarises the eight retained sessions. The pooled
-between-session standard deviation of Ra is \SI{5.5}{nm}; within-session
-expanded uncertainties $U_{k=2}$(Ra) range \SIrange{11}{106}{nm} with
-model-based coverage \SIrange{90}{96}{\percent}. The per-input Type B
-decomposition (supplementary material) shows that the assumed residual
-closure drift (\SI{100}{nm}/rev), not the \SI{5}{\percent} height-scale
-term, dominates the Type B contribution for the amplitude descriptors.
-The minimum detectable between-ball Ra difference is \SI{13}{nm}
-(four sessions per ball) or \SI{11}{nm} (five sessions per ball) at
-80\,\% power.
-
-\begin{table}[pos=!t]
-\caption{Descriptors per session (mean-profile values).}
-\label{tab:sessions}
-\begin{tabular}{llccccc}
-\toprule
-Ball & Session & kept & RONt & RONq & Ra & pooled RONt \\
- & & revs & (nm) & (nm) & (nm) & (nm) \\
-\midrule
-1 & A2 & 2 & 394 & 45 & 32 & 916 \\
-1 & A3 & 4 & 559 & 58 & 38 & 1040 \\
-1 & A4 & 4 & 161 & 29 & 24 & 424 \\
-1 & A5 & 4 & 233 & 31 & 23 & 814 \\
-2 & B1 & 4 & 269 & 30 & 22 & 829 \\
-2 & B2 & 3 & 135 & 21 & 16 & 512 \\
-2 & B3 & 5 & 245 & 32 & 23 & 1796 \\
-2 & B4 & 5 & 167 & 25 & 20 & 567 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\section{Experimental reliability}
+\label{sec:reliability}
 
 \subsection{Revolution-level coherence and registration}
 \label{sec:coherence}
 
 Pairwise correlations of the revolution-averaged residual profiles within
 each session are generally weak and occasionally strongly negative
-(Table~\ref{tab:coherence}). The most striking cases are sessions B3 and
-A2: in B3 one revolution correlates at $r\approx-0.95$ with another and
-becomes positively correlated after a \SI{180}{\degree} shift; the two
-kept revolutions of A2 correlate at $r=-0.88$ with a best shift of
-\SI{175}{\degree}, the same antipodal signature. Per-order complex phase
-differences do not follow a single angular-shift law, so the anomaly is
-attributed to angular misregistration or specimen slip without a uniquely
-established physical origin. Across sessions, the standard deviation of
-the best pairwise circular shifts is \SIrange{99}{166}{\degree} (A2's
-single pair: \SI{175}{\degree}), so revolution-to-revolution angular
-registration scatters by of the order of \SI{100}{\degree}. Circular
-statistics of the best shifts quantify this further: the resultant length
-is $R\le0.5$ for seven of the eight sessions and the circular standard
-deviation is \SIrange{66}{119}{\degree}, so a single best shift explains
-little of the per-order phase structure. This jitter is the concrete mechanism behind the coherence losses of
-Fig.~\ref{fig:spectral} and the target of the automated orientation
-stage. Coherence diagnostics of this kind are direct
-probes of how much of the nominal ``same equatorial profile'' is actually
-reproduced across revolutions.
+(Table~\ref{tab:coherence}): mean pairwise correlations are at most
+$+0.01$ and as low as $-0.88$, with single pairs reaching $r=-0.95$
+(B3) and $r=-0.88$ (A2, best shift \SI{175}{\degree}, the antipodal
+signature). Per-order complex phase differences do not follow a single
+angular-shift law, so the anomaly is attributed to angular
+misregistration or specimen slip without a uniquely established physical
+origin; in particular, a well-behaved differential response to
+synthetically injected harmonics does not by itself establish that the
+physical specimen is well registered, and the term ``well-registered''
+is therefore avoided for all sessions.
+
+For every session, per-order coherent and incoherent power
+\begin{equation}
+P_k^{\mathrm{coh}}=2\left|\frac1M\sum_{r=1}^{M}c_{rk}\right|^2,
+\qquad
+P_k^{\mathrm{inc}}=\frac{2}{M}\sum_{r=1}^{M}|c_{rk}|^2,
+\qquad
+\eta_k=\frac{P_k^{\mathrm{coh}}}{P_k^{\mathrm{inc}}},
+\label{eq:coh}
+\end{equation}
+are computed before and after registering each revolution to the session
+mean; the shifts are estimated on spectral band A (orders 9--40) and the
+improvement is validated on the held-out band B (orders 41--160).
+In all eight sessions the band-A coherent ratio
+$\eta_A$ is at most \num{0.70} (range \numrange{0.25}{0.70}) and
+shift-based registration leaves it unchanged or lower (for A4,
+\num{0.65} to \num{0.55}); the held-out band B behaves likewise, so a
+single rigid shift per revolution does not explain the per-order phase
+structure. The dispersion of the
+estimated shifts (session standard deviations
+\SIrange{18}{156}{\degree}) is a distinct quantity from the goodness of
+registration: widely dispersed pairwise shifts are compatible with
+perfectly registerable revolutions that carry different rigid offsets,
+so shift dispersion alone does not quantify registration loss. Residual
+per-order phase scatter after registration is not systematically
+reduced: at $k=30$ the circular phase scatter across revolutions spans
+\SIrange{4}{80}{\degree} after registration, against
+\SIrange{8}{70}{\degree} before ($k=10$: \SIrange{11}{124}{\degree}
+after, \SIrange{8}{118}{\degree} before; per-session values in the
+supplementary material). The revolution-averaged profile retains the
+coherent fraction of the per-revolution spectral energy: the coherent
+$Q_8$ carries \SIrange{26}{69}{\percent} of the mean per-revolution
+energy (session A4: \SI{61}{\percent}), so the mean profile
+systematically under-represents the per-revolution spectral content and
+the noise-corrected estimator of Eq.~\eqref{eq:qcorr} is used for the
+spherical-energy statements.
 
 \begin{table}[pos=!t]
 \caption{Revolution-level coherence per session (smoothed profiles,
@@ -511,117 +658,201 @@ B4 & 5 & $-0.11$ & $-0.80$ & $+35.0$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Closure-drift statistics}
-\label{sec:drift}
+\subsection{Closure statistics and held-out validation}
+\label{sec:closure}
 
 The per-sweep closure estimates range from below \SI{1}{\micro\metre} to
-\SI{40}{\micro\metre} peak values (session medians of $|d|$ between
-\SI{0.8}{\micro\metre} and \SI{7.3}{\micro\metre}), which quantifies the
-mechanical stability the linear-ramp correction must absorb. The residual
-closure error after correction is modelled as \SI{100}{nm}/rev in the
-uncertainty budget; its dominance in the Type B decomposition makes this
-assumption the single most influential modelling choice in the study
-(supplementary material).
+\SI{40}{\micro\metre} peak values, which quantifies the mechanical
+stability the linear-ramp correction must absorb. The residual closure
+error after correction is modelled as \SI{100}{nm}/rev in the uncertainty
+budget --- the single most influential modelling choice in the study.
+Two empirical checks now qualify this choice. First, the repeated
+\qty{40}{\degree} sector of every revolution (in-sample): after the
+linear correction the two passes agree to a median absolute per-bin
+(\qty{1}{\degree}) height difference of \SI{25.9}{nm} across the 31
+retained revolutions (interquartile range \SIrange{21.8}{42.8}{nm};
+maximum \SI{127}{nm} in the warm-up revolutions, which also carry the
+largest closure drifts), with mean per-sweep bias \SI{4.6}{nm}. Second,
+a \emph{held-out} validation at the sweep level predicts each
+revolution's closure delta from the other revolutions of its session
+(leave-one-out): the median absolute prediction error is
+\SI{136}{nm} in the most settled session (B2) and \SIrange{211}{1411}{nm}
+across sessions, while the measured deltas themselves have session
+medians of \SIrange{35}{1262}{nm}; a 20-bin/20-bin split of the overlap
+sector itself extrapolates a full-revolution ramp from \qty{20}{\degree}
+of data and is dominated by fit-noise amplification (micrometre-scale
+held-out discrepancies), so it cannot be used to validate the correction.
+Drift is therefore not predictable across revolutions within a session:
+each revolution's ramp must be estimated from its own overlap sector, and
+the residual uncertainty remains an assumption at the
+\SI{100}{nm} scale, of the same order as the observed
+revolution-to-revolution drift scatter in the settled sessions.
+The overlap RMS discrepancy and the
+ramp uncertainty are different statistical quantities --- the former
+mixes residual ramp error with local profile noise --- so the
+\SI{100}{nm} baseline is defensible as a conservative envelope for the
+thermally settled revolutions and is retained as an explicitly
+conditional assumption, with the full sensitivity range
+(\SIrange{0.9}{2.1}{nm} to \SIrange{62}{102}{nm} in the Type B
+contribution of mean Ra for per-revolution drift standard uncertainties
+of 25 to \SI{1000}{nm}) propagated in the supplementary material.
 
-\subsection{Implications for spherical-form inference}
-\label{sec:implications}
+\subsection{Transfer results}
+\label{sec:transfer}
 
-With orders 1--8 removed, Eq.~\eqref{eq:spectral} gives $w_\ell=0$ for
-$\ell<9$ and $w_9=0.371$, $w_{10}=0.352$, $w_{11}=0.513$, $w_{12}=0.490$,
-approaching unity at high degrees. The measured chain reproduces this
-structure: its empirical null space coincides with the ideal one, and its
-pass band (orders 9--40) is transparent, so the remaining discrepancy
-between the ideal operator and the experiment is governed by closure,
-registration and re-mounting effects rather than by the filtering stages.
-Consequently, ideally filtered equatorial observations alone cannot bound
-the total RMS spherical-form deviation without constraints on the
-unobservable low-order components: degrees 2--8 form a fundamental null
-space of the measurement operator, and only a weighted aggregate of
-spherical spectral energies is observable, not the individual degree
-energies. Table~\ref{tab:weights} lists the observable weights with and
-without the circular-order filter. For the retained band
-$9\le\ell\le40$ the weights satisfy $0.3524\le w_\ell\le0.86$, so the
-observable-band RMS $S_{\mathrm{obs}}^2=\sum_{\ell=9}^{40}E_\ell$ obeys
-the prior-free bound
-\begin{equation}
-\sqrt{Q_8/w_{\max}}\le S_{\mathrm{obs}}\le\sqrt{Q_8/w_{\min}},
-\qquad Q_8=\sum_{\ell=9}^{40}w_\ell E_\ell.
-\end{equation}
-With the conservative $w_{\max}=1$ the measured aggregates give
-$S_{\mathrm{obs}}\in\SIrange{42}{71}{nm}$ (ball 1) and
-$\SIrange{27}{46}{nm}$ (ball 2); the total RMS $S_{\mathrm{tot}}$
-admits no such bound because degrees 2--8 are structurally invisible. The
-finite-band observation matrix
-$B_{k\ell}=2(\ell-k)!/(\ell+k)!\,[P_\ell^k(0)]^2$ mapping degree
-energies to rotation-averaged circular-order energies is full rank for
-every truncation (rank 32 at $\ell\le40$) with condition number
-$\approx6$, growing slowly with the bandwidth, so the retained degree
-energies are structurally identifiable, although noise-driven inversion
-still requires regularisation. Treating the eight retained sessions as
-independent random equators, the rotation-averaged observable
-$\hat{S}^2=\mathbb{E}_R[\mathrm{RONq}^2]$ of Eq.~\eqref{eq:spectral} is
-estimated as \SI{1784}{nm^2} for ball 1 (standard error
-\SI{579}{nm^2}, $n=4$) and \SI{739}{nm^2} for ball 2 (standard error
-\SI{137}{nm^2}, $n=4$); the two balls are not separated on this aggregate
-(Welch $p=0.17$). These are the first empirical estimates of the weighted
-spherical-form content $\sum_{\ell\ge9}w_\ell E_\ell$ of the specimens ---
-the quantity any random-equator sphericity estimator can actually
-resolve --- and their standard errors are the direct empirical counterpart
-of the sample-size planning statement of Sec.~\ref{sec:disc}.
+Fig.~\ref{fig:transfer} shows the differential response for all eight
+sessions. Orders 2--8 are suppressed ($G_k<10^{-3}$), consistent with
+the harmonic filter. Across the pass band the thermally settled sessions
+give amplitude gains $0.92\le G_k\le1.00$ (energy gains
+$0.85\le G_k^2\le1.00$, i.e.\ up to \SI{15}{\percent} energy
+attenuation at the pass-band edge) with input-normalised cross-order
+leakage below \num{0.03} across the eight sessions (below \num{0.001} for
+the settled sessions) and a deterministic phase advance of
+\SI{0.25}{\degree} per order --- exactly the half-bin offset of the
+\qty{0.5}{\degree} profile grid, confirming a phase-preserving
+operator. The relative-to-diagonal leakage metric diverges in the null
+space (division by a vanishing diagonal) and is reported only for the
+pass band; the absolute metric of Eq.~\eqref{eq:leak} replaces it
+elsewhere. The response is amplitude-independent from \SI{20}{nm} to
+\SI{250}{nm} (gains \numrange{0.996}{1.008} at orders 10, 20, 30 for
+the settled sessions) and phase-independent across
+0/45/\qty{90}{\degree} (gains equal to three decimals); session B3
+shows an amplitude dependence (\num{0.76} at \SI{20}{nm} to
+\num{0.96} at \SI{100}{nm}, order 30), in contrast to the contaminated
+single-sided estimator,
+whose cross-term produced apparent attenuation at low amplitudes.
+Session A2 shows a minimum differential pass-band gain of \num{0.79};
+the six near-zero pass-band responses reported from the earlier
+single-sided estimator do not recur in the paired data, and that claim
+is withdrawn. The misregistration experiment
+attenuates the response by \SIrange{4}{14}{\percent} at order 30
+(gains \numrange{0.86}{0.96} across sessions), confirming that the
+chain is partially sensitive to per-revolution phase misalignment ---
+the mechanism coherent stage-aligned injections cannot probe --- while
+coherent injections remain aligned in the stage-angle coordinate. The post-decoding chain
+is consequently an essentially transparent, phase-preserving high-pass
+operator with a sharp null space at orders 1--8 and amplitude gains at
+or above 0.92 up to order 160.
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_transfer_all.pdf}
+\caption{Differential (paired-injection) response of the post-decoding
+processing chain for all eight sessions: RMS-amplitude gain $G_k$ (top),
+complex-response phase (middle) and input-normalised cross-order leakage
+(bottom); injection amplitude \SI{100}{nm}, orders 2--160. Shaded band:
+circular orders removed by the harmonic filter.}
+\label{fig:transfer}
+\end{figure}
+
+\section{Experimental spectral results}
+\label{sec:spectralres}
+
+\subsection{Session descriptors and per-order content}
+\label{sec:sessions}
+
+Table~\ref{tab:sessions} summarises the eight retained sessions. The
+pooled between-session standard deviation of Ra is \SI{5.5}{nm};
+within-session expanded uncertainties $U_{k=2}$(Ra) range
+\SIrange{11}{106}{nm} with model-based coverage
+\SIrange{90}{96}{\percent}. The per-input Type B decomposition
+(supplementary material) shows that the assumed residual closure drift,
+not the height scale, dominates the Type B contribution.
 
 \begin{table}[pos=!t]
-\caption{Ideal observability weights $w_\ell^{(K)}$ (Eq.~\eqref{eq:spectral}).}
-\label{tab:weights}
-\begin{tabular}{lcccc}
+\caption{Descriptors per session (mean-profile values).}
+\label{tab:sessions}
+\begin{tabular}{llccccc}
 \toprule
-$\ell$ & 2 & 3 & 4 & 5 \\
+Ball & Session & kept & RONt & RONq & Ra & pooled RONt \\
+ & & revs & (nm) & (nm) & (nm) & (nm) \\
 \midrule
-$w_\ell^{(1)}$ & 0.750 & 0.625 & 0.859 & 0.766 \\
-$w_\ell^{(8)}$ & 0 & 0 & 0 & 0 \\
-\midrule
-$\ell$ & 6 & 7 & 8 & 9 \\
-\midrule
-$w_\ell^{(1)}$ & 0.902 & 0.829 & 0.925 & 0.865 \\
-$w_\ell^{(8)}$ & 0 & 0 & 0 & 0.371 \\
-\midrule
-$\ell$ & 10 & 11 & 12 & 13 \\
-\midrule
-$w_\ell^{(1)}$ & 0.939 & 0.889 & 0.949 & 0.905 \\
-$w_\ell^{(8)}$ & 0.352 & 0.513 & 0.490 & 0.597 \\
+1 & A2 & 2 & 394 & 45 & 32 & 916 \\
+1 & A3 & 4 & 559 & 58 & 38 & 1040 \\
+1 & A4 & 4 & 161 & 29 & 24 & 424 \\
+1 & A5 & 4 & 233 & 31 & 23 & 814 \\
+2 & B1 & 4 & 269 & 30 & 22 & 829 \\
+2 & B2 & 3 & 135 & 21 & 16 & 512 \\
+2 & B3 & 5 & 245 & 32 & 23 & 1796 \\
+2 & B4 & 5 & 167 & 25 & 20 & 567 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Session-level uncertainty and processing sensitivity}
+Fig.~\ref{fig:spectral} decomposes the revolution-averaged residual
+profile of every session into circular orders 2--160; the order-summed
+RMS reproduces the mean-profile RONq of Table~\ref{tab:sessions} to
+within rounding. The harmonic filter's null space is confirmed
+empirically: orders 2--8 contribute at most \SI{0.2}{nm} RMS in every
+session. Orders 9--40 carry \SIrange{13}{53}{nm} RMS, and orders
+41--160 contribute a further \SIrange{7}{22}{nm} RMS; the chain is
+transparent up to order 160, so this high-order content is retained and
+must be accounted for in the bandwidth analysis of
+Sec.~\ref{sec:bounds} (the earlier description of orders 41--160 as
+beyond the characterised range is superseded by the eight-session
+differential characterisation). Per-order reproducibility
+$\rho_k=|\bar c_k|/\langle|c_k|\rangle$ separates phase-random revolution
+content from coherent content: medians over orders 9--40 range
+\numrange{0.63}{0.94} across sessions, while individual orders fall as
+low as \num{0.02}. No single order separates the two balls: a per-order
+Welch comparison gives a minimum $p=0.0027$ at order 31 (six orders
+below \num{0.05}, none significant after Bonferroni correction),
+consistent with the aggregate result of Sec.~\ref{sec:Q8}.
+
+\begin{figure}[pos=!t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_spectral_orders.pdf}
+\caption{Per-order spectral content of the revolution-averaged residual
+profiles. Top: coherent harmonic amplitude $2|\bar c_k|$; bottom:
+per-order reproducibility $\rho_k$ (coherent to per-revolution amplitude
+ratio). Shaded band: circular orders removed by the harmonic filter.}
+\label{fig:spectral}
+\end{figure}
+
+\subsection{Observable energy and its bounds}
+\label{sec:Q8}
+
+Treating the eight retained sessions as independent random equators
+(with the caveats of Sec.~\ref{sec:coherence}), the coherent
+rotation-averaged energy $Q_8$ is estimated as \SI{1734}{nm^2} for ball 1
+and \SI{695}{nm^2} for ball 2 (session-level values in the
+supplementary material); the two balls are not separated on this
+aggregate (Welch $p=0.17$). The coherent estimator is biased upward by
+revolution-level noise ($\mathbb{E}[(q+\varepsilon)^2]=q^2+
+\mathrm{Var}(\varepsilon)$), and the per-session noise-corrected
+estimator $\tilde Q_8$ of Eq.~\eqref{eq:qcorr} subtracts the estimated
+noise-inflation bias: \SI{493}{nm^2} (ball 1) and \SI{267}{nm^2}
+(ball 2), giving $\tilde Q_8=\SI{1241}{nm^2}$ (ball 1, standard error
+\SI{540}{nm^2}, $n=4$) and \SI{428}{nm^2} (ball 2, standard error
+\SI{77}{nm^2}); the per-order truncation at zero in
+Eq.~\eqref{eq:qcorr} biases weakly coherent sessions upward, so
+$\tilde Q_8$ is reported as the best available correction, not as a
+certified unbiased estimate. Applying Sec.~\ref{sec:bounds}:
+$S_{\ge9}\in\SIrange{35}{59}{nm}$ (ball 1) and
+$\SIrange{21}{35}{nm}$ (ball 2) under the ideal-filter model as point
+estimates; the degree band $9\dots40$ inherits the upper endpoint only,
+and the conditional band-limited bounds for degree truncations $D=40$
+and $D=160$ are tabulated in the supplementary material together with
+the high-degree leakage sensitivity (3--11\,\% of the measured 9--40
+band energy would come from degrees $\ge41$ under power-law spectra with
+slopes 2--4). The statistical and measurement envelopes of
+Sec.~\ref{sec:boundunc} are the values that should be quoted when
+sampling and measurement uncertainty are included.
+
+\subsection{Processing sensitivity and discrimination (secondary)}
 \label{sec:sensitivity}
 
-Table~\ref{tab:budgets} gives the within-session uncertainty budgets of
-the eight sessions; Table~\ref{tab:sensitivity} repeats the between-ball
-discrimination analysis under alternative processing configurations. The
-minimum detectable difference varies from \SIrange{7}{17}{nm} and the
-power calculation from \SIrange{8}{18}{nm} across configurations: the
-projected \SI{11}{nm} capability is conditional on the protocol, and
-processing-sensitivity ranges and variance-derived limits describe
-distinct effects.
-
-\begin{table}[pos=!t]
-\caption{Within-session uncertainty budget of mean Ra (nm).}
-\label{tab:budgets}
-\begin{tabular}{lcccc}
-\toprule
-Session & $u_A$ & $u_B$ & $u_c$ & $U_{k=2}$ \\
-\midrule
-A2 & 11.1 & 6.5 & 12.9 & 25.7 \\
-A3 & 9.1 & 3.4 & 9.7 & 19.5 \\
-A4 & 3.9 & 3.6 & 5.3 & 10.5 \\
-A5 & 9.5 & 3.7 & 10.2 & 20.3 \\
-B1 & 26.1 & 3.8 & 26.4 & 52.8 \\
-B2 & 8.4 & 5.4 & 10.0 & 20.0 \\
-B3 & 52.8 & 3.2 & 52.9 & 105.8 \\
-B4 & 4.4 & 3.3 & 5.5 & 10.9 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Table~\ref{tab:sensitivity} repeats the between-ball discrimination
+analysis under alternative processing configurations. These are
+correlated sensitivity analyses of the same two specimens, not
+independent confirmatory findings: a configuration is not preferable
+merely because it yields $p<0.05$. The 80\,\%-power detectable
+difference $D_{80}$ spans \SIrange{9.4}{21.5}{nm} across configurations
+($n=4$ per ball; \SIrange{8.0}{18.3}{nm} for $n=5$), superseding the
+earlier quoted \SIrange{7}{17}{nm} range, which referred to a subset of
+configurations; the discrimination capability is conditional on the
+protocol and remains a secondary result, limited to these two
+specimens.
 
 \begin{table}[pos=!t]
 \caption{Between-ball discrimination under processing variants (mean Ra,
@@ -642,108 +873,176 @@ smoothing $\times10$ & 7.8 & 0.032 & 9.4 & 8.0 \\
 \end{tabular}
 \end{table}
 
-\subsection{Descriptor-based reconstruction of spherical-form content}
-\label{sec:recon}
+\section{Numerical validation}
+\label{sec:validation}
 
-To close the loop between two-dimensional profiles and three-dimensional
-form, the descriptor set is used as the basis of a reconstruction
-experiment. A Monte Carlo population of 5000 synthetic forms with
-Gaussian degree spectra $E_\ell\propto\ell^{-p}$ (slope $p=2\dots3$, total
-content $S$ spanning \SIrange{10}{400}{nm}) was generated and sampled on
-eight random equators per form; the rotation-averaged ISO and Banach
-descriptors scale linearly with $S$ in log--log coordinates (fitted slopes
-$1.00$, residual scatter \SIrange{5.5}{6.9}{\percent}). Inverting the
-measured session-averaged descriptors through this calibration gives
-mutually consistent estimates (Fig.~\ref{fig:recon}): for ball 1 the
-amplitude-like descriptors imply $S_{\mathrm{tot}}=\SIrange{49}{64}{nm}$
-(RONq \SI{55}{nm}, Ra \SI{49}{nm}, $W^{1,2}$ \SI{64}{nm}) and for ball 2
-\SIrange{34}{45}{nm}, in agreement with the spectral-prior inversion of
-Sec.~\ref{sec:implications} (\SI{55}{nm} and \SI{35}{nm} for $p=2.0$).
-The order-sensitive descriptors (RONt, $L_\infty$, BV) imply higher
-values (\SIrange{87}{149}{nm} and \SIrange{54}{116}{nm}), consistent with
-the measured high-order content of Fig.~\ref{fig:spectral}, which exceeds
-the $p=2\dots3$ model at orders 41--160.
-Fig.~\ref{fig:estimator} shows the rotation-average estimator itself: a
-$2\times10^6$-equator Monte Carlo confirms zero bias of $\hat S^2$ against
-the closed form $\sum_\ell w_\ell E_\ell$ (bias $<$\SI{0.4}{nm^2} on
-\SI{1784}{nm^2}) and matches the closed-form standard-error bound
-$\sqrt{\sum_k 4\sigma_k^4/N}$. Two-dimensional equatorial profiles
-therefore support quantitative three-dimensional sphericity estimation:
-the rotationally invariant form content is recovered without bias, and
-independent descriptors agree on the total form content once the
-degree-spectrum prior is accounted for.
+\subsection{Spherical-harmonic audit and null-space demonstration}
+\label{sec:audit}
 
-\begin{figure}[pos=!t]
-\centering
-\includegraphics[width=0.9\linewidth]{fig_descriptor_reconstruction.pdf}
-\caption{Descriptor-based reconstruction: total form content
-$S_{\mathrm{tot}}$ implied by each session-averaged descriptor through the
-Monte Carlo calibration (error bars: calibration scatter).}
-\label{fig:recon}
-\end{figure}
+The spherical-harmonic implementation was audited independently of the
+inference code by explicit-surface unit tests: surfaces are generated
+from complex coefficients with conjugate symmetry (real surfaces),
+evaluated on 300 uniformly oriented great circles, and their circular
+spectra are compared with the closed form of Eq.~\eqref{eq:spectral}.
+The tests verify (T1) an isotropic degree-10 surface, (T2) a purely
+axisymmetric $Y_{10,0}$ surface, (T3) a degree-2 surface (null space),
+and (T4) a degree-10 surface restricted to azimuthal orders $m=\pm2$;
+per-order expectations are checked against
+$E_\ell\cdot2(\ell-k)!/(\ell+k)!P_\ell^k(0)^2$ for every $k$.
+All tests passed: the retained-energy fractions of T1, T2 and T4 agree
+with $w_{10}^{(8)}=\num{0.352394}$ within Monte Carlo noise (observed
+0.37--0.40, standard errors \numrange{0.02}{0.04}; T2 proving that
+axisymmetry does not imply invisibility), T3 retains zero energy in
+orders 9--40, and the per-order checks agree with the closed form to
+within \num{0.002} at every $k$.
+The earlier validation family ``ANISO'' (energy confined to $m\le2$,
+reported observable fraction 0) was the product of an implementation
+error that equated the specimen azimuthal order $m$ with the great-circle
+circular order $k$; that family has been replaced
+(Sec.~\ref{sec:pops}), and every dependent result was regenerated. The
+null-space demonstration now uses two surfaces with identical degree
+content $9\dots40$ and different content in degrees 2--8
+(Fig.~\ref{fig:null}): their filtered equatorial statistics are
+indistinguishable (retained energies \SI{231}{nm^2} and
+\SI{235}{nm^2}, Monte Carlo standard error \SI{5}{nm^2}; total
+\SI{468}{nm^2} and \SI{1271}{nm^2}), while the total RMS differs
+by the hidden component --- the concrete form of Proposition II.
 
 \begin{figure}[pos=!t]
 \centering
-\includegraphics[width=0.62\linewidth]{fig_estimator_mc.pdf}
-\caption{Rotation-average estimator: standard error of $\hat S^2$ versus the
-number of random equators; closed form against a $2\times10^6$-equator
-Monte Carlo (zero-bias verification, supplementary material).}
-\label{fig:estimator}
+\includegraphics[width=0.75\linewidth]{fig_null_space.pdf}
+\caption{Null-space counterexample: two surfaces with identical degree
+content $9\dots40$ and hidden low-degree RMS \num{0} and \SI{32}{nm};
+the ideal filtered equatorial statistics coincide, the total RMS
+differs.}
+\label{fig:null}
 \end{figure}
 
-Fig.~\ref{fig:spheres} renders one feasible realisation of the spherical
-deviation map per ball, generated from the degree spectrum calibrated to
-the measured observable content (Gaussian coefficients, degrees $9\dots40$;
-the unobservable degrees $2\dots8$ and the absolute orientation are set to
-zero). The displayed texture is validated against the measurements: with
-the calibrated model (slope $p=2.0$), \SIrange{88}{89}{\percent} of the
-observed per-order energies of the eight sessions fall inside the model's
-90\,\% prediction intervals, and the real equators carry relatively more
-energy at orders $33\dots40$ than a $p=2.5$ prior predicts, so the
-displayed roughness is genuine rather than a visual artefact.
+\subsection{Independent validation populations}
+\label{sec:pops}
 
-The construction of Fig.~\ref{fig:spheres} uses the measured roundness
-profiles only through their rotationally invariant content. Each retained
-session contributes the per-order energies of its revolution-averaged
-residual profile (Sec.~\ref{sec:spectral}); the session average of the
-squared filtered roundness calibrates $\hat S^2$ in
-Eq.~\eqref{eq:spectral}, and a Gaussian degree spectrum
-$E_\ell=C\ell^{-2}$ (the validated slope) is scaled to reproduce it.
-Because the mutual rotations of the measured equators are unknown --- the
-re-mounting was manual --- no orientation information is available, so
-the spherical-harmonic coefficients $a_{\ell m}$ are drawn as
-independent zero-mean Gaussians with variance $4\pi E_\ell/(2\ell+1)$ per
-mode, which is equivalent to sampling equators over uniformly random
-orientations and reproduces the measured per-order statistics by
-construction (the coverage check above). Degrees $2\dots8$ are set to
-zero. The maps are therefore feasible realisations of the measured form
-content, not point estimates of the actual surface; with an automated
-orientation stage, the measured rotations would replace the random-phase
-assumption and the remaining phases would close. Fig.~\ref{fig:spectrum_rec} closes the reconstruction loop: $N$
-random equators are reduced to per-order energies and the degree
-spectrum is recovered by regularised inversion --- the relative error
-falls from \SI{58}{\percent} at $N=8$ to \SI{27}{\percent} at
-$N=32$ and \SI{13}{\percent} at $N=128$ for ball 1
-(\SI{70}{\percent}, \SI{26}{\percent}, \SI{13}{\percent} for
-ball 2), and the map built from the recovered spectrum reproduces the
-truth RMS to within \SI{7}{\percent}.
-The rotationally invariant content of the sphere is therefore recoverable
-from a modest number of randomly oriented equators; what remains
-unobservable is the absolute orientation and the degree content
-$2\dots8$.
+Ten synthetic families outside the calibration model are used:
+power-law Gaussian spectra with slopes 2.0 and 3.5, a broken power law,
+low-degree-dominated and high-degree-rich forms, single-degree and
+spectral-peak families, a capped spectrum, an \emph{axisymmetric
+high-degree} family (azimuthal order $m=0$ only, power-law degree
+spectrum --- the corrected ANISO), and the \emph{null-space} family
+(all energy in degrees 2--8). For each family the observable fraction is
+defined as $q_{\mathrm{true}}/S^2_{\mathrm{target}}$, the fraction of the
+family's nominal observable-energy target (\SI{1784}{nm^2}) that the
+ideal $K=8$ filter retains under uniform orientation sampling; recovery
+errors are relative $\ell_2$ errors of the degree-energy vector over
+degrees 9--40, undefined (empty band) for the null-space family.
+In all nine observable families the rotation-averaged observable content
+$\hat Q_8$ is recovered without meaningful bias (maximum absolute bias
+\SI{30}{nm^2}, family-specific values in the supplementary table), and
+the degree-spectrum recovery errors at $N=256$ span \numrange{0.09}{0.35}
+across families. The axisymmetric high-degree family is recovered like
+its isotropic counterpart (observable fraction \num{1.00}, error
+\num{0.12} at $N=256$), confirming that the null space is a degree
+property; the null-space family has observable fraction 0 and
+identically zero filtered observations at every $N$ and amplitude. The recovery error ranges over all families are
+reported, not only the favourable slope-2.0 example: the single-degree
+and spectral-peak families retain errors of \num{0.32} and \num{0.35}
+even at $N=256$. Absolute biases up to
+\SI{30}{nm^2} are assessed family-by-family and amplitude-by-amplitude
+in the supplementary table, not by comparison with the largest aggregate
+value alone.
 
-\begin{figure}[pos=!t]
-\centering
-\includegraphics[width=0.95\linewidth]{fig_sphere_maps.pdf}
-\caption{Feasible spherical deviation maps (degrees $9\dots40$) consistent
-with the measured observable content of each ball: one Gaussian
-realisation each (seeds in the reproducibility package); the pattern
-shown is one feasible realisation, not the actual surface orientation,
-and degrees $2\dots8$ are unobservable and set to zero.
-Three-dimensional renderings of the same realisations are provided in
-the supplementary material.}
-\label{fig:spheres}
-\end{figure}
+\subsection{Descriptor ablation across three targets}
+\label{sec:ablation}
+
+A controlled ablation compares descriptor-based models for three
+inference targets: (T1) the weighted observable energy $Q_8$; (T2) the
+observable-band RMS $S_{\mathrm{obs}}$; (T3) the spherical degree-energy
+distribution. All models share identical validation splits, standardised
+features and ridge estimators whose regularisation is selected by the
+same five-fold cross-validation on the same calibration population;
+performance is reported with bootstrap standard errors.
+With identical splits, standardised log features and a shared
+cross-validated ridge procedure, the scalar models M1--M4 attain
+relative RMSE \numrange{0.05}{0.20} for $Q_8$ and
+\numrange{0.03}{0.14} for $S_{\mathrm{obs}}$ across the observable
+families, with no meaningful advantage for the gradient-sensitive
+Banach descriptors (M3) over RONq alone for these two targets. The
+gradient-sensitive descriptors (M3) add no scalar information for
+T1/T2 on the tested families, and the full-spectrum model (M5) is best
+on the calibration-family shapes (\num{0.08} on PL20) but degrades
+markedly on the broken, low-degree and sparse families
+(\numrange{0.51}{1.00}); its earlier apparent superiority was an
+artefact of unequal regularisation and has been withdrawn. For T3 the models are ranked family-dependently: the gradient-sensitive
+descriptors are first on the sparse-degree families (SD20: relative
+error \num{1.8} against \numrange{2.0}{3.2} for the amplitude
+models; PEAK: \num{2.7} against \numrange{3.0}{4.0}), the amplitude
+descriptors first on the low-degree and high-degree families, and the
+full spectrum first on the high-degree-rich family.
+These are comparative and negative results restricted to the tested
+estimators, targets and validation populations; they do not establish
+that gradient-sensitive descriptors are information-free in general, and
+the ablation is retained because a rigorously established negative
+result is scientifically valuable.
+
+\section{Experimental planning and stochastic realisations}
+\label{sec:planning}
+
+\subsection{Sample-size planning}
+\label{sec:samplesize}
+
+Treating each session as one randomly oriented equator, the squared
+filtered roundness has CV 0.65 for ball 1 and 0.37 for ball 2, so
+\SI{10}{\percent} standard error on the rotation average would require
+about 42 (ball 1) and 14 (ball 2) equators, and \SI{5}{\percent} about
+169 and 55. These are exploratory planning scenarios: each CV is
+estimated from four sessions, its nonparametric bootstrap 95\,\%
+interval is wide (\numrange{0.02}{1.28} and \numrange{0.07}{0.54}),
+and a bootstrap from four observations represents the population
+dispersion poorly. Manual re-mounting does not guarantee independent
+uniformly distributed orientations, and nonuniform orientation
+distributions would change the planning numbers.
+
+\subsection{Fixed-surface versus population variance}
+\label{sec:fixedsurf}
+
+Two distinct ideal-model variances are distinguished. For an ensemble
+of Gaussian random surfaces with $\mathbb{E}|c_k|^2=\sigma_k^2$ and
+independent complex circular Gaussian coefficients,
+$q=\sum_{k\ge9}2|c_k|^2$ has $\mathrm{Var}(q)=4\sum_k\sigma_k^4$. For
+random orientations of one \emph{fixed} surface the general expression
+includes cross-order covariances,
+$\mathrm{Var}(q)=4\sum_k\mathrm{Var}(|c_k|^2)+8\sum_{j<k}\mathrm{Cov}(|c_j|^2,|c_k|^2)$,
+which do not vanish; a Monte Carlo over 5000 great circles of the ball-1
+calibration gives a \num{1.48}-fold larger variance. This ratio is
+specific to the simulated surface and is not a universal correction
+factor: across seven fixed surfaces drawn from the same degree spectrum
+the ratio ranges \numrange{0.87}{1.37} with median \num{1.01}, and the
+\num{1.48} value corresponds to one particular realisation (the
+originally reported one). The observed between-session dispersion
+exceeds the fixed-surface ideal by a factor of about 4 in variance; the
+excess cannot be attributed to registration alone --- nonuniform
+orientation sampling, re-mounting effects and specimen differences also
+contribute --- and it defines the improvement target for an automated
+orientation stage.
+
+\subsection{Stochastic surface realisations}
+\label{sec:maps}
+
+Stochastic spherical deviation maps and three-dimensional renderings are
+provided in the supplementary material. They are conditional realisations
+generated from the assumed degree spectrum and randomly sampled
+real-valued harmonic coefficients, not reconstructions of the actual
+surfaces, and their spatial texture is model-generated rather than
+experimentally established. The reported 88--89\,\% coverage of observed
+order energies by the 90\,\% model prediction intervals is an in-sample
+compatibility check, not independent validation. Known future
+orientations would improve the inverse problem, but unique coefficient
+recovery would still depend on the rank, sampling geometry, bandwidth
+and noise of the resulting observation system; uniqueness does not follow
+from knowing the rotations alone. The degree-spectrum recovery of
+Fig.~\ref{fig:spectrum_rec} is the uncertainty-aware reconstruction
+result: relative error falls from \SI{58}{\percent} ($N=8$) to
+\SI{27}{\percent} ($N=32$) and \SI{13}{\percent} ($N=128$) for ball 1
+(70/26/13\,\% for ball 2), and the map built from the recovered
+spectrum reproduces the truth RMS to within \SI{7}{\percent}.
 
 \begin{figure}[pos=!t]
 \centering
@@ -756,85 +1055,40 @@ inversion, supplementary material); relative error for ball 1 (ball 2):
 \label{fig:spectrum_rec}
 \end{figure}
 
-\subsection{Independent validation and descriptor ablation}
-\label{sec:validation}
-
-The inference machinery is validated on synthetic form families outside
-the calibration model (supplementary material): power-law Gaussian
-spectra with slopes 2.0 and 3.5, a broken power law, low-degree-dominated
-and high-degree-rich forms, a single-degree harmonic, a spectral peak
-pair, a capped spectrum, and an axisymmetric family whose energy is
-confined to orders $m\le2$. In every family the rotation-averaged
-observable content $\hat Q_8$ is recovered without meaningful bias
-(bias $\le\SI{30}{nm^2}$ against $Q_8$ values up to
-\SI{1784}{nm^2}) across equators counts $N=4\dots256$. The
-axisymmetric family demonstrates the null space concretely: none of its
-energy reaches circular orders $9\dots40$ (observable fraction 0), so
-identical filtered equatorial statistics coexist with arbitrarily
-different spherical forms. Degree-spectrum recovery improves with $N$ in
-every family (relative error \SI{79}{\percent} at $N=4$ to
-\SI{11}{\percent} at $N=256$ for the slope-2.0 family); these errors
-are simulation-internal, since no validation family is calibrated to the
-physical specimens.
-
-A controlled ablation compares descriptor-based models for estimating the
-observable RMS of synthetic forms: M1 (RONq alone), M2 (amplitude
-descriptors), M3 (gradient-sensitive Banach descriptors), M4 (combined),
-M5 (full circular-order energy spectrum). RONq alone attains the best
-accuracy (\SI{5.4}{\percent} mean relative RMSE clean; \SI{14.9}{\percent}
-noisy), while the gradient-sensitive descriptors add no scalar
-information for this measurand (M3: \SI{13.9}{\percent} clean) and the
-unregularised full-spectrum input performs worst (\SI{20.7}{\percent}
-clean, \SI{44.5}{\percent} noisy). The Banach set therefore contributes
-spectral weighting options rather than additional scalar-inference power;
-this negative result is reported as required rather than forced into a
-positive conclusion.
-
-\section{Discussion}
+\section{Discussion and limitations}
 \label{sec:disc}
 
-The results delineate what the existing equatorial ensemble can and cannot
-support. Between-session variability provides the empirical basis for
-discrimination capability under the specified protocol, and revolution
-coherence shows that registration stability, not frame processing, is the
-current bottleneck. The transfer operator confirms that the chain is close
-to ideal above order 8, so the statistical problem of combining sessions
-with unknown mutual orientations reduces to rotation-group averaging of
-the retained spectral content, in which degrees 2--8 are structurally
-invisible.
+The results delineate what the existing equatorial ensemble can and
+cannot support. Between-session variability provides the empirical basis
+for discrimination capability under the specified protocol, and
+revolution coherence shows that registration stability, not frame
+processing, is the current bottleneck. The transfer operator confirms
+that the post-decoding chain is close to ideal above order 8, so the
+statistical problem of combining sessions with unknown mutual
+orientations reduces to rotation-group averaging of the retained
+spectral content, in which degrees 2--8 are structurally invisible.
 
-A quantitative planning statement follows from the session ensemble and
-is presented per specimen, because between-ball dispersion must not be
-pooled into a single coefficient of variation. Treating each session as
-one randomly oriented equator, the squared filtered roundness has CV 0.65
-for ball 1 and 0.37 for ball 2, so \SI{10}{\percent} standard error on
-the rotation average would require about 42 (ball 1) and 14 (ball 2)
-equators, and \SI{5}{\percent} about 169 and 55. These are preliminary:
-each CV is estimated from four sessions and its bootstrap 95\,\%
-interval is wide (\numrange{0.02}{1.28} and \numrange{0.07}{0.54}).
-Two distinct ideal-model variances are distinguished. For an ensemble of
-Gaussian random surfaces the variance of
-$q=\sum_{k\ge9}2|c_k|^2$ is $4\sum_k\sigma_k^4$; for random
-orientations of one fixed surface the cross-order covariances do not
-vanish, and a Monte Carlo over 5000 great circles of the ball-1
-calibration gives a \num{1.48}-fold larger variance, corresponding to
-about 10 equators for \SI{10}{\percent} standard error. The observed
-between-session dispersion exceeds this fixed-surface ideal by a factor
-of about 4 in variance; the excess cannot be attributed to registration
-alone --- nonuniform orientation sampling, re-mounting effects and
-specimen differences also contribute --- and it defines the improvement
-target for the automated orientation stage. With the per-order
-reproducibility of Fig.~\ref{fig:spectral} as the noise model,
-rotation-averaged estimation of spherical-form content from randomly
-oriented equators is feasible in principle but currently limited by
-equatorial dispersion and phase registration rather than by the chain's
-transfer characteristics.
-
-Subsequent work will combine this foundation with inversion and
-identifiability analysis --- how many equators, at which orientations and
-with which prior constraints, are required to recover the observable
-spectrum --- and with independent white-light interferometric validation
-of equatorial descriptors.
+Four limitations define the current state. First, independent physical
+validation of spherical form is unavailable: no calibrated reference
+form of the two specimens exists, so the paper remains a study of
+experimental measurement limitations, mathematical observability and
+conditional inference, not a validated method for absolute
+three-dimensional form recovery. A future validation protocol would
+compare the equatorial descriptors against independently characterised
+tactile, white-light or Fizeau measurements of the same specimens.
+Second, the experimental $Q_8$ estimates rest on four sessions per
+specimen at unknown, manually set orientations, with revolution-level
+coherent fractions of \SIrange{26}{69}{\percent} that shift-based
+registration does not raise; the estimates are
+reported with their sampling and measurement uncertainty and the
+noise-inflation bias, but unbiasedness has not been demonstrated and the
+paper does not claim it. Third, the bounds of Sec.~\ref{sec:bounds}
+are conditional on the ideal-filter model (conservation of energy) and
+on the degree-band assumptions stated there: the unconditional pair
+bounds $S_{\ge9}$, and the degree-band bounds are conditional. Fourth,
+the residual-drift uncertainty of \SI{100}{nm}/rev remains an
+assumption, supported by the in-sample overlap check and the held-out
+evaluation but not validated independently of the overlap data.
 
 Related work supports this interpretation. Comparative studies of
 roundness evaluation algorithms show that descriptor conventions and
@@ -856,46 +1110,57 @@ three-dimensional analysis.
 \section{Conclusions}
 \label{sec:concl}
 
-Eight interferometric equatorial sessions on two ceramic bearing balls ---
-the first application of this interferometer to real machined components
---- were analysed with a paired-injection characterisation of the
-post-decoding processing chain and a verified spherical-harmonic
-observability framework. The chain suppresses circular orders 1--8 and
-transmits orders 9--160 with differential gains 0.92--1.00, no measurable
-cross-order leakage and a deterministic \SI{0.25}{\degree}-per-order
-phase; revolution-coherence diagnostics identify phase registration as
-the dominant loss. A three-level inference hierarchy is established.
-Level I (bounds): a prior-free bound confines the observable-band
-spherical RMS to \SIrange{42}{71}{nm} (ball 1) and
-\SIrange{27}{46}{nm} (ball 2), while the total RMS admits no finite
-bound because degrees 2--8 are structurally invisible. Level II (spectral
-inversion): the full-rank, mildly conditioned observation matrix supports
-regularised degree-energy recovery, with reconstruction error decreasing
-from \SI{79}{\percent} ($N=4$) to \SI{11}{\percent} ($N=256$) in
-independent validation families and no bias in the rotation-averaged
-observable content. Level III (conditional modelling): prior-dependent
-total-form estimates (\SI{55}{nm} and \SI{35}{nm} for $p=2.0$) and
-stochastic surface realisations are feasible descriptions of the measured
-content, not reconstructions of the actual surfaces. Sample-size planning
-is specimen-specific and preliminary: about 42 (ball 1) and 14 (ball 2)
+Eight interferometric equatorial sessions on two ceramic bearing balls
+--- the first application of this interferometer to real machined
+components --- were analysed with a paired-injection characterisation of
+the post-decoding processing chain and an independently audited
+spherical-harmonic observability framework. The chain suppresses
+circular orders 1--8 and transmits orders 9--160 with differential
+RMS-amplitude gains 0.92--1.00 (energy gains 0.85--1.00),
+input-normalised cross-order leakage below \num{0.03}, and a deterministic
+\SI{0.25}{\degree}-per-order phase. A three-level inference hierarchy
+is established. Level I (bounds): the structural null space consists of
+spherical degrees 2--8 --- verified by explicit-surface unit tests,
+including an axisymmetric degree-10 surface that retains
+\SI{35.2}{\percent} of its energy --- and under the ideal-filter model
+the rotation-averaged energy confines the spherical RMS above the null
+space to \SIrange{35}{59}{nm} (ball 1) and \SIrange{21}{35}{nm}
+(ball 2) as noise-corrected point estimates, with
+statistical-plus-measurement envelopes \SIrange{12}{82}{nm} and
+\SIrange{16}{41}{nm}; the total RMS admits no finite
+\emph{upper} bound because degrees 2--8 are structurally invisible, and
+finite lower bounds on the degree 9--40 band require explicit bandwidth
+assumptions. Level II (spectral inversion): the full-rank, mildly
+conditioned observation matrix supports regularised degree-energy
+recovery, with reconstruction error decreasing from \SI{79}{\percent}
+($N=4$) to \SI{11}{\percent} ($N=256$) for the slope-2.0 family ---
+while the single-degree and spectral-peak families retain errors of
+\SI{32}{\percent} and \SI{35}{\percent} at $N=256$, so recovery
+performance is family-dependent and is reported as a range. Level III
+(conditional modelling): prior-dependent total-form estimates
+(\SI{55}{nm} and \SI{35}{nm} for $p=2.0$) and stochastic surface
+realisations are feasible descriptions of the measured content, not
+reconstructions of the actual surfaces. Sample-size planning is
+specimen-specific and exploratory: about 42 (ball 1) and 14 (ball 2)
 randomly oriented equators for \SI{10}{\percent} standard error at the
 present dispersion, versus about 10 in the fixed-surface ideal model.
-The work therefore demonstrates what is observable, what is fundamentally
-unobservable and what can be estimated conditionally from
+The work therefore demonstrates what is observable, what is
+fundamentally unobservable and what can be estimated conditionally from
 two-dimensional equatorial profiles --- the operational basis for
-spherical-form inference.
+spherical-form inference, with its assumptions stated explicitly.
 
 \section*{Acknowledgements}
 Withheld for double-blind review.
 
 \appendix
 \section{Supplementary material}
-Per-input Type B decomposition, session-level uncertainty budgets,
-sensitivity and coherence diagnostics, and the Monte Carlo verification of
-Eq.~\eqref{eq:spectral} are provided as supplementary material and in the
-public reproducibility package (release `journal-v1.0') accompanying this
-article; the package is not anonymised and records the full processing
-configuration, code revision, machine names and run logs.
+Transfer curves for all eight sessions, the full registration and
+coherence diagnostic matrices, closure validation details, uncertainty
+budgets and Monte Carlo propagation records, the spherical-harmonic
+audit, validation and ablation tables, finite-band weight tables,
+stochastic surface maps and three-dimensional renderings, and the
+computing-infrastructure and execution log are provided as
+supplementary material.
 
 \bibliographystyle{cas-model2-names}
 \bibliography{journal}

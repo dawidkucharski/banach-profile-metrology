@@ -1,0 +1,4 @@
+== MULTIPLE FIXED SURFACES, SAME DEGREE SPECTRUM ==
+population formula 4 sum sigma_k^4 = 233463 nm^4
+fixed-surface variance over 6 surfaces: median 236926, IQR 224506-254724, range 202105-319843 nm^4
+ratio to population formula: median 1.01, IQR 0.96-1.09, range 0.87-1.37

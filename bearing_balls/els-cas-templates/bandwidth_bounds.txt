@@ -1,0 +1,11 @@
+== FINITE-BANDWIDTH OBSERVABILITY WEIGHTS AND BOUNDS ==
+w_min(inf support) = 0.352394 at l=10; w_max over l<=200 = 0.974465 (-> 1 as l->inf)
+ball 1: Q=1784.0 nm^2 (SE 579.4): S_{>=9} in [42.2, 71.2] nm (deterministic, ideal); illustrative t-envelope [0.0, 101.5] nm
+  window 9..40: conditional band-limited bounds S_{9..40} in [45.3, 71.2] nm (E_l=0 for l>40)
+  window 9..160: conditional band-limited bounds S_{9..160} in [42.9, 71.2] nm (E_l=0 for l>160)
+ball 2: Q=738.8 nm^2 (SE 137.5): S_{>=9} in [27.2, 45.8] nm (deterministic, ideal); illustrative t-envelope [17.4, 57.8] nm
+  window 9..40: conditional band-limited bounds S_{9..40} in [29.1, 45.8] nm (E_l=0 for l>40)
+  window 9..160: conditional band-limited bounds S_{9..160} in [27.6, 45.8] nm (E_l=0 for l>160)
+  PL slope 2.0: measured-band (9..40) energy from degrees >=41 = 11.1%
+  PL slope 3.0: measured-band (9..40) energy from degrees >=41 = 3.3%
+  PL slope 4.0: measured-band (9..40) energy from degrees >=41 = 0.9%
