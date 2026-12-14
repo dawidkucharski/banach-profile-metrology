@@ -8,7 +8,9 @@ manuscript had not yet been regenerated**. The analyses were committed
 (git) before the text revision. This is now corrected: the revised text
 lives in the **main manuscript** (`manuscript.tex` / `manuscript.pdf`),
 which was rebuilt from the verified numerical outputs on 2026-12-14
-(commit `8ae08c9`, 14 pages, 0 errors, 0 undefined citations).
+(final commit `9ddd112`, 14 pages, 0 errors, 0 undefined citations),
+together with the compiled supplementary material
+(`supplementary.tex` / `supplementary.pdf`, 4 pages).
 
 ## Point-by-point implementation status
 
