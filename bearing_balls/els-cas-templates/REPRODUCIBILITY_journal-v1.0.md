@@ -8,7 +8,7 @@ configuration in full.
 - Author: Dawid Kucharski, Institute of Mechanical Technology,
   Poznan University of Technology, Piotrowo 3, 60-965 Poznań, Poland
 - Manuscript: `bearing_balls/els-cas-templates/manuscript.tex`
-- Git revision: `{{GITREV}}` (repository
+- Git revision: `15d663f` (repository
   `interfero-AI-based-Banach`, branch `main`)
 
 ## Manuscript build
